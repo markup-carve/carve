@@ -1,10 +1,10 @@
 // Run after main moves. A separate automation token is required: pushes made with
 // GITHUB_TOKEN do not start the pull_request checks on the updated head.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { isCaseFile, rewriteIds } from './cc-merge.mjs'
+import { BY_HAND, isCaseFile, rewriteIds } from './cc-merge.mjs'
 import { CASES_DIR } from './clause-cases.mjs'
 
 export function onlyCaseConflicts(paths) {
@@ -22,8 +22,32 @@ export function renamesFromLog(log) {
   return Object.fromEntries([...line.matchAll(/(CC-\d+) -> (CC-\d+)/g)].map((match) => [match[1], match[2]]))
 }
 
+/** Whether cc-merge finished without open work. Status 2 is a merge for a person; any other failure is an error. */
+export function canCommit({ status, stdout, stderr }) {
+  if (status !== 0 && status !== 2) throw new Error(stderr.trim() || `cc-merge ended with status ${status}`)
+  return status === 0 && !stdout.includes(BY_HAND)
+}
+
 function run(command, args, cwd, env) {
   return execFileSync(command, args, { cwd, env, encoding: 'utf8', maxBuffer: 1 << 26 }).trim()
+}
+
+/** Merges `target` into the checked-out PR branch without a commit; null when nothing is to push. */
+export function mergeTarget(dir, script, target, env) {
+  const merge = spawnSync('git', ['merge', '--no-commit', '--no-ff', target], { cwd: dir, env, encoding: 'utf8' })
+  const unmerged = () => run('git', ['diff', '--name-only', '--diff-filter=U'], dir, env)
+  if (!onlyCaseConflicts(unmerged().split('\n').filter(Boolean))) return null
+  if (!existsSync(join(dir, run('git', ['rev-parse', '--git-path', 'MERGE_HEAD'], dir, env)))) return null // up to date
+  const result = spawnSync('node', [script, '--keep=theirs', `--base=${target}`], { cwd: dir, env, encoding: 'utf8' })
+  if (!canCommit(result)) {
+    console.log(`left for a manual merge\n${result.stderr}${result.stdout}`)
+    return null
+  }
+  const renames = renamesFromLog(result.stdout)
+  if (merge.status === 0 && !Object.keys(renames).length) return null // GitHub can merge this PR as is
+  run('git', ['add', '-u'], dir, env)
+  run('git', ['add', '--', CASES_DIR], dir, env)
+  return unmerged() ? null : renames
 }
 
 function attempt(pr, root, env) {
@@ -33,19 +57,12 @@ function attempt(pr, root, env) {
   run('git', ['clone', '--quiet', '--no-checkout', repo, dir], root, env)
   run('git', ['fetch', '--quiet', 'origin', `refs/pull/${pr.number}/head:refs/remotes/origin/pr-head`], dir, env)
   run('git', ['checkout', '--quiet', '-B', `cc-auto-${pr.number}`, 'origin/pr-head'], dir, env)
-  const merge = spawnSync('git', ['merge', '--no-commit', '--no-ff', 'origin/main'], { cwd: dir, env, encoding: 'utf8' })
-  const paths = run('git', ['diff', '--name-only', '--diff-filter=U'], dir, env).split('\n').filter(Boolean)
-  if (!onlyCaseConflicts(paths)) return
-  const result = spawnSync('node', [join(root, 'scripts/cc-merge.mjs'), '--keep=theirs', '--base=origin/main'], { cwd: dir, env, encoding: 'utf8' })
-  if (result.status !== 0 || result.stdout.includes('both sides changed')) return
-  if (merge.status === 0 && !Object.keys(renamesFromLog(result.stdout)).length) return // GitHub can merge this PR as is
-  run('git', ['add', '-u'], dir, env)
-  run('git', ['add', '--', CASES_DIR], dir, env)
-  if (run('git', ['diff', '--name-only', '--diff-filter=U'], dir, env)) return
+  console.log(`#${pr.number}`)
+  const renames = mergeTarget(dir, join(root, 'scripts/cc-merge.mjs'), 'origin/main', env)
+  if (!renames) return
   run('npm', ['ci', '--no-audit', '--no-fund'], dir, env)
   run('npm', ['run', 'spec2:data'], dir, env)
   run('node', ['scripts/spec2-conformance.mjs', '--check'], dir, env)
-  const renames = renamesFromLog(result.stdout)
   const body = pr.body ?? ''
   run('git', ['-c', 'user.name=carve-cc-merge', '-c', 'user.email=cc-merge@users.noreply.github.com', 'commit', '-m', `Merge main and renumber clause cases for #${pr.number}`], dir, env)
   // A normal push fails if the contributor changed the branch during validation.

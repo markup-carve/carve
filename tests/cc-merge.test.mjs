@@ -4,8 +4,8 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { caseFiles, mergeCases, rewriteIds, SINGLE_FILE } from '../scripts/cc-merge.mjs'
-import { onlyCaseConflicts, renamesFromLog, shouldInspect } from '../scripts/cc-auto-merge.mjs'
+import { BY_HAND, caseFiles, lostCases, mergeCases, rewriteIds, SINGLE_FILE } from '../scripts/cc-merge.mjs'
+import { canCommit, mergeTarget, onlyCaseConflicts, renamesFromLog, shouldInspect } from '../scripts/cc-auto-merge.mjs'
 import { arrangeCases, CASES_DIR, caseFileProblems, parseCases, readCaseFiles, readClauseCases, renderCaseFile } from '../scripts/clause-cases.mjs'
 
 const mk = (id, summary, clause = 'C2-B-001') => `{\n   "id": "${id}",\n   "clauses": ["${clause}"],\n   "why": "w ] } \\" x",\n   "summary": "${summary}",\n   "from": []\n  }`
@@ -192,4 +192,140 @@ test('automation reads unresolved PRs and every PR that touches cases', () => {
   assert.equal(shouldInspect({ mergeable: 'UNKNOWN' }), true)
   assert.equal(shouldInspect({ mergeable: 'MERGEABLE', files: [{ path: 'docs/index.md' }] }), false)
   assert.equal(shouldInspect({ mergeable: 'MERGEABLE', files: [{ path: inDirectory('C2-B-001.json') }] }), true)
+})
+
+const pairsOf = ({ cases }) => cases.map(({ id, body }) => [id, JSON.parse(body).summary])
+const main9 = mk('CC-009', 'main', 'C2-W-088')
+const box9 = mk('CC-009', 'box', 'C2-W-067')
+
+test('two target cases under one id both stay, and the one of the settled branch keeps the id', () => {
+  const settled = plus(base, main9)
+  for (const keep of [plus(base, main9, box9), plus(base, box9, main9)]) {
+    const r = mergeCases(base, keep, plus(base, mk('CC-010', 'next')), settled)
+    assert.deepEqual(r.kept, [['CC-009', 'CC-011']])
+    assert.deepEqual(r.renames, {})
+    assert.deepEqual(pairsOf(r).slice(3).sort(), [['CC-009', 'main'], ['CC-010', 'next'], ['CC-011', 'box']])
+  }
+  const edited = mergeCases(base, plus(base, box9, mk('CC-009', 'main edited', 'C2-W-088')), base, settled)
+  assert.match(edited.conflicts[0], /CC-009: 2 cases of the target hold it/)
+})
+
+test('two moving cases under one id both stay', () => {
+  const known = mergeCases(plus(base, main9), plus(base, main9), plus(base, main9, box9))
+  assert.deepEqual(known.renames, { 'CC-009': 'CC-010' })
+  assert.deepEqual(known.unclear, [])
+  assert.deepEqual(pairsOf(known).slice(3), [['CC-009', 'main'], ['CC-010', 'box']])
+  const fresh = mergeCases(base, base, plus(base, main9, box9))
+  assert.deepEqual(fresh.unclear, ['CC-009'])
+  assert.deepEqual(pairsOf(fresh).slice(3), [['CC-009', 'main'], ['CC-010', 'box']])
+  const shared = mergeCases(base, plus(base, main9), plus(base, main9, box9))
+  assert.deepEqual([shared.moved, shared.unclear, shared.renames], [[['CC-009', 'CC-010']], ['CC-009'], {}])
+  const three = mergeCases(base, plus(base, main9), plus(base, box9, mk('CC-009', 'third', 'C2-W-003')))
+  assert.deepEqual(three.moved, [['CC-009', 'CC-010'], ['CC-009', 'CC-011']])
+  const edited = mergeCases(plus(base, main9), plus(base, main9), plus(base, mk('CC-009', 'edited', 'C2-W-088'), box9))
+  assert.match(edited.conflicts[0], /CC-009: 2 cases of the moving side hold it/)
+})
+
+test('a renumbered case carries its new id in any formatting, and other id members stay', () => {
+  const body = '{ "tree": { "id": "CC-009" }, "id":"CC-009", "clauses": ["C2-W-067"] }'
+  const { cases } = mergeCases(base, plus(base, main9), plus(base, body))
+  assert.equal(cases.at(-1).body, body.replace('"id":"CC-009"', '"id":"CC-010"'))
+})
+
+test('both sides may renumber one of two cases alike', () => {
+  const repaired = plus(base, main9, mk('CC-010', 'box', 'C2-W-067'))
+  const r = mergeCases(plus(base, main9, box9), repaired, repaired)
+  assert.deepEqual(r.conflicts, [])
+  assert.deepEqual(pairsOf(r), pairsOf({ cases: repaired }))
+})
+
+test('the count names a lost case and accepts an edit, a removal and a new id', () => {
+  const [, ...rest] = base
+  assert.deepEqual(lostCases(base, plus(base, main9, box9), base, plus(base, box9)), ['CC-009'])
+  assert.deepEqual(lostCases(base, base, base, rest), ['CC-001'])
+  assert.deepEqual(lostCases(base, base, rest, rest), [])
+  const edited = [...list(mk('CC-001', 'edited')), ...rest]
+  assert.deepEqual(lostCases(base, base, edited, edited), [])
+  assert.deepEqual(lostCases(base, base, edited, base), ['CC-001'])
+  assert.deepEqual(lostCases(base, plus(base, main9), plus(base, box9), plus(base, main9, mk('CC-010', 'box', 'C2-W-067'))), [])
+})
+
+test('no case goes in any merge of small generated sides', () => {
+  let seed = 7
+  const pick = (n) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return Math.floor((seed / 2 ** 32) * n)
+  }
+  const duplicated = (cases) => new Set(cases.map(({ id }) => id)).size < cases.length
+  const side = (from) => {
+    const cases = [...from]
+    for (let i = pick(4); i > 0; i--) {
+      const at = pick(cases.length)
+      const id = pick(2) ? cases[at].id : `CC-00${4 + pick(3)}`
+      const [entry] = list(mk(id, `text ${pick(6)}`, `C2-W-00${1 + pick(3)}`))
+      if (pick(3)) cases.push(entry)
+      else if (pick(2)) cases[at] = entry
+      else if (cases.length > 1) cases.splice(at, 1)
+    }
+    return cases
+  }
+  const seen = { merged: 0, duplicated: 0, bothChanged: 0 }
+  for (let run = 0; run < 5000; run++) {
+    const start = side(base)
+    const [keep, move] = [side(start), side(start)]
+    const r = mergeCases(start, keep, move, pick(2) ? start : [])
+    if (!r.cases) continue
+    seen.merged++
+    if (duplicated(keep) || duplicated(move)) seen.duplicated++
+    if (keep.length !== start.length && move.length !== start.length) seen.bothChanged++
+    assert.equal(new Set(ids(r)).size, r.cases.length)
+    assert.deepEqual(lostCases(start, keep, move, r.cases), [])
+  }
+  for (const [name, count] of Object.entries(seen)) assert.ok(count > 500, `${name}: ${count}`)
+})
+
+const start9 = { [inDirectory('C2-B-001.json')]: renderCaseFile([mk('CC-001', 'one')]) }
+const target9 = { [inDirectory('C2-W-088.json')]: renderCaseFile([main9]) }
+const moving9 = { [inDirectory('C2-W-067.json')]: renderCaseFile([box9]), 'notes.md': 'see CC-009\n' }
+const onDisk = (dir) => readClauseCases(join(dir, CASES_DIR)).map(({ id, summary }) => [id, summary])
+
+test('a box rebased without a conflict keeps its case when a later rebase runs cc-merge', () => {
+  const { dir, git } = repository(start9, target9, moving9)
+  git('checkout', '-q', '-b', 'next', 'main~1')
+  writeFileSync(join(dir, inDirectory('C2-B-001.json')), renderCaseFile([mk('CC-001', 'one'), mk('CC-010', 'next')]))
+  writeFileSync(join(dir, 'later.md'), 'CC-009\n')
+  git('add', '-A')
+  git('commit', '-qm', 'next')
+  git('checkout', '-q', 'branch')
+  git('rebase', '-q', 'main')
+  assert.deepEqual(onDisk(dir).map(([id]) => id), ['CC-001', 'CC-009', 'CC-009'])
+  writeFileSync(join(dir, inDirectory('C2-B-001.json')), renderCaseFile([mk('CC-001', 'one'), mk('CC-008', 'other')]))
+  git('commit', '-qam', 'other')
+  git('checkout', '-q', 'next')
+  assert.throws(() => git('rebase', 'branch'))
+  const result = ccMerge(dir)
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /renumbered there: CC-009 -> CC-011/)
+  assert.match(result.stdout, new RegExp(`${BY_HAND}: notes\\.md, later\\.md`))
+  assert.deepEqual(onDisk(dir), [['CC-001', 'one'], ['CC-008', 'other'], ['CC-009', 'main'], ['CC-010', 'next'], ['CC-011', 'box']])
+})
+
+test('automation renumbers a case that a clean rebase of the PR left under a used id', () => {
+  const { dir, git } = repository(start9, target9, moving9)
+  git('rebase', '-q', 'main')
+  git('checkout', '-q', 'main')
+  writeFileSync(join(dir, inDirectory('C2-B-001.json')), renderCaseFile([mk('CC-001', 'one'), mk('CC-010', 'later')]))
+  git('commit', '-qam', 'later')
+  git('checkout', '-q', 'branch')
+  const env = { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.org', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.org' }
+  assert.deepEqual(mergeTarget(dir, resolve('scripts/cc-merge.mjs'), 'main', env), { 'CC-009': 'CC-011' })
+  assert.deepEqual(onDisk(dir), [['CC-001', 'one'], ['CC-009', 'main'], ['CC-010', 'later'], ['CC-011', 'box']])
+  assert.equal(readFileSync(join(dir, 'notes.md'), 'utf8'), 'see CC-011\n')
+})
+
+test('automation leaves open references to a person and fails on a lost case', () => {
+  assert.equal(canCommit({ status: 0, stdout: 'cc-merge: no renumbering needed', stderr: '' }), true)
+  assert.equal(canCommit({ status: 0, stdout: `cc-merge: ${BY_HAND}: a.md`, stderr: '' }), false)
+  assert.equal(canCommit({ status: 2, stdout: '', stderr: 'CC-001: changed on both sides' }), false)
+  assert.throws(() => canCommit({ status: 64, stdout: '', stderr: 'cc-merge: the merge would lose CC-009; nothing was written' }), /would lose CC-009/)
 })
