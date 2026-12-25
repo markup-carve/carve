@@ -708,6 +708,88 @@
     "suppressed": 1
    },
    "from": []
+  },
+  {
+   "id": "CC-9153",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-116"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs C2-H-116: An authored attribute with a reserved name is dropped on every element",
+   "summary": "the attribute of a heading is reported before the losses of a snippet copy in it (carve-php#7855)",
+   "kind": "render",
+   "input": "{$v}: [b](javascript:b)\n\n{data-marker=y}\n= {{ $v }} [a](javascript:a)\n",
+   "options": {},
+   "expected": {
+    "html": "<section id=\"b-a\">\n  <h1><a href=\"\">b</a> <a href=\"\">a</a></h1>\n</section>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/1",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 2,
+      "endLine": 3,
+      "endColumn": 15
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/0/children/0/href",
+      "channel": "render-loss",
+      "severity": "error",
+      "line": 1,
+      "column": 11,
+      "endLine": 1,
+      "endColumn": 23
+     },
+     {
+      "code": "destination-denied",
+      "path": "/children/1/children/2/href",
+      "channel": "render-loss",
+      "severity": "error",
+      "line": 4,
+      "column": 16,
+      "endLine": 4,
+      "endColumn": 28
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9154",
+   "clauses": [
+    "C2-H-205",
+    "C2-H-116"
+   ],
+   "why": "C2-H-205: In a render that is the order in which it reaches their constructs C2-H-116: An authored attribute with a reserved name is dropped on every element",
+   "summary": "maxLosses keeps the attribute of a heading and counts the losses of a snippet copy in it (carve-php#7855)",
+   "kind": "render",
+   "input": "{$v}: [b](javascript:b)\n\n{data-marker=y}\n= {{ $v }} [a](javascript:a)\n",
+   "options": {
+    "maxLosses": 1
+   },
+   "expected": {
+    "html": "<section id=\"b-a\">\n  <h1><a href=\"\">b</a> <a href=\"\">a</a></h1>\n</section>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "path": "/children/1",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 2,
+      "endLine": 3,
+      "endColumn": 15
+     }
+    ],
+    "diagnosticsComplete": true,
+    "suppressed": 2
+   },
+   "from": []
   }
  ]
 }
