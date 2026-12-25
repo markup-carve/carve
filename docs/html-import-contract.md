@@ -737,7 +737,7 @@ Reported: `import-element-dropped` on `<caption>`, `import-attribute-dropped` on
 
 ### Cells and line breaks
 
-A cell that holds no block holds one cell paragraph. A `<br>` in it is a hard break, which the writer spells with a continuation row. A `<br>` at the start or the end of the cell is dropped, and a line feed becomes one space; both are reported as a hint. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
+A cell that holds no block holds one cell paragraph. A `<br>` in it is a hard break, which the writer spells with a continuation row. Where the continuation rows of one table row would hold more than 10,000 empty cells, the writer puts a space in place of each of these breaks and reports `structure-unspellable`. A `<br>` at the start or the end of the cell is dropped, and a line feed becomes one space; both are reported as a hint. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
 
 ```html
 <table><tr><td>a<br>b</td><td><p>one</p><p>two</p></td></tr></table>
