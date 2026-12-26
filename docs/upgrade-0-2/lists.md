@@ -16,7 +16,7 @@ Blank lines and indentation decide the shape of a list in 0.2. The broad 0.1 `+`
 
 <small>Spec: C2-B-240 to C2-B-253, C2-B-042</small>
 
-**U-014** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` line before a block in an item
+**U-014** <Badge type="tip" text="rewrite" /> `+` line before a block in an item
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -79,7 +79,7 @@ second
 ````
 :::
 
-**U-018** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Blank line inside an item makes the list loose
+**U-018** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A blank line inside an item made the list loose in 0.1
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -416,7 +416,7 @@ II. Background
 
 **U-163** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `-  [ ] q` wrote `<ul class="task-list"> ⏎   <li><input type="checkbox" disabled aria-label="q"> q</li> ⏎ </ul>`.
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Where one space after the bullet keeps the complete 0.1 HTML, U-434 writes it.
+**What to do:** `carve upgrade --write` leaves one space after the bullet (U-434) where that keeps the 0.1 task item, as it does here. Review the shapes it reports instead.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
@@ -491,7 +491,7 @@ II. Background
 
 <small>Spec: C2-B-015, C2-B-076</small>
 
-**U-397** <Badge type="danger" text="report" /> `v.` followed by `vi.`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
+**U-397** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `v.` followed by `vi.`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
@@ -511,7 +511,7 @@ vi.  y
 ```
 :::
 
-**U-398** <Badge type="danger" text="report" /> `i.` followed by `j.`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
+**U-398** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `i.` followed by `j.`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
@@ -531,7 +531,7 @@ j.  y
 ```
 :::
 
-**U-403** <Badge type="danger" text="report" /> `i)` followed by `j)`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
+**U-403** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `i)` followed by `j)`: 0.1 makes one alphabetic list; 0.2 makes a roman list then an alphabetic list.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 
@@ -551,7 +551,7 @@ j) two
 ```
 :::
 
-**U-404** <Badge type="danger" text="report" /> `v)` followed by `vi)`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
+**U-404** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `v)` followed by `vi)`: 0.1 makes one roman list; 0.2 makes an alphabetic list then a roman list.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
 

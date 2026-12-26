@@ -343,7 +343,7 @@ let x = 1
 
 **U-167** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> In 0.1, `|=| ⏎ |:-|` wrote `<table> ⏎   <thead> ⏎     <tr><th scope="col" style="text-align: left;">=</th></tr> ⏎   </thead> ⏎ </table>`.
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you.
+**What to do:** `carve upgrade --write` rewrites this source to `|={<} =|` (U-055), which keeps the 0.1 text and alignment. Review the shapes it reports instead.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
@@ -385,7 +385,7 @@ let x = 1
 
 <small>Spec: C2-B-179, C2-B-182</small>
 
-**U-194** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A table cell beginning with a tab and `---` writes the tab and a smart dash.
+**U-194** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A table cell beginning with a tab and `---` writes the tab and a smart dash in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the cell.
 
@@ -435,7 +435,7 @@ $$`x`
 
 <small>Spec: C2-B-147, C2-B-198</small>
 
-**U-259** <Badge type="tip" text="rewrite" /> A span mark that cannot join, `|= ^|`, is an empty cell in 0.1.
+**U-259** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A span mark that cannot join, `|= ^|`, is an empty cell in 0.1.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -451,7 +451,7 @@ $$`x`
 
 <small>Spec: C2-B-173, C2-B-174</small>
 
-**U-269** <Badge type="tip" text="rewrite" /> An alignment block on a span mark that joins, `|= A |={>^} < |` above `| a | b |`, set the default of the column the mark covers in 0.1: `b` was right and top.
+**U-269** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> An alignment block on a span mark that joins, `|= A |={>^} < |` above `| a | b |`, set the default of the column the mark covers in 0.1: `b` was right and top.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 

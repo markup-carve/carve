@@ -239,7 +239,8 @@ const sentence = (text) => text.replace(/^[a-z]/, (c) => c.toUpperCase()).replac
 // What an author does about a row, from its kind and the tool cell of its guide row.
 function action(row, cells, shown, note) {
   if (note) return note
-  const tool = cells.length > 2 ? cells.at(-1).replace(/;? *(report|none|rewrite|escape)$/, '').trim() : ''
+  const cell = cells.length > 2 ? cells.at(-1).replace(/;? *(report|none|rewrite|escape)$/, '').trim() : ''
+  const tool = cell.replace(/(`+)(.*?)\1/g, (span) => span.replace(/\\\|/g, '|'))
   let text
   if (row.kind === 'rewrite') text = `\`carve upgrade --write\` rewrites it${shown ? ' as shown' : ''}; nothing to do by hand.`
   else if (row.kind === 'escape') text = '`carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.'

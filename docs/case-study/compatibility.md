@@ -27,7 +27,7 @@ Line 31: `+` bullet detected — not a Carve bullet (it is the
 
 ### 7.2 Auto-Migration Tool
 
-The Markdown converter is a library API, not a CLI command. Call `markdownToCarve` (carve-js, exported from `@markup-carve/carve`) or `MarkupCarve\Carve\Converter\MarkdownToCarve` (carve-php):
+On the command line, `carve migrate --from markdown` converts a Markdown file. In code, call `markdownToCarve` (carve-js, exported from `@markup-carve/carve`) or `MarkupCarve\Carve\Converter\MarkdownToCarve` (carve-php):
 
 ```js
 import { markdownToCarve } from '@markup-carve/carve'

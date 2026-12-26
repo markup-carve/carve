@@ -117,7 +117,7 @@ x
 ````
 :::
 
-**U-127** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- ````, a blank line, then `+`
+**U-127** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> <code>- &#96;&#96;&#96;</code>, a blank line, then `+`
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 

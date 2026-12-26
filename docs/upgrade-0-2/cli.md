@@ -9,22 +9,22 @@ description: "Upgrading from 0.1: The shared 0.2 commands, the flags that moved,
 ::: info What changes for you
 Most 0.1 flags keep their names, and each engine offers the same shared 0.2 commands. Some flags moved to new commands, and `carve lint` now fails a CI job only for a warning or an error, not for a hint.
 
-**What to do:** Update scripts and CI jobs with the flag table below, and pin the engine version where CI runs `carve fmt --check`.
+**What to do:** Update scripts and CI jobs with the flag changes below, and pin the engine version where CI runs `carve fmt --check`.
 :::
 
-Tooling specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The reference engine adds `upgrade`.
+Tooling specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The JavaScript engine adds `upgrade` and `diff`.
 
 ::: warning fmt output may change in 0.2.x
 Any 0.2.x release may write different `carve fmt` bytes for the same input while the writer escape procedure is rebuilt ([#6579](https://github.com/markup-carve/carve/issues/6579)). The output still parses to the same tree, and running `fmt` on its own output changes nothing, unless `fmt` reports a loss or refuses the input. Pin the exact engine version where CI runs `carve fmt --check`, and commit the `fmt --write` rewrite after an upgrade on its own.
 :::
 
-Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. `carve merge` is restored in 0.2.x with typed conflicts; `trace` has no 0.2 replacement because there is no portable decision trace. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status. The full flag table is in the section Command line and missing features.
+Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. `carve merge` is restored in 0.2.x with typed conflicts; `trace` and `portability` were removed: there is no portable decision trace, and no 0.2 command compares a document with its Djot reading. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status. `carve lint --upgrade` also reports spellings that changed since 0.1, without rewriting them. The full flag table is in the section Command line and missing features.
 
 <small>Spec: C2-T-065, C2-T-031, C2-T-051</small>
 
 **U-372** <Badge type="danger" text="report" /> Consecutive marker-shaped paragraph lines: `a` then `- b` then `- c`
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Each marker-shaped line reports; HTML is unchanged.
+**What to do:** Nothing for the HTML, which is unchanged, and `carve upgrade` writes no record. `carve lint` reports each marker-shaped line; put a blank line above the first one if you meant a list.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
@@ -40,7 +40,7 @@ a
 
 **U-373** <Badge type="danger" text="report" /> Consecutive table-shaped paragraph lines: `| a` then `| b`
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Each table-shaped line reports; HTML is unchanged.
+**What to do:** Nothing for the HTML, which is unchanged, and `carve upgrade` writes no record. `carve lint` reports each table-shaped line; close each row with a pipe if you meant a table.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->

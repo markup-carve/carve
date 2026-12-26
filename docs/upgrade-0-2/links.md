@@ -118,7 +118,7 @@ See [^n](/u).
 ```
 :::
 
-**U-131** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `* [d]:` writes an empty list item. A nested item with a definition can also leave a following colon line outside the list.
+**U-131** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `* [d]:` writes an empty list item in 0.1. A nested item with a definition can also leave a following colon line outside the list.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool replaces a consumed definition with `{% %}` and releases a following colon when the complete HTML check passes. Review other shapes.
 
@@ -136,7 +136,7 @@ See [^n](/u).
 
 <small>Spec: C2-B-081, C2-B-083</small>
 
-**U-132** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `[r]:` writes no HTML.
+**U-132** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `[r]:` writes no HTML in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the definition.
 
@@ -152,7 +152,7 @@ See [^n](/u).
 
 <small>Spec: C2-B-081, C2-B-083</small>
 
-**U-134** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `> [f]:` writes one empty block quote.
+**U-134** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `> [f]:` writes one empty block quote in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the quote.
 
@@ -319,7 +319,7 @@ The tail holds a line break and is no tail (C2-I-069), so the source is paragrap
 
 <small>Spec: C2-I-069</small>
 
-**U-234** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[\\^][]` writes a literal backslash and caret in 0.1.
+**U-234** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[\^][]` writes a literal backslash and caret in 0.1.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -497,7 +497,7 @@ a[^blank]
 
 **U-371** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> Attribute blocks glued to an unresolved reference: `[x][no]{.c}{#i}`
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>`, so the HTML is a function of the tree; candidate 7 had restored the typed form from a sidecar fact, which is gone. Review.
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Merged and written as one block in the fixed order, `<p>[x][no]{#i .c}</p>`, so the HTML is a function of the tree. Review.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
@@ -531,7 +531,7 @@ HTML
 
 **U-429** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `# Intro ⏎ ⏎ See </#intro>.` (`carve upgrade --migrate`)
 
-**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+**What to do:** Run `carve upgrade --write --migrate`, which rewrites it as shown. Without `--migrate` the tool leaves the line as it is.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->

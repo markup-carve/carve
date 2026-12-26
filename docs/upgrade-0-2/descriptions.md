@@ -69,7 +69,7 @@ Terms and descriptions own lines by column, like list items. A term follows the 
 
 <small>Spec: C2-B-066, C2-H-040</small>
 
-**U-179** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> A fence after a description mark ends at the description boundary
+**U-179** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> In 0.1 a fence after a description mark ends at the description boundary
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -109,7 +109,7 @@ y
 
 <small>Spec: C2-B-067, C2-B-069</small>
 
-**U-193** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:: ` followed by a tab and `x` writes the tab in the term.
+**U-193** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:: ` followed by a tab and `x` writes the tab in the term in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the term.
 
@@ -214,7 +214,7 @@ a
 
 <small>Spec: C2-B-069, C2-B-076</small>
 
-**U-232** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `: para` then a one-space `
+**U-232** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `:: t` then `: para` then a one-space `| a |` writes a description followed by a table in 0.1.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 

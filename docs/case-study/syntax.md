@@ -70,15 +70,15 @@ Body.
 renders as
 
 ```html
-<section id="intro">
+<section id="Intro">
   <h1>Intro</h1>
   <p>A paragraph.</p>
-  <section id="background">
+  <section id="Background">
     <h2>Background</h2>
     <p>Another paragraph.</p>
   </section>
 </section>
-<section id="next-chapter">
+<section id="Next-chapter">
   <h1>Next chapter</h1>
   <p>Body.</p>
 </section>
@@ -88,7 +88,7 @@ Skipped levels nest by the heading number: a `# H1` followed by
 `### H3` puts the H3 section two levels deep inside the H1 section,
 without synthesizing an intermediate H2.
 
-The fragment URL `https://example.com/page#intro` resolves the same
+The fragment URL `https://example.com/page#Intro` resolves the same
 way whether the id is on `<h1>` or `<section>`: browsers locate the
 first element matching the id. Existing `</#id>` cross-references and
 `[Heading][]` implicit references keep working unchanged. See PART 9
@@ -270,10 +270,10 @@ No need to repeat yourself or keep text in sync.
 `</#id>` resolves against the document's full identifier namespace:
 both explicit `{#id}` attributes and the automatic identifiers defined
 under "Automatic Identifiers" above. So `# Getting Started` is reachable
-as `</#getting-started>` without an explicit attribute. When a bare
+as `</#Getting-Started>` without an explicit attribute. When a bare
 identifier is ambiguous because of duplicate headings, it resolves to
 the first occurrence; target a later one explicitly with its numeric
-suffix (`</#setup-2>`).
+suffix (`</#Setup-2>`).
 
 #### Numbered Cross-References
 
@@ -1414,6 +1414,9 @@ On by default in the conformant core; a processor MAY disable it
 | `<=`        | ≤      | Less or equal    |
 | `>=`        | ≥      | Greater or equal |
 | `+-`        | ±      | Plus/minus       |
+
+The table shows the arrow and comparison runs of Carve 0.2; 0.1 read some of
+them differently (`<=>` was ⇔, and the long arrows did not exist).
 
 **The arrows are a closed set: exactly the spellings in the table**
 (C2-I-115), and `carve fmt` writes each one as typed. A third `-` or `=` is

@@ -16,7 +16,7 @@ Quotes, divs and line blocks follow the same paragraph and column rules as the t
 
 <small>Spec: C2-B-240 to C2-B-253, C2-B-119, C2-B-121</small>
 
-**U-016** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `+` line in a quote
+**U-016** <Badge type="tip" text="rewrite" /> `+` line in a quote
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -73,7 +73,7 @@ two
 
 <small>Spec: C2-B-032, C2-B-059, C2-I-015</small>
 
-**U-130** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `::: |` followed by a tab and `x` writes four `&amp;nbsp;` before `x`, and 0.2 writes the same. An unclosed code fence inside a quoted line block also keeps the following lazy line as code in 0.1.
+**U-130** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unclosed code fence inside a quoted line block keeps the following lazy line as code in 0.1. The sample, `::: |` followed by a tab and `x`, writes four `&nbsp;` before `x` in both versions.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. The tool checks removal of trailing no-break spaces in plain line-block lines. Other ownership differences need review.
 
@@ -128,7 +128,7 @@ two
 
 <small>Spec: C2-B-119</small>
 
-**U-195** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::[`x`]` writes a div label containing a code span.
+**U-195** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `` :::[`x`] `` writes a div label containing a code span in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the div label.
 
@@ -140,7 +140,7 @@ body
 :::
 ```
 ```text
-C2-B-119 and C2-B-121 read the label in the metadata slot without the 0.1 inline rendering.
+C2-B-119 opens a div with a label only behind a space, so `:::[` is text here. With the space, `::: [`, the label is a string and shows the backticks (C2-B-121).
 ```
 ::::
 
@@ -148,7 +148,7 @@ C2-B-119 and C2-B-121 read the label in the metadata slot without the 0.1 inline
 
 **U-209** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `> quoted` then `+` then `- item` then `> more` writes `more` as a paragraph beside the quoted list in 0.1.
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. For this source the tool writes a quoted blank line for the `+`, gives the item the quote mark (U-016) and puts a quoted blank line before `> more` (U-437): `> quoted`, `>`, `> - item`, `>`, `> more`. Review the container boundary where no entry rescues the shape.
+**What to do:** `carve upgrade --write` rewrites this source as shown: a quoted blank line for the `+`, the quote mark on the item (U-016) and a quoted blank line before `> more` (U-437). Review the container boundary in the shapes it reports instead.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
@@ -171,7 +171,7 @@ C2-B-119 and C2-B-121 read the label in the metadata slot without the 0.1 inline
 
 **U-219** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `:::` followed by `::::` opens a nested div in 0.1, including when both lines have a quote prefix.
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. For this source the tool shortens the runs toward the inside, `::::` then `:::` (U-049), which keeps the 0.1 nesting. Review the div structure where it does not.
+**What to do:** `carve upgrade --write` shortens the runs toward the inside, `::::` then `:::` (U-049), which keeps the 0.1 nesting. Review the div structure in the shapes it reports instead.
 
 ::::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
@@ -213,7 +213,7 @@ b
 
 <small>Spec: C2-B-014, C2-B-025, C2-B-076</small>
 
-**U-241** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `::: \\` then `[a` then `b][missing]` writes an unresolved reference fallback with a line feed in 0.1.
+**U-241** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `::: \` then `[a` then `b][missing]` writes an unresolved reference fallback with a line feed in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the fallback in the hardbreak div.
 
@@ -310,7 +310,7 @@ Violets are blue*
 
 <small>Spec: inline Preliminaries</small>
 
-**U-265** <Badge type="info" text="none" /> A run of spaces inside a line of a line block, `Roses  are red`, is written as `&amp;nbsp;`, one per space, in 0.1.
+**U-265** <Badge type="info" text="none" /> A run of spaces inside a line of a line block, `Roses  are red`, is written as `&nbsp;`, one per space, in 0.1.
 
 **What to do:** Nothing; keep the source as it is.
 

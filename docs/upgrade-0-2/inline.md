@@ -192,7 +192,7 @@ _{_
 
 <small>Spec: C2-I-092</small>
 
-**U-198** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `{~a~>~}` writes `&lt;del&gt;a&lt;/del&gt;&lt;ins&gt;&lt;/ins&gt;` in 0.1.
+**U-198** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> `{~a~>~}` writes `<del>a</del><ins></ins>` in 0.1.
 
 **What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. Review the replacement.
 
