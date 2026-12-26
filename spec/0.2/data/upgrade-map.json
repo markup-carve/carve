@@ -99,7 +99,7 @@
       "to": "| a | b |\n^ Caption\n\n  # Heading\n",
       "meaning02": "<table>\n  <caption>Caption\n1 Heading</caption>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table> A line indented past the caret continues the caption (C2-B-148, C2-B-234), where `#` is the caption number. Since the ruling of 24 November (#6508) an unindented line ends the caption, so `# Heading` at column 0 keeps the 0.1 HTML and `carve upgrade` writes nothing for it.",
       "toolEntry": "U-010",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-011",
@@ -137,9 +137,9 @@
       "group": "lists",
       "from": "- step one\n+\n> a note\n- step two\n",
       "to": "- step one\n\n  > a note\n- step two\n",
-      "meaning02": "<ul>\n  <li>step one\n+\n&gt; a note</li>\n  <li>step two</li>\n</ul>",
+      "meaning02": "<ul>\n  <li>step one\n    <blockquote><p>a note</p></blockquote>\n  </li>\n  <li>step two</li>\n</ul> The narrow `+` attaches the block as in 0.1 (C2-B-245); the tool still writes the blank-line form.",
       "toolEntry": "U-014",
-      "silent": true
+      "silent": false
     },
     {
       "id": "U-015",
@@ -147,7 +147,7 @@
       "group": "lists",
       "from": "- a\n+\nsecond\n- b\n",
       "to": "- a\n\n  second\n- b\n",
-      "meaning02": "<ul>\n  <li>a\n+\nsecond</li>\n  <li>b</li>\n</ul> The `+` line is text in 0.2. The spelling with a blank line, `- a`, a blank line, `  second`, `- b`, keeps `second` in the item as a second paragraph, `<li>a\n    <p>second</p>\n  </li>`, but 0.1 wrote that later paragraph of a tight item bare, `<li>a\n    second\n  </li>`, and in 0.2 every paragraph of an item but the first gets `<p>` (C2-H-034, U-019), so no 0.2 source gives the 0.1 HTML.",
+      "meaning02": "<ul>\n  <li>a\n    <p>second</p>\n  </li>\n  <li>b</li>\n</ul> The narrow `+` attaches the paragraph as in 0.1 (C2-B-245). The spelling with a blank line, `- a`, a blank line, `  second`, `- b`, keeps `second` in the item as a second paragraph, `<li>a\n    <p>second</p>\n  </li>`, but 0.1 wrote that later paragraph of a tight item bare, `<li>a\n    second\n  </li>`, and in 0.2 every paragraph of an item but the first gets `<p>` (C2-H-034, U-019), so no 0.2 source gives the 0.1 HTML.",
       "toolEntry": "U-015",
       "silent": true
     },
@@ -157,9 +157,9 @@
       "group": "lists",
       "from": "> quoted\n+\n- a list inside the quote\n",
       "to": "> quoted\n>\n> - a list inside the quote\n",
-      "meaning02": "<blockquote><p>quoted\n+\n- a list inside the quote</p></blockquote>",
+      "meaning02": "<blockquote>\n  <p>quoted</p>\n  <ul>\n    <li>a list inside the quote</li>\n  </ul>\n</blockquote> The narrow `+` attaches the block as in 0.1 (C2-B-245); the tool still writes the blank-line form.",
       "toolEntry": "U-016",
-      "silent": true
+      "silent": false
     },
     {
       "id": "U-017",
@@ -819,7 +819,7 @@
       "to": ":: term\n\n  more term text\n: first description\n",
       "meaning02": "<dl>\n  <dt>term\nmore term text</dt>\n  <dd>first description</dd>\n</dl> A line indented past the term mark continues the term (C2-B-069, C2-B-234). Since the ruling of 24 November (#6508) an unindented line ends the term, so `more term text` at column 0 keeps the 0.1 HTML and `carve upgrade` writes nothing for it.",
       "toolEntry": "U-106",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-107",
@@ -1637,7 +1637,7 @@
       "group": "measured ownership and inline rewrites",
       "from": ":::[`x`]\nbody\n:::\n",
       "to": ":::[`x`]\nbody\n:::\n",
-      "meaning02": "C2-B-119 and C2-B-121 read the label in the metadata slot without the 0.1 inline rendering.",
+      "meaning02": "C2-B-119 opens a div with a label only behind a space, so `:::[` is text here. With the space, `::: [`, the label is a string and shows the backticks (C2-B-121).",
       "toolEntry": "U-195",
       "silent": true
     },
@@ -2179,7 +2179,7 @@
       "to": "|= |\n",
       "meaning02": "C2-B-173 and C2-B-174 make a span mark that cannot join the text of its cell; an empty cell keeps the 0.1 <th scope=\"col\"></th>.",
       "toolEntry": "U-259",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-262",
@@ -2239,7 +2239,7 @@
       "to": "|= A |= < |\n| a |{>^} b |\n",
       "meaning02": "<table>\n  <thead>\n    <tr><th colspan=\"2\" scope=\"col\">A</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td><td>b</td></tr>\n  </tbody>\n</table> C2-B-174: the brace block of a span mark that joins is kept for nothing, and `table-span-marker-attribute` reports it, on both axes.",
       "toolEntry": "U-269",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-271",
@@ -2919,7 +2919,7 @@
       "to": "",
       "meaning02": "<ol type=\"a\" start=\"22\">\n  <li>x</li>\n</ol>\n<ol type=\"i\" start=\"6\">\n  <li>y</li>\n</ol> C2-B-042 fixes the first marker as alphabetic; C2-B-044 splits at `vi.`. Report the two-list boundary for review.",
       "toolEntry": "U-397",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-398",
@@ -2929,7 +2929,7 @@
       "to": "",
       "meaning02": "<ol type=\"i\">\n  <li>x</li>\n</ol>\n<ol type=\"a\" start=\"10\">\n  <li>y</li>\n</ol> C2-B-042 fixes the first marker as roman; C2-B-044 splits at `j.`. Report the two-list boundary for review.",
       "toolEntry": "U-398",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-399",
@@ -2979,7 +2979,7 @@
       "to": "",
       "meaning02": "<ol type=\"i\" data-delim=\")\">\n  <li>one</li>\n</ol>\n<ol type=\"a\" start=\"10\" data-delim=\")\">\n  <li>two</li>\n</ol> C2-B-042 fixes `i)` as roman; C2-B-044 splits at `j)`. Report the two-list boundary for review.",
       "toolEntry": "U-403",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-404",
@@ -2989,7 +2989,7 @@
       "to": "",
       "meaning02": "<ol type=\"a\" start=\"22\" data-delim=\")\">\n  <li>one</li>\n</ol>\n<ol type=\"i\" start=\"6\" data-delim=\")\">\n  <li>two</li>\n</ol> C2-B-042 fixes `v)` as alphabetic; C2-B-044 splits at `vi)`. Report the two-list boundary for review.",
       "toolEntry": "U-404",
-      "silent": false
+      "silent": true
     },
     {
       "id": "U-405",
@@ -3317,7 +3317,7 @@
       "group": "upgrade replay",
       "from": "> a\n+\n- b\n> c\n",
       "to": "> a\n>\n> - b\n>\n> c\n",
-      "meaning02": "<blockquote><p>a\n+\n- b\nc</p></blockquote> With U-016 the item takes the quote mark, and a quote line that 0.1 read as a new paragraph below the item text is then a lazy line of the item (C2-B-012, C2-B-024). A blank line with the shared quote marks keeps the 0.1 blocks. The tool writes it only when the complete 0.1 and 0.2 HTML compare equal.",
+      "meaning02": "<blockquote>\n  <p>a</p>\n  <ul>\n    <li>b\n&gt; c</li>\n  </ul>\n</blockquote> With U-016 the item takes the quote mark, and a quote line that 0.1 read as a new paragraph below the item text is then a lazy line of the item (C2-B-012, C2-B-024). A blank line with the shared quote marks keeps the 0.1 blocks. The tool writes it only when the complete 0.1 and 0.2 HTML compare equal.",
       "toolEntry": "U-437",
       "silent": true
     },

@@ -206,11 +206,11 @@
       "key": "cli",
       "title": "Command line and lint",
       "forYou": "Most 0.1 flags keep their names, and each engine offers the same shared 0.2 commands. Some flags moved to new commands, and `carve lint` now fails a CI job only for a warning or an error, not for a hint.",
-      "todo": "update scripts and CI jobs with the flag table below, and pin the engine version where CI runs `carve fmt --check`.",
+      "todo": "update scripts and CI jobs with the flag changes below, and pin the engine version where CI runs `carve fmt --check`.",
       "summary": "The shared 0.2 commands, the flags that moved, and the new lint exit status.",
-      "why": "[Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The reference engine adds `upgrade`.",
+      "why": "[Tooling](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) specifies the 0.2 commands every engine offers: `render`, `ast`, `fmt`, `lint`, `diagnostics`, `import`, `migrate-ast`, `flatten`, `fix` and `merge`. The JavaScript engine adds `upgrade` and `diff`.",
       "note": "::: warning fmt output may change in 0.2.x\nAny 0.2.x release may write different `carve fmt` bytes for the same input while the writer escape procedure is rebuilt ([#6579](https://github.com/markup-carve/carve/issues/6579)). The output still parses to the same tree, and running `fmt` on its own output changes nothing, unless `fmt` reports a loss or refuses the input. Pin the exact engine version where CI runs `carve fmt --check`, and commit the `fmt --write` rewrite after an upgrade on its own.\n:::",
-      "body": "Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. `carve merge` is restored in 0.2.x with typed conflicts (C2-T-065); `trace` has no 0.2 replacement because there is no portable decision trace. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status (C2-T-031, C2-T-051). The full flag table is in the section [Command line and missing features](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#command-line-and-missing-features).",
+      "body": "Most 0.1 flags keep their names. The ones that move: `--json` and `--ast` become `carve ast`; `migrate --from html` becomes `carve import --from html`, and `migrate --from markdown` becomes `carve import --from gfm`; `--no-raw-html` and `--safe` are the default, and `--raw-html` turns raw HTML on; `fmt --migrate` becomes `carve upgrade --migrate`. `carve merge` is restored in 0.2.x with typed conflicts (C2-T-065); `trace` and `portability` were removed: there is no portable decision trace, and no 0.2 command compares a document with its Djot reading. `carve lint` exits with 1 only for a warning or an error, so a hint never fails a CI job; `--strict` restores the 0.1 status (C2-T-031, C2-T-051). `carve lint --upgrade` also reports spellings that changed since 0.1, without rewriting them. The full flag table is in the section [Command line and missing features](https://github.com/markup-carve/carve/blob/main/spec/0.2/UPGRADING.md#command-line-and-missing-features).",
       "rows": ["U-372", "U-373", "U-421", "U-422"]
     },
     {
@@ -225,7 +225,17 @@
   ]
 ,
   "rowNotes": {
+    "U-163": "`carve upgrade --write` leaves one space after the bullet (U-434) where that keeps the 0.1 task item, as it does here. Review the shapes it reports instead.",
+    "U-167": "`carve upgrade --write` rewrites this source to `|={<} =|` (U-055), which keeps the 0.1 text and alignment. Review the shapes it reports instead.",
+    "U-209": "`carve upgrade --write` rewrites this source as shown: a quoted blank line for the `+`, the quote mark on the item (U-016) and a quoted blank line before `> more` (U-437). Review the container boundary in the shapes it reports instead.",
+    "U-219": "`carve upgrade --write` shortens the runs toward the inside, `::::` then `:::` (U-049), which keeps the 0.1 nesting. Review the div structure in the shapes it reports instead.",
+    "U-372": "nothing for the HTML, which is unchanged, and `carve upgrade` writes no record. `carve lint` reports each marker-shaped line; put a blank line above the first one if you meant a list.",
+    "U-373": "nothing for the HTML, which is unchanged, and `carve upgrade` writes no record. `carve lint` reports each table-shaped line; close each row with a pipe if you meant a table.",
+    "U-423": "only if your 0.1 site registered the wikilinks extension: run `carve upgrade --write --registered-extension wikilinks`, which rewrites it as shown. Without that flag the tool leaves the line as it is.",
+    "U-424": "only if your 0.1 site registered the wikilinks extension: run `carve upgrade --write --registered-extension wikilinks`, which rewrites it as shown. Without that flag the tool leaves the line as it is.",
+    "U-429": "run `carve upgrade --write --migrate`, which rewrites it as shown. Without `--migrate` the tool leaves the line as it is.",
     "U-425": "only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp=\"\">`.",
+    "U-451": "nothing with a 0.2.3 engine, which still writes the 0.1 glyphs. The change is in the unreleased specification after 0.2.3; from that release on, `carve upgrade --write` rewrites the line as shown.",
     "U-449": "only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --write --registered-extension samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered."
   },
   "samples": {

@@ -108,7 +108,7 @@ quoted
 ````
 :::
 
-**U-106** <Badge type="warning" text="escape" /> Text line indented past the mark directly under a term
+**U-106** <Badge type="warning" text="escape" /> <Badge type="warning" text="silent" /> Text line indented past the mark directly under a term
 
 **What to do:** `carve upgrade --write` escapes it, so 0.2 keeps the 0.1 output; nothing to do by hand.
 

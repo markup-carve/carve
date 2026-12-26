@@ -199,7 +199,7 @@ See [ref][].
 ```
 :::
 
-**U-010** <Badge type="tip" text="rewrite" /> Block line indented past the caret directly under a caption line
+**U-010** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> Block line indented past the caret directly under a caption line
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 

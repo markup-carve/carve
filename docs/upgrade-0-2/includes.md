@@ -34,7 +34,7 @@ Some text
 
 **U-184** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> A line below an include directive starts a block of its own, also a second directive
 
-**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. - <span v-pre>\{{</span> e }} ⏎   b keeps the 0.1 HTML only where no resolver is given.
+**What to do:** Review it by hand: `carve upgrade` reports it and leaves the decision to you. <code v-pre>- &#92;{{ e }}</code>, then `  b`, keeps the 0.1 HTML only where no resolver is given.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->

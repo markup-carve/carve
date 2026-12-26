@@ -180,7 +180,7 @@ See[^f]
 
 <small>Spec: C2-B-082, C2-I-036</small>
 
-**U-223** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[^f]: :: t` then a two-space `:
+**U-223** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[^f]: :: t` then a two-space `: | a |` keeps the table in the note's description body in 0.1. A one-space caret line stays outside the note.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 

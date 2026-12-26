@@ -235,7 +235,7 @@ Run.
 
 **U-423** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See [[Main Page]].` (former wikilinks host extension)
 
-**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+**What to do:** Only if your 0.1 site registered the wikilinks extension: run `carve upgrade --write --registered-extension wikilinks`, which rewrites it as shown. Without that flag the tool leaves the line as it is.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->
@@ -249,7 +249,7 @@ See :wiki[Main Page].
 
 **U-424** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `See [[Main Page|home]].` (former wikilinks host extension)
 
-**What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
+**What to do:** Only if your 0.1 site registered the wikilinks extension: run `carve upgrade --write --registered-extension wikilinks`, which rewrites it as shown. Without that flag the tool leaves the line as it is.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->

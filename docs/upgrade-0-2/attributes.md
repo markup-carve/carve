@@ -173,7 +173,7 @@ t
 
 <small>Spec: C2-B-090, C2-B-100, C2-B-101</small>
 
-**U-192** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[]{:r lang}` writes an empty `lang` attribute.
+**U-192** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `[]{:r lang}` writes an empty `lang` attribute in 0.1.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
@@ -189,7 +189,7 @@ t
 
 <small>Spec: C2-A-037</small>
 
-**U-197** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- a` then `  {.k}` then `# H` consumes the attribute without attaching it.
+**U-197** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `- a` then `  {.k}` then `# H` consumes the attribute without attaching it in 0.1.
 
 **What to do:** `carve upgrade --write` rewrites it as shown; nothing to do by hand.
 
