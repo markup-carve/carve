@@ -8383,7 +8383,9 @@
       "path": "/children/0/caption",
       "channel": "render-loss"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -8473,7 +8475,9 @@
       "path": "/children/0/caption",
       "channel": "render-loss"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -8568,7 +8572,9 @@
       "path": "/children/0/children/0/children/0/children/0/children/0/children/1/dir",
       "channel": "render-loss"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
