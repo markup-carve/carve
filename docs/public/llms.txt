@@ -1,0 +1,39 @@
+# Carve
+
+> Carve is a lightweight markup language for documents and the web. Files end in `.crv`. It is not Markdown: `*text*` is bold, `/text/` is italic, and tables have no `|---|` separator row.
+
+Rules that Markdown habits break most often in Carve 0.2:
+
+- Italic is `/text/`, bold is `*text*`. Underline, strikethrough and highlight need braces: `{_text_}`, `{~text~}`, `{=text=}`.
+- A heading starts with `=` or `#` and a space. An id goes on the line above the heading, as `{#id}`, never behind the heading text.
+- Put a blank line before a heading, quote or list that follows paragraph text.
+- `|=` starts a header cell. A cell that holds only `<` joins the cell to its left, and one that holds only `^` joins the cell above. Every row keeps the full number of cells. No cell can span both ways or cross from the head into the body.
+- A caption is a `^ ` line directly below its table, image, code block or quote, with no blank line between.
+- A callout is `::: warning` up to a closing `:::`.
+- A thematic break is `***`. HTML tags are text; raw HTML is off by default.
+
+Check generated source with `npx @markup-carve/carve lint FILE`, or `lint --llms FILE` for a summary grouped by rule.
+
+## Syntax
+
+- [Syntax card for models](https://raw.githubusercontent.com/markup-carve/carve-skill/main/references/syntax.md): the whole core syntax in about 2,300 tokens
+- [Cheat sheet](https://raw.githubusercontent.com/markup-carve/carve/main/docs/cheatsheet.md): every construct with its HTML
+- [Blocks and attributes](https://raw.githubusercontent.com/markup-carve/carve/main/docs/blocks-and-attributes.md): lists, containers, tables, captions and attribute lines
+- [Extensions](https://raw.githubusercontent.com/markup-carve/carve/main/docs/extensions.md): optional features and which of them need enabling
+- [Coming from Markdown](https://raw.githubusercontent.com/markup-carve/carve/main/docs/migrate-from-markdown.md): what changes and how to convert
+
+## Tools
+
+- [Get started](https://raw.githubusercontent.com/markup-carve/carve/main/docs/get-started.md): install and render in JavaScript, PHP and Rust
+- [Command line](https://raw.githubusercontent.com/markup-carve/carve/main/docs/command-line.md): `render`, `lint`, `fmt`, `import` and the other commands
+- [Validation](https://raw.githubusercontent.com/markup-carve/carve/main/docs/validation.md): lint rules and reports
+- [Format conversion](https://raw.githubusercontent.com/markup-carve/carve/main/docs/format-bridges.md): HTML, Markdown, Djot, BBCode and Pandoc
+- [MCP server](https://github.com/markup-carve/carve-mcp): lint, format, render and convert from an MCP client
+- [Agent skill](https://github.com/markup-carve/carve-skill): the authoring skill the syntax card belongs to
+- [Ecosystem](https://raw.githubusercontent.com/markup-carve/carve/main/docs/ecosystem.md): bindings, editors, frameworks and exporters
+
+## Optional
+
+- [Security](https://raw.githubusercontent.com/markup-carve/carve/main/docs/security.md): raw HTML, URL and attribute rules for untrusted input
+- [Comparison](https://raw.githubusercontent.com/markup-carve/carve/main/docs/comparison.md): Carve beside Markdown, Djot and MDX
+- [Specification](https://raw.githubusercontent.com/markup-carve/carve/main/spec/0.2/README.md): the normative chapters
