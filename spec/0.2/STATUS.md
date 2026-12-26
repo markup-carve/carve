@@ -1609,3 +1609,24 @@ The ruling of 25 December 2026, maintainer, on [#8815](https://github.com/markup
 ## Engine gaps for the labels of notes in an export
 
 The ruling on [#8808](https://github.com/markup-carve/carve/issues/8808) gives each note of an expanded tree a label of its own in the Markdown, plain-text and ANSI exports (C2-N-098, CC-9195 to CC-9204, CC-9238 and CC-9239). carve-js `f8a98328` and carve-php `9d282671` write every note with its key and drop the later ones with the same key, so they differ in all of these cases but CC-9200. carve-rs `9c4e1f1e` differs in CC-9195 to CC-9199 and CC-9201 to CC-9204; the last two cases are not measured there. The readiness adapters now serve the files of an export case to its parse.
+
+## Engine gaps for the case bundle of 26 December
+
+Measured on the engine `main` heads carve-js `7ad4fca7`, carve-php `d45daada` and carve-rs `7e900614`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9188 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847), [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806) | differs | pass | differs |
+| CC-9192 | [#3323](https://github.com/markup-carve/carve/issues/3323), [carve-php#7866](https://github.com/markup-carve/carve-php/pull/7866) | differs | pass | pass |
+| CC-9207 | [#8812](https://github.com/markup-carve/carve/issues/8812) | pass | pass | differs |
+| CC-9209 | [#8812](https://github.com/markup-carve/carve/issues/8812) | pass | differs | pass |
+| CC-9226 | [#8812](https://github.com/markup-carve/carve/issues/8812) | pass | differs | differs |
+| CC-9241 to CC-9248 | [#8801](https://github.com/markup-carve/carve/issues/8801) | pass | pass | differs |
+| CC-9250 | [carve-rs#6321](https://github.com/markup-carve/carve-rs/issues/6321) | pass | differs | differs |
+| CC-9251, CC-9252 | [carve-rs#6321](https://github.com/markup-carve/carve-rs/issues/6321) | pass | pass | differs |
+| CC-9253, CC-9254, CC-9256 to CC-9260 | [#8817](https://github.com/markup-carve/carve/issues/8817), [#8818](https://github.com/markup-carve/carve/issues/8818), [carve-js#6915](https://github.com/markup-carve/carve-js/issues/6915) | differs | differs | differs |
+| DR-057 to DR-059 | [#8822](https://github.com/markup-carve/carve/issues/8822) | pass | differs | differs |
+
+In CC-9250 the losses of carve-php have no `includedBy` ([carve-php#7871](https://github.com/markup-carve/carve-php/issues/7871)). The readiness runner does not compare that field, so it counts the case as passed there.
+
+The other cases of this bundle pass in all three: CC-9189 to CC-9191, CC-9208, CC-9234 to CC-9237, CC-9255, DR-055, DR-056, EXT-186, EXT-187 and the import fixtures of [#3323](https://github.com/markup-carve/carve/issues/3323) and [carve-php#7866](https://github.com/markup-carve/carve-php/pull/7866), with the corrected `test-gfm-a8f0db2a02`.

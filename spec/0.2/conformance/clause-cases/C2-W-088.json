@@ -14408,6 +14408,209 @@
   {"id":"CC-9231","clauses":["C2-W-088","C2-W-067"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"the texts behind a soft break of a cell keep their escapes (carve#8805)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","columns":[{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"Bob"},{"type":"soft_break"},{"type":"text","value":"is "},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" `c` "},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" ~s~ /e/ *x*"}]}]}]}]}]}]},"options":{},"expected":{"carve":"| Bob is /CEO/ \\`c\\` /CEO/ \\~s~ \\/e/ \\*x* |\n","diagnostics":[{"code":"structure-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/1","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
   {"id":"CC-9232","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"the texts behind a hard break in a footnote of a cell keep their escapes (carve#8805)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","columns":[{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"inline_footnote","children":[{"type":"text","value":"Bob"},{"type":"hard_break"},{"type":"text","value":"is"}]},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" `c` "},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" ~s~ /e/ *x*"}]}]}]}]}]}]},"options":{},"expected":{"carve":"| ^[Bob\\ is]/CEO/ \\`c\\` /CEO/ \\~s~ \\/e/ \\*x* |\n","diagnostics":[{"code":"structure-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/0/children/1","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
   {"id":"CC-9233","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"the texts behind a blank text that starts a line of a paragraph keep their escapes (carve#8805)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"Bob"},{"type":"hard_break"},{"type":"text","value":" "},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" `c` "},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" ~s~ /e/ *x*"}]}]},"options":{},"expected":{"carve":"Bob\\\n /CEO/ \\`c\\` /CEO/ \\~s~ \\/e/ \\*x*\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/2/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
-  {"id":"CC-9249","clauses":["C2-W-088","C2-W-059"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"the texts behind a line comment and a hard break of a cell keep their escapes (carve#8805)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","columns":[{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"B"},{"type":"comment","form":"line","value":"c"},{"type":"hard_break"},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" #a *b* c"}]}]}]}]}]}]},"options":{},"expected":{"carve":"| B %% c\\ |\n+ /CEO/ \\#a \\*b* c |\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/1/value","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/2","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]}
+  {"id":"CC-9249","clauses":["C2-W-088","C2-W-059"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"the texts behind a line comment and a hard break of a cell keep their escapes (carve#8805)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","columns":[{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"B"},{"type":"comment","form":"line","value":"c"},{"type":"hard_break"},{"type":"emphasis","children":[{"type":"text","value":"CEO"}]},{"type":"text","value":" #a *b* c"}]}]}]}]}]}]},"options":{},"expected":{"carve":"| B %% c\\ |\n+ /CEO/ \\#a \\*b* c |\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/1/value","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/0/children/0/children/0/children/0/children/0/children/2","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {
+   "id": "CC-9226",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-117"
+   ],
+   "why": "C2-W-088: This comparison, like the verify comparison, covers the whole group: behind a difference it goes on from the next line of the leaf block where the parse and the tree start the same node again.",
+   "summary": "text behind a raw inline with a blank line in its value keeps its escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "raw_inline",
+        "format": "html",
+        "value": "a\n\nb"
+       },
+       {
+        "type": "text",
+        "value": " *x* [c](d)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a\n\nb`{=html} \\*x* \\[c](d)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9207",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not, including nested constructs at different offsets.",
+   "summary": "text of a table cell that starts with a blank keeps its escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": " b"
+               },
+               {
+                "type": "text",
+                "value": " *c*"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "image",
+                "src": "i.png",
+                "alt": "i"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "|  b \\*c* | ![i](i.png) |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+    "id": "CC-9188",
+    "clauses": [
+      "C2-W-088",
+      "C2-W-117"
+    ],
+    "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+    "summary": "a text in a pair over two lines in a note keeps its escape behind the prefix of a quote",
+    "kind": "write",
+    "tree": {
+      "type": "document",
+      "astVersion": "3.0",
+      "children": [
+        {
+          "type": "block_quote",
+          "children": [
+            {
+              "type": "definition_list",
+              "children": [
+                {
+                  "type": "definition_term",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "t"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "comment",
+                  "form": "line",
+                  "value": " c"
+                },
+                {
+                  "type": "soft_break"
+                },
+                {
+                  "type": "inline_footnote",
+                  "children": [
+                    {
+                      "type": "delete",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "*c*"
+                        },
+                        {
+                          "type": "soft_break"
+                        },
+                        {
+                          "type": "text",
+                          "value": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": {},
+    "expected": {
+      "carve": "> :: t\n>\n> %%  c\n> ^[{-\\*c*\n> b-}]\n"
+    },
+    "from": []
+  }
  ]
 }

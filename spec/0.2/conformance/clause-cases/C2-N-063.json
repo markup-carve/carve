@@ -1,0 +1,68 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9250",
+   "clauses": [
+    "C2-N-063",
+    "C2-N-087",
+    "C2-T-020"
+   ],
+   "why": "C2-N-063: A failure in an included file is reported at the include node in that file. The range of a finding is counted in the file of the node its path names (C2-A-173, C2-N-053).",
+   "summary": "the render losses of included content name their file and place while an extension is enabled (carve-rs#6321)",
+   "kind": "render",
+   "input": "a\n\n{{ b.crv }}\n\n{{ c.crv }}\n",
+   "files": {
+    "b.crv": {
+     "text": "x\n\n```=latex\nq\n```\n\n{{ d.crv }}\n"
+    }
+   },
+   "options": {
+    "extensions": [
+     "carve.wiki"
+    ]
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "raw-format-dropped",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 3,
+      "column": 1,
+      "file": "b.crv",
+      "includedBy": [
+       {
+        "line": 3,
+        "column": 1
+       }
+      ]
+     },
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 7,
+      "column": 1,
+      "file": "b.crv",
+      "includedBy": [
+       {
+        "line": 3,
+        "column": 1
+       }
+      ]
+     },
+     {
+      "code": "include-unresolved",
+      "channel": "render-loss",
+      "severity": "warning",
+      "line": 5,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}
