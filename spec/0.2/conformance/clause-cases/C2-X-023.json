@@ -2718,7 +2718,8 @@
       "path": "/children/0/fallback/0/value"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
