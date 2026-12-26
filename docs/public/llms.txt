@@ -7,7 +7,7 @@ Rules that Markdown habits break most often in Carve 0.2:
 - Italic is `/text/`, bold is `*text*`. Underline, strikethrough and highlight need braces: `{_text_}`, `{~text~}`, `{=text=}`.
 - A heading starts with `=` or `#` and a space. An id goes on the line above the heading, as `{#id}`, never behind the heading text.
 - Put a blank line before a heading, quote or list that follows paragraph text.
-- `|=` starts a header cell. A cell that holds only `<` joins the cell to its left, and one that holds only `^` joins the cell above. Every row keeps the full number of cells. No cell can span both ways or cross from the head into the body.
+- A header cell is `|= Name |`, with a space after `|=`. A cell that holds only `<` joins the cell to its left, and one that holds only `^` joins the cell above. Every row keeps the full number of cells. No cell can span both ways or cross from the head into the body.
 - A caption is a `^ ` line directly below its table, image, code block or quote, with no blank line between.
 - A callout is `::: warning` up to a closing `:::`.
 - A thematic break is `***`. HTML tags are text; raw HTML is off by default.
