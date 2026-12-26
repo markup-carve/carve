@@ -327,6 +327,156 @@
    "diagnosticsOrdered": true
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-9380",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "HTML keeps the notes in the text of a refused link (carve-rs#6366)",
+   "kind": "render",
+   "input": "[a[^n] ^[note]](javascript:1)\n\n[^n]: N\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>a[^n] note</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9381",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the Markdown export keeps the notes in the text of a refused link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[a[^n] ^[note]](javascript:1)\n\n[^n]: N\n",
+   "to": "markdown",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "a[^n\\] note\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9382",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the plain-text export keeps the notes in the text of a refused link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[a[^n] ^[note]](javascript:1)\n\n[^n]: N\n",
+   "to": "plain",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "a[^n] note\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9383",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the ANSI export keeps the notes in the text of a refused link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[a[^n] ^[note]](javascript:1)\n\n[^n]: N\n",
+   "to": "ansi",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "a[^n] note\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9384",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "HTML keeps the notes in the text of a refused link inside another link (carve-rs#6366)",
+   "kind": "render",
+   "input": "[x [a[^n] ^[note]](javascript:1)](/u)\n\n[^n]: N\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p><a href=\"/u\" rel=\"nofollow ugc\">x a[^n] note</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9385",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the Markdown export keeps the notes in the text of a refused link inside another link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[x [a[^n] ^[note]](javascript:1)](/u)\n\n[^n]: N\n",
+   "to": "markdown",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "[x a\\[^n\\] note](/u)\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9386",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the plain-text export keeps the notes in the text of a refused link inside another link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[x [a[^n] ^[note]](javascript:1)](/u)\n\n[^n]: N\n",
+   "to": "plain",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "x a[^n] note\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9387",
+   "clauses": [
+    "C2-H-163",
+    "C2-H-165"
+   ],
+   "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165) C2-H-165: An inline node is written as the plain text of its children ... a footnote reference as `[^` and its key and `]` ... These inline forms hold for an inline node that is degraded while its block stays, and for every node inside it at any depth.",
+   "summary": "the ANSI export keeps the notes in the text of a refused link inside another link (carve-rs#6366)",
+   "kind": "export",
+   "input": "[x [a[^n] ^[note]](javascript:1)](/u)\n\n[^n]: N\n",
+   "to": "ansi",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "output": "\u001b[4m\u001b[34mx a[^n] note\u001b[0m\u001b[2m (/u)\u001b[0m\n"
+   },
+   "from": []
+  }
  ]
 }
