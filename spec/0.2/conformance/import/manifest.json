@@ -17,9 +17,7 @@
           "ticket-carve-7681",
           "ticket-carve-7683"
         ],
-        "rs": [
-          "ticket-carve-rs-6365-html"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -34,7 +32,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
@@ -2181,9 +2179,7 @@
           "test-gfm-92d48992b6",
           "test-gfm-cbb0415f00"
         ],
-        "rs": [
-          "ticket-carve-rs-6365"
-        ]
+        "rs": []
       },
       "causes": [
         {
@@ -2198,7 +2194,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 1
+            "rs": 0
           }
         },
         {
