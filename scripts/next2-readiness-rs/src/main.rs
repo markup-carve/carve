@@ -10,18 +10,6 @@ thread_local! {
     static INCLUDES: RefCell<Option<carve::include::Includes>> = const { RefCell::new(None) };
 }
 
-fn diagnostics(items: Vec<carve::diagnostic::Diagnostic>) -> Value {
-    Value::Array(items.into_iter().map(|d| json!({
-        "code": d.code, "channel": d.channel, "severity": d.severity,
-        "message": d.message, "path": d.path, "file": d.file,
-        "line": d.pos.as_ref().map(|p| p.start_line),
-        "column": d.pos.as_ref().map(|p| p.start_column),
-        "endLine": d.pos.as_ref().map(|p| p.end_line),
-        "endColumn": d.pos.as_ref().map(|p| p.end_column),
-        "range": d.pos.as_ref().map(|p| json!({"startOffset": p.start_offset, "endOffset": p.end_offset})),
-    })).collect())
-}
-
 /// Every engine answer is read here: without serde's 128-level limit, and an
 /// unreadable answer is a harness error, never `Null`.
 fn decode(source: &str) -> Result<Value, Value> {
@@ -421,7 +409,7 @@ fn fixed_output_case(c: &Value) -> Result<Value, carve::api::Error> {
     } else {
         host.render_with_diagnostics(c["input"].as_str().unwrap_or(""), &opts)?
     };
-    Ok(json!({"html": r.html, "diagnostics": r.diagnostics}))
+    Ok(json!({"html": r.html, "diagnostics": r.diagnostics, "suppressed": r.suppressed_diagnostics}))
 }
 
 /// The Markdown, plain-text and ANSI exports (C2-T-003, C2-H-209), through the
@@ -551,13 +539,13 @@ fn run(c: &Value) -> Value {
                 return json!({"unsupported":"case options need a resolver or host configuration"});
             }
             let tree = if c.get("tree").is_some() && kind == "render" {
-                match carve::reader::read_tree_value(c["tree"].clone()) {
-                    Ok(read) => match carve::render_tree_with_diagnostics(read.document(), &o) {
-                        Ok(out) => return json!({"html":out.html,"diagnostics":diagnostics(out.diagnostics)}),
-                        Err(e) => return json!({"error":e.to_string()}),
-                    },
-                    Err(e) => return json!({"error":e.to_string()}),
-                }
+                let rendered = decode_tree(&c["tree"].to_string())
+                    .and_then(|tree| carve::api::render_tree_with_diagnostics(&tree, &o));
+                return match rendered {
+                    Ok(out) => json!({"html":out.html,"diagnostics":out.diagnostics,
+                        "suppressed":out.suppressed_diagnostics}),
+                    Err(error) => layout_refusal(&error),
+                };
             } else { carve::tree_json(input, &o) };
             let tree = match decode(&tree) { Ok(tree) => tree, Err(error) => return error };
             if kind == "parse" {
@@ -568,8 +556,12 @@ fn run(c: &Value) -> Value {
                         "path":error.path()}),
                 };
             }
-            let output = carve::render_with_diagnostics(input, &o);
-            let mut found = diagnostics(output.diagnostics);
+            // The library call, as for parse: its entries hold every field, `includedBy` too (C2-T-020).
+            let output = match carve::api::render_with_diagnostics(input, &o) {
+                Ok(output) => output,
+                Err(error) => return layout_refusal(&error),
+            };
+            let mut found = json!(output.diagnostics);
             if c["area"] == "examples" && c["expected"].get("diagnostics").is_some() {
                 match (lint_record(c, &o), found.as_array_mut()) {
                     (Ok(Value::Array(lint)), Some(found)) => found.extend(lint),
@@ -577,7 +569,8 @@ fn run(c: &Value) -> Value {
                     _ => {}
                 }
             }
-            json!({"tree":tree,"html":output.html,"diagnostics":found})
+            json!({"tree":tree,"html":output.html,"diagnostics":found,
+                "suppressed":output.suppressed_diagnostics})
         }
         "lint" => {
             let mut result = match lint_record(c, &o) { Ok(found) => json!({"diagnostics":found}), Err(refused) => return refused };
@@ -655,6 +648,19 @@ mod tests {
             "options":{"includes":{"file":"main.crv"}}, "files":{"d.crv":{"text":"[x][y]\n"}}}));
         assert_eq!(output["diagnostics"][0]["code"], "unresolved-reference-link", "{output}");
         assert_eq!(output["diagnostics"][0]["file"], "d.crv", "{output}");
+    }
+
+    #[test]
+    fn render_reports_the_fields_a_parse_reports() {
+        let files = json!({"b.crv":{"text":"x\n\n{{ gone.crv }}\n"}});
+        let answer = |kind: &str, input: &str| run(&json!({"kind":kind, "input":input, "options":{}, "files":files}));
+        let (render, parse) = (answer("render", "{{ b.crv }}\n"), answer("parse", "{{ b.crv }}\n"));
+        assert_eq!(render["diagnostics"][0], parse["diagnostics"][0], "C2-T-020");
+        assert_eq!(render["diagnostics"][0]["includedBy"], json!([{"range":{"startOffset":0,"endOffset":11}}]), "{render}");
+        let render = answer("render", &"{{ gone.crv }}\n\n".repeat(101));
+        let failed = render["diagnostics"].as_array().into_iter().flatten().filter(|d| d["code"] == "include-not-found").count();
+        // One include entry past the cap of C2-T-024 and one loss past that of C2-H-205.
+        assert_eq!((failed, &render["suppressed"]), (100, &json!(2)));
     }
 
     #[test]

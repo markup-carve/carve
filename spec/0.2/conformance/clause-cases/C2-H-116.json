@@ -313,6 +313,40 @@
    "diagnosticsComplete": true
   },
   "from": []
+ },
+  {
+  "id": "CC-9276",
+  "clauses": [
+   "C2-H-116",
+   "C2-H-205"
+  ],
+  "why": "C2-H-116: An authored attribute with a reserved name is dropped on every element, with `roundtrip` on or off, and reported as the render loss `carrier-attribute-dropped`.",
+  "summary": "a reserved name in a container whose renderer is on is reported once (carve-rs#6328)",
+  "kind": "render",
+  "input": "::: details \"S\"\nx [t]{data-carve-raw=x}\n:::\n",
+  "options": {
+   "extensions": [
+    "carve.details"
+   ],
+   "renderers": {
+    "carve.details": "standard"
+   }
+  },
+  "expected": {
+   "diagnostics": [
+    {
+     "code": "carrier-attribute-dropped",
+     "channel": "render-loss",
+     "severity": "warning",
+     "range": {
+      "startOffset": 22,
+      "endOffset": 38
+     }
+    }
+   ],
+   "diagnosticsComplete": true
+  },
+  "from": []
  }
  ]
 }
