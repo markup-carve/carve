@@ -924,7 +924,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: A fix is left out where a reference that resolved before it no longer resolves after it, or resolves to another definition",
    "summary": "A strong fix in a reference label is left out where its definition would no longer match (carve#8810)",
    "kind": "cli",
    "args": [
@@ -944,7 +944,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: A fix is left out where a reference that resolved before it no longer resolves after it, or resolves to another definition",
    "summary": "A closing hash run stays where a heading reference names it (carve#8810)",
    "kind": "cli",
    "args": [
@@ -964,7 +964,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "A strong fix is left out at each use of a label that its definition keeps, and another rule is still fixed (carve#8810)",
    "kind": "cli",
    "args": [
@@ -984,7 +984,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Fixes that change a reference and its heading alike, as in `# **N**` and `[**N**][]`, are judged together, and both are made.",
    "summary": "A strong fix that changes a heading and its reference alike is made (carve#8810)",
    "kind": "cli",
    "args": [
@@ -1004,7 +1004,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: A fix is left out where a reference that resolved before it no longer resolves after it, or resolves to another definition",
    "summary": "A strong fix stays out of a label that a second reference and the definition share (carve#8817)",
    "kind": "cli",
    "args": [
@@ -1024,7 +1024,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: A fix is left out where a reference that resolved before it no longer resolves after it, or resolves to another definition",
    "summary": "A strike fix stays out of a label that an image shares (carve#8817)",
    "kind": "cli",
    "args": [
@@ -1044,7 +1044,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: A fix is left out where a reference that resolved before it no longer resolves after it, or resolves to another definition",
    "summary": "A strong fix that would give a label to another definition is left out (carve#8817)",
    "kind": "cli",
    "args": [
@@ -1064,7 +1064,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "A strong fix outside a kept label is made (carve#8818)",
    "kind": "cli",
    "args": [
@@ -1084,7 +1084,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "A strong fix in the text of a reference is made where its label is kept (carve#8818)",
    "kind": "cli",
    "args": [
@@ -1104,7 +1104,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "A heading that a definition keeps from its label is fixed (carve#8818)",
    "kind": "cli",
    "args": [
@@ -1124,7 +1124,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "Thirty fixes between a kept label and its definition are made (carve-js#6915)",
    "kind": "cli",
    "args": [
@@ -1144,7 +1144,7 @@
    "clauses": [
     "C2-T-049"
    ],
-   "why": "C2-T-049: `lint --fix` rewrites each finding of a rule whose row in `data/lint-rules.json` has a `fix` to the one replacement its message names, at the range of the finding",
+   "why": "C2-T-049: Its finding is still reported, and every other fix is made.",
    "summary": "Two fixes of which one stands around the other are both made (carve#8818)",
    "kind": "cli",
    "args": [

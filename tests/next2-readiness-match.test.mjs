@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { equal, deepStrictEqual } from 'node:assert/strict'
-import { diagnosticLinesMatch, fileSource, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
+import { diagnosticLinesMatch, fileSource, includeChainMatches, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
 
 test('geometry is compared only on nodes whose expected entry states pos', () => {
   const expected = [{ type: 'paragraph', children: [{ type: 'text', value: 'x', pos: { startOffset: 1 } }] }]
@@ -38,4 +38,29 @@ test('a finding in an included file is placed in every form a fixture gives the 
   for (const file of ['[x]\n', { text: '[x]\n' }, { bytes: '5b 78 5d 0a' }]) equal(String(fileSource(file)), '[x]\n')
   equal(fileSource({ error: 'not-found' }), undefined)
   equal(fileSource(undefined), undefined)
+})
+
+test('an include chain matches as a whole, each link placed in the file that holds the include', () => {
+  const files = { 'b.crv': 'é\n\n é {{ c.crv }}\n' }
+  const sourceOfFile = file => file === undefined ? 'a\n\n{{ b.crv }}\n' : files[file]
+  const matches = (actual, expected) => includeChainMatches(actual, expected, sourceOfFile)
+  const outer = { range: { startOffset: 3, endOffset: 14 } }
+  const inner = { file: 'b.crv', range: { startOffset: 8, endOffset: 19 } }
+  const expected = [{ line: 3, column: 1 }, { file: 'b.crv', line: 3, column: 4 }]
+  equal(matches([outer, inner], expected), true)
+  equal(matches([outer], [expected[0]]), true)
+
+  equal(matches(undefined, expected), false, 'missing')
+  equal(matches([], expected), false, 'empty')
+  equal(matches([outer], expected), false, 'too short')
+  equal(matches([outer, inner], [expected[0]]), false, 'too long')
+  equal(matches([inner, outer], expected), false, 'wrong order')
+  equal(matches([outer, { ...inner, range: { startOffset: 5, endOffset: 19 } }], expected), false, 'wrong column')
+  equal(matches([{ range: { startOffset: 0, endOffset: 1 } }, inner], expected), false, 'wrong line')
+  equal(matches([outer, { range: inner.range }], expected), false, 'link without its file')
+  equal(matches([outer, { ...inner, file: 'c.crv' }], expected), false, 'wrong file')
+  for (const range of [undefined, null, {}, { startOffset: -1 }, { startOffset: 99 }]) {
+    equal(matches([outer, { file: 'b.crv', range }], expected), false, 'link without a usable range')
+  }
+  equal(matches([{ range: { startOffset: 99 } }], [{ line: 4, column: 1 }]), false, 'offset past the end')
 })
