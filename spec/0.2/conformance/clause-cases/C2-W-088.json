@@ -14987,6 +14987,252 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9354",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "text that spells a lost raw node stays text (carve#8851)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "q"
+       },
+       {
+        "type": "raw_inline",
+        "format": "html",
+        "value": "a<b>"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "<b>"
+       },
+       {
+        "type": "text",
+        "value": "{=html}"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`q``a<b>`\\{=html}\n\n`a<b>`\\{=html}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9355",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "text that spells a lost attribute stays text (carve#8851)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x",
+        "attrs": {
+         "keyValues": [
+          [
+           "onclick",
+           "y"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "{onclick=y}"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x\n\n`ab`\\{onclick=y}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/attrs"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9356",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "text behind a copied citation source takes the backslash (carve#8851)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "citation_group",
+        "raw": "[@a]",
+        "children": [
+         {
+          "type": "citation",
+          "key": "a",
+          "namespace": "citation"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "(u)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[@a]\\(u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9357",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "text that lost its first line feed keeps its escape (carve#8851)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "\n*h*"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n\\*h*\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9358",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "text that lost its first line feed does not start a block (carve#8851)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "\n- h"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n\n\\- h\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
