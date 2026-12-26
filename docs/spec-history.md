@@ -29,7 +29,7 @@ Tooling became the tenth document in candidate 7. Later candidates recorded revi
 The sections below record decisions for the 0.1 specification. Their `CARVE-P` ids and `resources/spec/` references are historical and do not define 0.2 behavior.
 
 The ten `spec/0.2` documents define current behavior; `resources/grammar.ebnf`
-and the 0.1 corpus describe the historical 0.1 line. For current rules, read the
+on the `0.1` branch and the 0.1 corpus describe the historical 0.1 line. For current rules, read the
 [Carve 0.2 specification index](./grammar). This page keeps the 0.1 history
 needed to understand source-compatibility changes.
 
@@ -190,7 +190,7 @@ carve#1532, carve#1533, carve#1549).
 
 The ticket numbers below used to sit inside the active clauses of
 `21-writer-carve-markdown.ebnf`. The design reasons moved to
-[Technical rationale](./technical-rationale.md#make-the-tree-portable).
+[Technical rationale](./technical-rationale.md#carve-writer).
 
 - §6 two spaces after a letter or roman-numeral ordered marker: carve#4811.
 - §6 an italic holding a word-flanked `/` is written braced: carve#4810.
@@ -289,7 +289,7 @@ entries named nothing, and a host writing `denyBlock(['definition_term'])` got
 silence, which profiles.md calls the specific failure a normative vocabulary
 exists to prevent. The design reasons for the rest of
 `24-ast-contract.ebnf` are in
-[Technical rationale](./technical-rationale.md#make-the-tree-portable).
+[Technical rationale](./technical-rationale.md#ast-contract).
 
 ## AST position implementation history
 
@@ -316,7 +316,7 @@ conformance reports, not the normative grammar.
   The position was not a consequence of Markdown having no caption syntax.
 
 The design reasons for `22-writer-targets.ebnf` are in
-[Technical rationale](./technical-rationale.md#keep-a-single-output-contract).
+[Technical rationale](./technical-rationale.md#writer-targets).
 
 ## NUL values at AST ingest
 
@@ -340,7 +340,7 @@ removed from PART 9 and PART 12 (carve#494, carve#533).
 
 The ticket numbers below used to sit inside the active clauses of
 `19-html-serialization.ebnf`. The design reasons moved to
-[Technical rationale](./technical-rationale.md#keep-a-single-output-contract).
+[Technical rationale](./technical-rationale.md#html-serialization).
 
 - R4, a marker-derived class appended after authored classes
   (`class="verse line-block"`): carve#2328 and carve#2338.
@@ -495,7 +495,7 @@ not taken.
 The ticket numbers and comparisons below used to sit inside the active clauses
 of `14-semantics-blocks.ebnf`. The clauses now state only the rule; this list
 keeps where each one came from. The design reasons moved to
-[Technical rationale](./technical-rationale.md#separate-the-stages).
+[Technical rationale](./technical-rationale.md#block-semantics).
 
 Provenance:
 

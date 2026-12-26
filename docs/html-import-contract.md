@@ -84,7 +84,7 @@ Changed in 0.2: 0.1 had two calls, `htmlToAst` and `htmlToCarve`, and a stated i
 
 A render of Carve with the `roundtrip` option writes reserved `data-carve-*` attributes, called carriers, on the elements whose Carve meaning HTML cannot show: a generated heading id, a reference link, an autolink, a list's tightness, a footnote label, and others. The importer reads a carrier where it stands and never keeps it as an attribute. An element without a carrier is read by the ordinary mapping, so one input can mix both, element by element.
 
-In the unreleased specification after 0.2.2, a `<template data-carve-frontmatter>` holds a complete [metadata block](./metadata-blocks) as escaped Carve text. The importer accepts it at the document root or directly inside a heading section. It reads the text as Carve and restores all the blocks in place if there is at least one and all are frontmatter. Markup or a mix of block types invalidates the carrier.
+Since 0.2.3, a `<template data-carve-frontmatter>` holds a complete [metadata block](./metadata-blocks) as escaped Carve text. The importer accepts it at the document root or directly inside a heading section. It reads the text as Carve and restores all the blocks in place if there is at least one and all are frontmatter. Markup or a mix of block types invalidates the carrier.
 
 This is a heading with a generated id, a reference link and an autolink, rendered with `roundtrip`:
 
@@ -145,13 +145,14 @@ The renderer's other conventions need no carrier and apply to every input: the `
 
 ## API and command line
 
-The library call is `importDocument(input, options)` from `@markup-carve/carve`. It is also exported from `@markup-carve/carve/import`, with the same options. The options of the core entry:
+The library call is `importDocument(input, options)` from `@markup-carve/carve`. `@markup-carve/carve/import` exports it too, with the same options for HTML; only that entry also reads Markdown, GFM and Djot. The options of the core entry:
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `from` | required | `'html'` for this HTML contract. Every engine also reads `bbcode` under C2-T-076 to C2-T-079; the reference engine's `markdown`, `gfm` and `djot` are outside the shared contract. |
+| `from` | required | `'html'` for this HTML contract. Every engine also reads `bbcode` under C2-T-076 to C2-T-079; `markdown`, `gfm` and `djot` are outside the shared contract, and in JavaScript only `@markup-carve/carve/import` reads them. |
 | `rawHtml` | `false` | Keeps comments and raw elements as raw nodes instead of dropping them. See [Comments and raw content](#comments-and-raw-content). |
 | `adapter` | `'generic'` | The editor that wrote the HTML. See [Editor adapters](#editor-adapters). |
+| `alignmentClasses` | `{}` | Maps `left`, `center` and `right` to a class name each. An aligned `<p>`, `<div>` or heading gets the class instead of an `align` or `style` key. |
 | `listTable` | `false` | Writes a table whose cells hold blocks as a list table. See [Tables whose cells hold blocks](#tables-whose-cells-hold-blocks). |
 | `labels` | the defaults | The label map the HTML was rendered with, so generated accessible names are recognized. See [Generated names and labels](#generated-names-and-labels). |
 | `strictLosses` | `false` | Turns every loss entry, the importer's and the writer's, into an error. |
@@ -182,7 +183,7 @@ carve import --from html --strict-losses --allow-loss import-whitespace-normaliz
 | `--report-losses PATH` | writes the record as a JSON report |
 | `--output PATH`, `-o PATH` | writes the source to a file |
 
-`labels`, `maxNodes` and `maxDepth` have no flags; use the library call when the HTML was rendered with a custom label map or when the caller needs an input budget.
+`alignmentClasses`, `labels`, `maxNodes` and `maxDepth` have no flags; use the library call to map alignment to classes, when the HTML was rendered with a custom label map or when the caller needs an input budget.
 
 Exit statuses a script should handle:
 
@@ -683,7 +684,7 @@ Reported: nothing.
 
 ### Alignment
 
-A cell's alignment comes from `align`, or from a `style` spelled exactly as a render writes it: `text-align: left;`, `text-align: right;` or `text-align: center;`, and for vertical alignment `vertical-align: top;`, `middle;`, `bottom;` or `baseline;`. Both may stand in one `style`, in that order, separated by one space. When an attribute and a declaration give the same axis, the declaration wins and the attribute is reported. Values of `align`, `valign` and `scope` ignore letter case.
+A cell's alignment comes from `align` and `valign`, or from the `text-align` and `vertical-align` declarations of its `style`. The importer reads the `style` as CSS declarations: letter case and spacing do not matter, and the last declaration of a property wins unless an earlier one is marked `!important`. `text-align` takes `left`, `right` or `center`, and `vertical-align` takes `top`, `middle`, `bottom` or `baseline`. When an attribute and a declaration give the same axis, the declaration wins and the attribute is reported. Values of `align`, `valign` and `scope` ignore letter case.
 
 Alignments are then resolved backward: a body cell that shows its header cell's alignment takes it from the header, and a headless table whose column cells all agree gives the alignment to the column. A cell that differs keeps its own mark.
 
@@ -695,15 +696,15 @@ Alignments are then resolved backward: a body cell that shows its header cell's 
 ```
 
 ```crv
-|={~} H |={style=text-align:center} I |={>} J |
+|={~} H |={~} I |={>} J |
 | a | b |{<} c |
 ```
 
 Reported: nothing.
 
-A `style` spelled any other way is not parsed. `text-align:center` without the space and the semicolon stays a `style` key on the cell, as the second header shows, and the renderer writes it back as it stands.
+A declaration that gives an alignment is removed from the `style`, and the other declarations stay as a `style` key. A `style` that gives no alignment, such as `text-align: justify`, is kept as written.
 
-Changed in 0.2: 0.1 read cell CSS case-insensitively with free whitespace and reported other declarations as `style-unmapped`. 0.2 reads only the renderer's exact spelling and keeps any other `style` as an attribute.
+Changed in 0.2: 0.1 read cell CSS case-insensitively with free whitespace and reported other declarations as `style-unmapped`. 0.2 also reads cell CSS case-insensitively, and keeps the declarations it does not read as a `style` key instead of reporting them.
 
 ### Spans, columns and captions
 
@@ -737,7 +738,7 @@ Reported: `import-element-dropped` on `<caption>`, `import-attribute-dropped` on
 
 ### Cells and line breaks
 
-A cell that holds no block holds one cell paragraph. A `<br>` in it is a hard break, which the writer spells with a continuation row. Where the continuation rows of one table row would hold more than 10,000 empty cells, the writer puts a space in place of each of these breaks and reports `structure-unspellable`. A `<br>` at the start or the end of the cell is dropped, and a line feed becomes one space; both are reported as a hint. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
+A cell that holds no block holds one cell paragraph. A `<br>` in it is a hard break, which the writer spells with a continuation row. This needs an engine release after 0.2.3; up to 0.2.3 a `<br>` in a cell becomes one space, reported as a hint. Where the continuation rows of one table row would hold more than 10,000 empty cells, the writer puts a space in place of each of these breaks and reports `structure-unspellable`. A `<br>` at the start or the end of the cell is dropped, and a line feed becomes one space; both are reported as a hint. A cell that holds blocks keeps them in the tree; the pipe form cannot spell them, so the writer joins their text and reports the cell:
 
 ```html
 <table><tr><td>a<br>b</td><td><p>one</p><p>two</p></td></tr></table>
@@ -1068,6 +1069,7 @@ These classes are read as the Carve node a render writes them for, and the class
 | `figure` | first class `carve-figure-group` | figure group |
 | `span` | first class `critic-comment` | editorial comment |
 | `span` | first class `ext-NAME`, NAME an inline extension name | inline extension |
+| `div` | first class `ext-NAME`, NAME an inline extension name, and only inline content | leaf extension |
 | `span` | classes `math inline` or `math display` around `\(...\)` or `\[...\]` | math |
 | `span` | first class `mention`, one `strong` child starting with the sigil | mention |
 | `span` | first class `tag`, one `strong` child starting with `#` | tag |
@@ -1249,7 +1251,7 @@ Text
 
 Reported: `import-attribute-dropped` on `<p>`, `import-attribute-dropped` on `<p>`.
 
-A `style` is kept as a key with its value as written. The importer parses no `style` except the exact alignment spellings above and a `<col>` width; the renderer checks a `style` when it writes it. On a `<p>`, `<div>` or heading, `text-align: VALUE;` spelled exactly that way becomes the key `align`:
+A `style` is kept as a key with its value as written. The importer parses no `style` except the alignment of a table cell, a `<col>` width, the exact spelling below, the declarations `alignmentClasses` maps, and what the `word` and `google-docs` adapters read; the renderer checks a `style` when it writes it. On a `<p>`, `<div>` or heading, `text-align: VALUE;` spelled exactly that way becomes the key `align`:
 
 ```html
 <p align="right" style="text-align: left;">x</p><p style="text-align: center">y</p>
@@ -1527,8 +1529,8 @@ The `adapter` option names the editor that wrote the HTML: `generic` (the defaul
 | --- | --- |
 | `generic` | nothing; any HTML |
 | `tiptap`, `prosemirror`, `ckeditor`, `tinymce` | nothing; the mapping already reads what these editors write |
-| `word` | the note pass and the page pass, for Word "Save as Web Page" and its filtered form, LibreOffice and Pandoc 1 exports |
-| `google-docs` | the same two passes, for Google Docs "Download as HTML" |
+| `word` | the note pass and the page pass, for Word "Save as Web Page" and its filtered form, LibreOffice and Pandoc 1 exports; for content pasted from Word also list paragraphs as lists, and removal of `Mso` classes and `mso-` styles |
+| `google-docs` | the same two passes, for Google Docs "Download as HTML" and pasted content; bold and italic `<span>` styles become strong and emphasis, and the wrapper `<b>` of a paste is removed |
 
 Naming the editor still helps: it records where the input came from, and a later engine can add a pass for that editor without a change on your side.
 
@@ -1589,7 +1591,7 @@ Data[^1] centre.
 
 Reported: nothing.
 
-Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup in its `semantic` mode. 0.2 runs the note pass for `word` and `google-docs` only.
+Changed in 0.2: 0.1 accepted the same adapter names and normalized editor markup in its `semantic` mode. 0.2 runs extra passes for `word` and `google-docs` only.
 
 ### The page pass of `word` and `google-docs`
 
@@ -1653,6 +1655,7 @@ For Carve HTML rendered without `roundtrip` and not changed afterwards, the same
 | `data-carve-loose` | spacing by the tightness rule: a loose list reads as tight unless an item starts with a bare `<p>` or holds more than one block |
 | `data-carve-raw` | the payload as text |
 | `data-carve-ref`, `-ref-collapsed`, `-ref-shortcut` | an inline link or image; no definition is rebuilt |
+| `data-carve-ref-attrs` | the attributes of the definition stand on each link or image |
 | `data-carve-snippet`, `-snippet-mark` | the copied content in place of each use |
 | `data-carve-snippet-scope`, `data-carve-snippets` | nothing: the snippet definitions are gone |
 | `data-carve-source-level` | a heading at its shifted level |

@@ -32,7 +32,7 @@ Representability depends on the shape and its values, not only on the node type.
 
 ## Editing APIs
 
-Every engine offers `diffTree` and `applyPatch`, which exchange RFC 6902 JSON Patch over the encoded tree, and `treeFingerprint`, which `applyPatch` takes as a stale-edit guard. The staged `createReversibleTreePatch` contract packages an inverse list and endpoint fingerprints for offline undo (C2-T-070 to C2-T-072); engine ports and pins are pending. `mergeTree` is the separate typed three-way operation (C2-T-063 to C2-T-064). Validate operation names, values, and pointer paths from untrusted callers; `applyPatch` refuses a bad patch with `CarvePatchError` and applies nothing. [Source-preserving patches](/source-patches) covers the details.
+Every engine offers `diffTree` and `applyPatch`, which exchange RFC 6902 JSON Patch over the encoded tree, and `treeFingerprint`, which `applyPatch` takes as a stale-edit guard. `createReversibleTreePatch` packages an inverse list and endpoint fingerprints for offline undo (C2-T-070 to C2-T-072). All three engines ship it since 0.2.1; its shared conformance cases are still staged. `mergeTree` is the separate typed three-way operation (C2-T-063 to C2-T-064). Validate operation names, values, and pointer paths from untrusted callers; `applyPatch` refuses a bad patch with `CarvePatchError` and applies nothing. [Source-preserving patches](/source-patches) covers the details.
 
 Engine-specific editor APIs are outside the contract. The JavaScript reference engine's `createEditorSession` is described under [node identity](/ast-node-identity).
 
@@ -454,7 +454,7 @@ Two records travel beside the tree, never in it: the [source-layout sidecar](/as
 
 The 0.1 node identity and provenance sidecars have no 0.2 sidecar counterpart. Node identity is the optional core `id` field of AST 3.0; see [node identity](/ast-node-identity) and [provenance](/ast-provenance).
 
-Diagnostics are not tree content either. A parse, render, write, and lint run report into one diagnostics record beside the tree. Each entry has a `code`, a `severity`, a `channel` (`parse`, `render-loss`, or `lint`), a `message`, and optionally a byte `range` and a `path` into the tree.
+Diagnostics are not tree content either. A parse, render, write, and lint run report into one diagnostics record beside the tree. Each entry has a `code`, a `severity`, a `channel` (`parse`, `render-loss`, `lint`, or `import-assessment`), a `message`, and optionally a byte `range` and a `path` into the tree.
 
 ## What is not in it
 

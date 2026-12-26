@@ -78,7 +78,7 @@ Djot already spells a table caption `^ Caption`. Carve keeps that spelling and l
 |---|:---:|:---:|:---:|:---:|
 | Automatic heading ids | ⚠️ tooling | ✅ | 🧩 | ✅ case-preserving, exact references |
 | Cross-references `</#id>` | ❌ | ❌ | ❌ | ✅ |
-| Heading references `[Heading][]` | 🧩 (Obsidian uses `[[...]]`) | ❌ | ❌ | ✅ |
+| Heading references `[Heading][]` | 🧩 (Obsidian uses `[[...]]`) | ✅ | ❌ | ✅ |
 | Shortcut references `[text]` | ✅ | ❌ | ✅ | ✅ when a definition `[text]:` exists |
 | Includes | ❌ | ❌ | ⚠️ imports | ✅ when the host enables a resolver |
 

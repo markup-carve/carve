@@ -223,8 +223,8 @@ djot.js for Djot) and importing that HTML with the 0.2 HTML importer. The Carve
 source is then written by the canonical writer, so it follows the same
 escaping and canonical spelling as every other written source. BBCode is turned
 into HTML by the engine itself. These importers are outside the 0.2
-specification, and the other engines offer their own subsets, if any; the HTML
-import they rely on is specified.
+specification, and the other engines have their own importers for the same
+formats; the HTML import they rely on is specified.
 
 Djot is read with djot.js 0.3.2 with two deliberate exceptions. A block
 attribute applies only to the next block in its own container. djot.js 0.3.2
@@ -295,10 +295,10 @@ change on the way:
   both keep every other HTML block that way, whatever `rawHtml` says. Rendering
   raw HTML still needs `--raw-html`.
 - A paragraph that holds only one image is written as a block image.
-- A reference link becomes an inline link, because the HTML holds only the
-  resolved address.
-- A code fence keeps only its language. Anything after the language in the
-  info string, such as the title in ```` ```js "app.js" ````, is dropped and
+- A reference link stays a reference link, and its definition is written with it.
+- A code fence keeps its language, and recognized line options such as `{1,3}`
+  or `showLineNumbers` move to an attribute line above it. Anything else after
+  the language, such as the title in ```` ```js "app.js" ````, is dropped and
   reported as `import-attribute-dropped` with the range of the dropped text,
   so `strictLosses` refuses the file (carve#7851).
 
@@ -387,7 +387,8 @@ b.md:  # Install Steps
 See [steps](b.crv#Install-Steps).
 ```
 
-and the report records the rewrite for `a.md`:
+and the report of carve-js records the rewrite for `a.md` (its
+`import-assessment` entries are left out here):
 
 ```json
 {
@@ -562,8 +563,9 @@ to your application:
 2. Convert the result back to Carve.
 3. Compare the trees, not the bytes.
 
-`carve diff` compares the trees of two Carve files and prints the JSON Patch
-that turns the first into the second, with exit status 1 when they differ. For
+In carve-js, `carve diff` compares the trees of two Carve files and prints the
+JSON Patch that turns the first into the second, one line per operation
+(`--json` prints it as JSON), with exit status 1 when they differ. For
 the reference link above, the round trip through HTML with `roundtrip` is clean:
 
 ```sh

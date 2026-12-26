@@ -4,7 +4,7 @@ description: Assess which table structure survives HTML and text export.
 
 # Table preservation reports
 
-carve-js, carve-php and carve-rs ship these calls on their main branches; the released carve-js 0.2.0 does not. The shared conformance cases are still staged.
+carve-js, carve-php and carve-rs ship these calls since 0.2.1. The shared conformance cases are still staged.
 
 `assessTablePreservation(tree, target)` checks a valid AST 3.0 tree for table fields that a target can carry. The targets are `html`, `markdown`, `plain` and `ansi`. The report lists checked and unchecked features, a count of all findings, and bounded details with JSON pointers into the tree. `complete` is always `false`: the report does not promise to assess non-table content, assets, renderer extensions or host processing.
 

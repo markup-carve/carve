@@ -1,6 +1,6 @@
 # Tree builders (staged)
 
-A host that generates documents, such as a report export or a server-built page, can build the tree with twelve small functions instead of the typed node constructors. The builders are the same in carve-js, carve-php and carve-rs, spelled in each language's casing (C2-T-082). They return the engine's ordinary typed nodes, so the result goes straight into `write`, `render` or any other call that takes a tree.
+A host that generates documents, such as a report export or a server-built page, can build the tree with twelve small functions instead of the typed node constructors. The builders are the same in carve-js, carve-php and carve-rs, spelled in each language's casing (C2-T-082). They ship since 0.2.2. In PHP they are methods of `MarkupCarve\Carve\Ast\TreeBuilder`. They return the engine's ordinary typed nodes, so the result goes straight into `write`, `render` or any other call that takes a tree.
 
 ```ts
 import { bulletList, codeBlock, emphasis, heading, link, listItem, paragraph, strong, table, write } from '@markup-carve/carve'

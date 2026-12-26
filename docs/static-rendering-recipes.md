@@ -414,7 +414,7 @@ The details follow here.
 Read the region and the first paragraph from the parsed tree, not from the
 source text: a heading, a comment or Carve inline syntax then never ends up in
 the teaser. carve-js has `includeRegion(source, 'summary')` and carve-php has
-`Carve::selectIncludeRegion($source, 'summary', 'carve')` to find the region.
+`Carve::includeRegion($source, 'summary')` to find the region.
 
 ## A note on caching and load
 

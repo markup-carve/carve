@@ -27,7 +27,7 @@ carve render page.crv > page.html
 | `merge` | Two edited copies of a document merged with their common base: `carve merge BASE OURS THEIRS`; a conflict exits with status 1, and `--keep-layout` keeps the spelling of `ours` outside the changed blocks ([Three-way tree merge](./tree-merge#command-line)) |
 | `migrate-ast` | A stored tree in the older format 1.x or 2.x rewritten as format 3.0 (Carve 0.2.0 rewrites 1.x as 2.0) |
 
-The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff`, which compares two parsed documents. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
+The JavaScript reference engine also supplies `upgrade` for 0.1 source and `diff`, which compares two parsed documents. The Rust engine adds `region`, which reports the lines of an [include region](./includes), and `call`, which answers one JSON API request. See [Upgrading from 0.1](./upgrade-0-2#tool) for the rewrite workflow, [HTML import](./html-import) for importer options, and [Validation](./validation) for lint rules and diagnostics.
 
 ## Inspect or reuse a tree
 
@@ -59,7 +59,7 @@ carve render --extensions '["carve.fencedRender.mermaid"]' page.crv > page.html
 carve render --extensions '["carve.tabs"]' --extension-options '{"carve.tabs":{"mode":"aria"}}' page.crv
 ```
 
-`render`, `fmt`, `lint` and `ast` accept both flags. The quotes around the JSON keep your shell from splitting it.
+`render`, `fmt`, `lint`, `fix` and `ast` accept both flags. The quotes around the JSON keep your shell from splitting it.
 
 `--profile` limits what a render may contain, for example for user comments: `full` (the default), `article`, `comment` or `minimal`. See [Content profiles](./profiles).
 
@@ -117,9 +117,9 @@ For [lint](./validation), use `--llms` for a summary by rule or `--json` for a f
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.
 
-## Semantic Git diffs and merges with carve-js
+## Semantic Git diffs and merges {#semantic-git-diffs-and-merges-with-carve-js}
 
-With the carve-js executable on your PATH, run `carve git --help` to check availability. Add this line to the repository's `.gitattributes` (or to `.git/info/attributes` for a private setup).
+All three engines ship the Git drivers. With the `carve` executable on your PATH, run `carve git --help` to check availability. Add this line to the repository's `.gitattributes` (or to `.git/info/attributes` for a private setup).
 
 ```gitattributes
 *.crv diff=carve merge=carve

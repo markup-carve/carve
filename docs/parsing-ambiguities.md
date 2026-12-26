@@ -4,7 +4,7 @@ description: How Carve reads syntax that could otherwise have more than one inte
 
 # Syntax edge cases
 
-> **Non-normative.** This page is an authoring guide. The 0.2 block and inline chapters of the specification are normative; the 0.1 grammar in `resources/grammar.ebnf` does not describe 0.2.
+> **Non-normative.** This page is an authoring guide. The 0.2 block and inline chapters of the specification are normative; the 0.1 grammar in `resources/grammar.ebnf` on the `0.1` branch does not describe 0.2.
 
 Some characters have more than one job in Carve. This page shows what ambiguous-looking source means in practice, with the HTML the 0.2 reference engine writes for it. Each example on this page was rendered by the same engine the docs site uses. Examples that show a trap are written the way an author might type them, so some of them are not in the canonical form `carve fmt` writes.
 

@@ -61,7 +61,7 @@ Put the attributes on the line above the fence:
 
 ## No inline SVG
 
-The image is always a sandboxed `<img>`, so page CSS such as `currentColor` or dark mode does not reach inside it. An `{inline}` flag on the attribute line does not change that: it is written on the `<img>` as an ordinary attribute and has no effect.
+By default the image is a sandboxed `<img>`, so page CSS such as `currentColor` or dark mode does not reach inside it. An `{inline}` flag on the attribute line does not change that: it is written on the `<img>` as an ordinary attribute and has no effect, unless a carve-js host turns on `allowInline` (see below).
 
 <!-- carve-example {"extensions":["imgFence"]} -->
 ::: compare
@@ -80,7 +80,7 @@ The image is always a sandboxed `<img>`, so page CSS such as `currentColor` or d
 An `<img>` never takes the page's colors or dark mode, whatever its source. For icons that must follow them, use separate light and dark image files, a CSS mask, or ask the site owner for a dedicated extension.
 
 ::: info Changed in 0.2
-In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. 0.2 dropped it.
+In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. The 0.2 specification has no such mode. carve-js still accepts `imgFence({ allowInline: true })`, which writes the sanitized SVG into the page without the `<img>` sandbox; use it only for trusted documents.
 :::
 
 ## Security

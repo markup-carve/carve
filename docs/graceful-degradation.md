@@ -54,7 +54,7 @@ must rely on, use HTML or the AST; see [format conversion](./format-bridges.md).
 | Core math (`` $`...` ``) | `math` span with `\(...\)` or `\[...\]` | the same span: core math has no build-time renderer | `$...$` / `$$...$$` (plain text: the TeX) |
 | Math block (`carve.mathBlock`) | `<div class="math display">` | server-rendered math from a build function, else the source | the source fence |
 | Footnotes | links to the endnotes | the same links and endnotes | `[^1]` notes |
-| Links and autolinks | clickable | clickable (and in a PDF made from it) | Markdown keeps the link; plain text keeps the URL |
+| Links and autolinks | clickable | clickable (and in a PDF made from it) | Markdown keeps the link; plain text keeps an autolink's URL but only the text of a link |
 | Multiple table header rows | every row in `<thead>` | the same | the first row stays the header; later header rows become body rows (`table-header-row-demoted`) |
 | Composite figure (`::: figure`) | one `<figure>` holding the panel figures and the group caption | the same | panels in order, panel captions in italics, group caption last in bold; plain text puts the group caption first |
 | Frontmatter | not part of the body | not part of the body | Markdown writes it first between `---` lines; plain text omits it |
@@ -217,8 +217,8 @@ and reports the failure as well.
 **3. The profile does not allow it.** A render profile can degrade an extension
 even when its renderer is installed. The node is then written as the plain text
 of its fallback, and the engine reports `profile-construct-degraded`. Under the
-`comment` profile, which also refuses code spans, the tab set becomes four plain
-paragraphs:
+`comment` profile, which does not allow block extensions, the whole tab set
+becomes plain text, code spans included:
 
 ```crv
 :::: tabs
@@ -241,8 +241,9 @@ paragraphs:
 <p>$converter-&gt;convert($carve)</p>
 ```
 
-When auditing output, check which of the two diagnostics a build reports:
-`extension-fallback-rendered` means a renderer is missing or failed,
+When auditing output, check which diagnostic a build reports:
+`extension-fallback-rendered` means no renderer handled the node,
+`extension-renderer-failed` means its renderer failed, and
 `profile-construct-degraded` means a [profile](./profiles.md) chose to degrade
 the construct.
 
@@ -360,8 +361,9 @@ tabs.crv:6:1: warning markdown-container-flattened Flattened a container in Mark
 In 0.1 a tab took its name from a grouping `[label]`, and a renderer without the
 tabs extension could drop the label, leaving panels nobody could tell apart. In
 0.2 the tabs extension reads only the quoted title; a bracket label, a `label`
-attribute or a first heading does not name a tab. `carve upgrade` moves a 0.1
-tab label into the quoted title (rewrite `U-412`):
+attribute or a first heading does not name a tab. `npx carve upgrade`
+(JavaScript CLI only) moves a 0.1 tab label into the quoted title (rewrite
+`U-412`):
 
 <!-- carve-sample {"fmtSkip":"historical 0.1 tab source omits the blank line that 0.2 fmt writes"} -->
 ```crv
@@ -546,7 +548,8 @@ the HTML renderer cannot lose one: a title or bracket label no extension consume
 is always written. What a build should watch instead are the render diagnostics:
 
 - `extension-fallback-rendered`: an extension node was written as its
-  fallback, because no renderer handled it or a renderer failed.
+  fallback, because no renderer handled it.
+- `extension-renderer-failed`: a renderer failed, and the fallback was written.
 - `profile-construct-degraded`: the profile degraded a construct to plain text.
 - `markdown-container-flattened`, `table-header-row-demoted` and the other
   export warnings: the Markdown export changed structure.

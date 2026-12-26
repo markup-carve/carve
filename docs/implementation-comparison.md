@@ -32,7 +32,7 @@ Start with [Get Started](./get-started) for installation examples. The [ecosyste
 
 ## Shared capabilities
 
-Every 0.2 engine offers the same library calls and the same `carve` program, with the same flags, exit codes and reports. Their common surface includes:
+Every 0.2 engine offers the library calls and the `carve` commands of the specification, with the same flags, exit codes and reports. An engine may add its own: `carve upgrade` and `carve diff` exist only in carve-js. Their common surface includes:
 
 - parsing Carve and rendering HTML;
 - canonical formatting back to Carve with `carve fmt`, and writing Carve from a tree;
@@ -67,7 +67,7 @@ Use the latest compatible release of your chosen implementation. A release may t
 
 ### Measured 0.2 readiness
 
-The [Carve 0.2 readiness workflow](https://github.com/markup-carve/carve/actions/workflows/next2-readiness.yml) replays the 0.2 conformance corpus, staged files aside, through the `main` heads of carve-js, carve-php and carve-rs on every push to the specification's `main` and every night. Its latest run is the current readiness evidence; a red run means an engine regressed.
+The [Carve 0.2 readiness workflow](https://github.com/markup-carve/carve/actions/workflows/next2-readiness.yml) replays the 0.2 conformance corpus, staged files aside, through the `main` heads of carve-js, carve-php and carve-rs on every push to the specification's `main` and every night. Its latest run is the current readiness evidence; an engine regression on these runs shows as a warning in the report, and a red run usually means that the specification data or the runner regressed.
 
 The last per-engine case counts published here were measured on November 20, 2026, against the engines' former `next2` branches. The corpus has grown since, so those counts are dated; the status page of the specification keeps that record under "Engine readiness, 20 November 2026" (linked below).
 

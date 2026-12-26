@@ -284,7 +284,7 @@ Failures stay inside the engine:
 | a transform throws | the claimed core node | `extension-transform-failed` |
 | the engine cannot prepare the source record | the claimed core node | `extension-transform-failed` |
 | the nodes a transform builds are claimed 32 times in a row, each in the result of the one before | the claimed core node of the source | `extension-transform-failed` |
-| a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` and `extension-fallback-rendered` |
+| a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` |
 | no renderer matches the name and version in the selected mode | the fallback | `extension-fallback-rendered` |
 | a transform returns a node that does not validate | the claimed core node | `extension-fallback-rendered`, with the message `Invalid transform of NAME; the core source node was retained` |
 
@@ -1247,7 +1247,7 @@ For the merge and duplicate rules an added key is an ordinary attribute, not a c
 
 ### 11.1 The `:name[...]` spelling is gone
 
-0.1 also accepted `:samp[...]`, `:dfn[...]` and the other names as a soft-deprecated spelling. 0.2 does not: `:samp[z]` renders `<span class="ext-samp">z</span>` with or without the extension. Write the span attribute; it can also combine keys, as `[CSS]{dfn abbr="..."}` does. The migration notice `deprecated-semantic-name-form` reports `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:samp[...]`, `:var[...]` and `:dfn[...]`, and `carve fix --upgrade` rewrites each to the span key. `:cite[...]` is left alone, since 0.2 uses it for citations. `carve upgrade` rewrites the form too (U-425, U-449) when the 0.1 host registered the semantic span extension.
+0.1 also accepted `:samp[...]`, `:dfn[...]` and the other names as a soft-deprecated spelling. 0.2 does not: `:samp[z]` renders `<span class="ext-samp">z</span>` with or without the extension. Write the span attribute; it can also combine keys, as `[CSS]{dfn abbr="..."}` does. The migration notice `deprecated-semantic-name-form` reports `:abbr[...]`, `:time[...]`, `:kbd[...]`, `:samp[...]`, `:var[...]` and `:dfn[...]`, and `carve fix --upgrade` rewrites each to the span key. `:cite[...]` is left alone, since 0.2 uses it for citations. `npx carve upgrade` (JavaScript CLI only) rewrites the form too (U-425, U-449) when the 0.1 host registered the semantic span extension.
 
 ### 11.2 What is not here
 

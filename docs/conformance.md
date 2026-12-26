@@ -142,8 +142,8 @@ the clauses alone.
 
 A clause case can exercise more than rendering. Its `kind` names the library
 call or command it runs: `render`, `parse`, `lint`, `format`, `layout`, `write`,
-`tree`, `migrate`, `import`, `cli`, `position`, `diff`, `patch`,
-`fingerprint` or `export`. A `cli` case runs the `carve` program in a directory
+`tree`, `view`, `migrate`, `import`, `cli`, `position`, `diff`, `patch`,
+`source-patch`, `reversible-patch`, `fingerprint` or `export`. A `cli` case runs the `carve` program in a directory
 that holds exactly the case's files and compares the exit status, standard
 output and the failure category on standard error. A case marked `engineLocal`
 depends on a choice that a clause leaves to the engine; another engine may

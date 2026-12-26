@@ -59,37 +59,30 @@ Carve 0.2.0 kept the id in a declared `carve.identity` data namespace, as `data[
 
 ## Editor sessions in the reference engine
 
-The JavaScript reference engine also exports `createEditorSession`, which keeps a source document and its tree in step and returns an identity record in the 0.1 shape. That record is an engine feature, separate from the `id` field; other engines need not offer the same session API.
+The JavaScript reference engine also exports `createEditorSession(source, options?, priorTree?)`, which keeps a source document and its tree in step. Other engines need not offer the same session API. The session creates no ids. It carries the `id` values the host set on `priorTree`, a tree of the same source:
 
 ```js
-import { createEditorSession } from '@markup-carve/carve'
+import { createEditorSession, decodeTree, encodeTree, parse } from '@markup-carve/carve'
 
-const session = createEditorSession('= Title\n\nFirst.\n\nSecond.\n')
-const before = session.snapshot()
+const source = '= Title\n\nFirst.\n\nSecond.\n'
+const tree = decodeTree(encodeTree(parse(source)))
+tree.children[1].id = 'p-first'
+
+const session = createEditorSession(source, {}, tree)
 const after = session.update([{ from: 9, to: 9, insert: 'New.\n\n' }])
+after.tree.children[2].id // 'p-first'
 ```
 
-Before the edit, `before.identity` is:
-
-```json
-{"version":1,"session":"b312c563-c08d-4fc7-b561-efc9fc5a38e5","nodes":[{"id":"n0","path":""},{"id":"n1","path":"/children/0"},{"id":"n2","path":"/children/0/children/0"},{"id":"n3","path":"/children/1"},{"id":"n4","path":"/children/1/children/0"},{"id":"n5","path":"/children/2"},{"id":"n6","path":"/children/2/children/0"}]}
-```
-
-Inserting a paragraph before `First.` gives `after.identity`:
-
-```json
-{"version":1,"session":"b312c563-c08d-4fc7-b561-efc9fc5a38e5","nodes":[{"id":"n0","path":""},{"id":"n1","path":"/children/0"},{"id":"n2","path":"/children/0/children/0"},{"id":"n7","path":"/children/1"},{"id":"n8","path":"/children/1/children/0"},{"id":"n3","path":"/children/2"},{"id":"n4","path":"/children/2/children/0"},{"id":"n5","path":"/children/3"},{"id":"n6","path":"/children/3/children/0"}]}
-```
-
-`First.` keeps `n3` and moves from `/children/1` to `/children/2`; the new paragraph gets fresh ids. `after.changedPaths` lists the paths whose content or position changed. A host anchored to `n3` follows it by looking up its new path.
+`First.` keeps its id and moves from `/children/1` to `/children/2`. The new paragraph at `/children/1` has no id until the host supplies one. `after.changedPaths` lists the paths whose content or position changed.
 
 The rules a host relies on:
 
-- **The id is the handle and the path is only where it sits now.** Re-read the identity record after every update and never carry a path across an edit.
-- **A missing id means the node is gone.** A node the session no longer recognizes has no entry, and there is no tombstone. Changing a node's own text also counts: editing `= Title` to `= Heading` gives the heading a new id.
-- **Ids are scoped to one session.** Within a session an id is never given to a different node. `session` is an opaque token; two records with different `session` values share no ids, whatever their strings look like. A new session, or a reparse of written source, mints new ids.
+- **The id is the handle and the path is only where it sits now.** Look the id up in `snapshot().tree` after every update and never carry a path across an edit.
+- **A missing id means the session found no match.** Changing a node's own text also counts: editing `= Title` to `= Heading` drops the heading's id.
+- **Snapshots are read-only.** Copy a tree before you set ids on it.
 - **Offsets are UTF-16.** `update` takes `{ from, to, insert }` changes in JavaScript string offsets, and `snapshot().nodes` maps each path to a UTF-16 range with marker tokens for highlighting. Tree `pos` values stay in UTF-8 bytes. An invalid range throws `EditorChangeError` and applies nothing.
-- **The record carries no spans and no file paths.** A node's source range is its `pos`, or the session's `nodes` map.
+
+Carve 0.2.0 snapshots also carried a path-based `identity` record. 0.2.1 removed it.
 
 ## Changed since 0.1
 

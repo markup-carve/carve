@@ -19,7 +19,7 @@ unless the row says otherwise.
 | --- | --- | --- | --- |
 | **Captions** | `^ caption` after a block | `^ caption` | Core: image, quote, table, code block, math block and figure group captions. |
 | **Abbreviations** | `*[ABBR]: expansion` | `*[ABBR]: expansion` | Core. |
-| **Semantic spans** | `[text]{.kbd}` gives `<kbd>` | `[text]{kbd}` | Core reserves three span keys: `abbr`, `time` and `kbd`. `samp`, `var`, `cite` and `dfn` belong to the `carve.semanticSpan` extension and are ordinary attributes without it. |
+| **Semantic spans** | `[text]{.kbd}` gives `<kbd>` | `[text]{kbd}` | Core reserves three span keys: `abbr`, `time` and `kbd`. `samp`, `var`, `cite`, `dfn` and `q` belong to the `carve.semanticSpan` extension and are ordinary attributes without it. |
 | **Autolinks** | `<url>` / `<email>` | angle-bracket autolinks only | Core. Bare URLs are not linked; the `carve.autolink` extension links them. |
 | **Inline footnotes** | `[content]{.fn}` | `^[content]` | Core, a Carve addition (not in Djot): numbered into the same endnotes as `[^label]`. |
 | **Table alignment** | `:--`, `--:`, `:--:` | `\|={<}`, `\|={>}`, `\|={~}` cells | Core. A GFM separator row is an ordinary row in 0.2. |
@@ -131,7 +131,7 @@ The term <span dfn="">markup</span> means a system of tags.
 ```
 :::
 
-`abbr`, `time` and `kbd` are core. `dfn` (with `samp`, `var` and `cite`)
+`abbr`, `time` and `kbd` are core. `dfn` (with `samp`, `var`, `cite` and `q`)
 needs the `carve.semanticSpan` extension and is an ordinary attribute until it
 is enabled, as the `<span dfn="">` above shows. With
 `carve render --extensions '["carve.semanticSpan"]'` the same source writes:
@@ -145,7 +145,7 @@ The term <dfn>markup</dfn> means a system of tags.
 This shipped as an attribute rather than as a `:type[content]{attrs}` pattern:
 a consumed key renames the span, so the id and classes an author wrote land on
 the produced element, and several keys combine on one span where the
-`:type[...]` form cannot nest. In 0.2 `:dfn[markup]` is just an unregistered
+`:type[...]` form needs one nested pair of brackets per element. In 0.2 `:dfn[markup]` is just an unregistered
 inline extension and writes `<span class="ext-dfn">markup</span>`.
 
 ### 4. Inline footnotes and autolinks
