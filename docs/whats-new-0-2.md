@@ -14,7 +14,7 @@ Carve 0.2 adds snippets, `=` headings, multi-line headings, terms and definition
 - **Fewer ways to write the same thing.** `---` and `___` breaks and `~~~` fences are gone; of the `+` continuation only a narrow shortcut for attaching a block remains.
 - **A cleaned-up specification.** The specification was rewritten from scratch, with fewer block rules and far fewer exceptions to them.
 - **Safer by default.** Raw HTML is off unless you turn it on.
-- **Faster.** Every engine is 2 to 10 times faster than 0.1 ([benchmarks](https://github.com/markup-carve/carve-bench)).
+- **Faster.** Every engine is faster than 0.1, on most documents by a factor of two or more ([benchmarks](https://github.com/markup-carve/carve-bench)).
 
 ::: warning Before you upgrade
 Some 0.1 documents look different in 0.2, without any error. Run `carve upgrade --check` on each file and read the report, then run `carve upgrade --write` once. [Upgrading from 0.1](./upgrade-0-2) has the details.
@@ -254,7 +254,7 @@ Explicit raw HTML now needs `rawHtml: true` or `carve render --raw-html`; in 0.1
 
 ### The same command line in every engine
 
-The 0.2 specification defines the library calls and the `carve` program that every engine offers, with the same flags, exit codes and reports. Every render option has a flag (`--url-policy`, `--heading-ids`, `--soft-break` and so on), and `--strict` on `render` and `lint` fails a file that reports anything. Next to `render`, `ast`, `fmt` and `lint`, it adds:
+The 0.2 specification defines the library calls and the `carve` program that every engine offers, with the same flags, exit codes and reports. Render options that need no host code have a flag (`--url-policy`, `--heading-ids`, `--soft-break` and so on), and `--strict` on `render` and `lint` fails a file that reports anything. Next to `render`, `ast`, `fmt` and `lint`, it adds:
 
 | Command | Does |
 |---|---|

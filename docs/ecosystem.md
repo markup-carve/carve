@@ -37,7 +37,7 @@ On the 0.1 line, a binding over carve-rs exposed the complete core output surfac
 
 ## Editor support
 
-Syntax highlighting, structural editing and diagnostics inside editors. These may recognize only 0.1 spellings. In particular, 0.2 adds `=` headings next to `#`, writes the thematic break as `***` and table header cells as `|=`, and changes several inline forms: bare `_`, `~` and `=` are text, and underline, strike and highlight are braced. See [What's new in 0.2](./whats-new-0-2).
+Syntax highlighting, structural editing and diagnostics inside editors. Older releases may recognize only 0.1 spellings. In particular, 0.2 adds `=` headings next to `#`, writes the thematic break as `***` and table header cells as `|=`, and changes several inline forms: bare `_`, `~` and `=` are text, and underline, strike and highlight are braced. See [What's new in 0.2](./whats-new-0-2).
 
 | Project | Target | Status |
 |---|---|---|
@@ -50,6 +50,7 @@ Syntax highlighting, structural editing and diagnostics inside editors. These ma
 | [intellij-carve](https://github.com/markup-carve/intellij-carve) | JetBrains IDEs | Highlighting, live preview and export for IntelliJ, PhpStorm and others. |
 | [kate-carve](https://github.com/markup-carve/kate-carve) | Kate / KWrite / KDevelop | Syntax highlighting for `.crv` files. |
 | [zed-carve](https://github.com/markup-carve/zed-carve) | Zed | Editor support. |
+| [orca-carve](https://github.com/markup-carve/orca-carve) | Orca | Live preview and source highlighting for `.crv` files. |
 | [browser-carve](https://github.com/markup-carve/browser-carve) | GitHub in the browser | Browser extension: preview and highlighting for `.crv` files on github.com. |
 | [tree-sitter-carve](https://github.com/markup-carve/tree-sitter-carve) | Tree-sitter | Grammar for highlighting and structural editing. |
 | [highlightjs-carve](https://github.com/markup-carve/highlightjs-carve) | Highlight.js | Syntax grammar for highlighted Carve source. |
@@ -82,6 +83,7 @@ Carve embedded in another tool or framework. Publishing and application adapters
 | [laravel-carve](https://github.com/markup-carve/laravel-carve) | Laravel | Integration with Blade directives, services, validation and caching. |
 | [laravel-carve-demo](https://github.com/markup-carve/laravel-carve-demo) | Laravel | Runnable app demonstrating every feature of laravel-carve. |
 | [cakephp-carve](https://github.com/markup-carve/cakephp-carve) | CakePHP | Plugin with rendering, views, validation, an ORM behavior, commands and caching. |
+| [midy-carve](https://github.com/markup-carve/midy-carve) | MiDy | Page handler for `.crv` routes and a Latte `carve` filter. Not released yet. |
 | [tempest-carve](https://github.com/markup-carve/tempest-carve) | Tempest | Safe-by-default Carve rendering for Tempest applications. |
 | [tempest-carve-demo](https://github.com/markup-carve/tempest-carve-demo) | Tempest | Runnable app demonstrating every feature of tempest-carve. |
 | [shopware-carve](https://github.com/markup-carve/shopware-carve) | Shopware 6 | Twig filters, CMS element, product and category fields, admin live preview, mail and a CLI. |
@@ -117,7 +119,7 @@ AST 3.0 (Carve 0.2.0 writes 2.0) is a new contract, so a bridge written against 
 | Bridge | Model | Runtime | Carve to it | It to Carve |
 |---|---|---|---|---|
 | [pandoc-carve](https://github.com/markup-carve/pandoc-carve) | Pandoc AST | Node and `pandoc` | Yes, every pandoc writer | Yes, everything pandoc reads |
-| [unified-carve](https://github.com/markup-carve/unified-carve) | mdast (unified / remark) | Node | Yes, `carveParse` (not released yet) | Not yet. *0.1*: still pins a 0.1 carve-js commit. |
+| [unified-carve](https://github.com/markup-carve/unified-carve) | mdast (unified / remark) | Node | Yes, `carveParse` | Yes, `carveStringify`. Not on npm yet; install it from GitHub. |
 | [carve-grammars](https://github.com/markup-carve/carve-grammars) | ProseMirror / Tiptap | Node | Yes, `carveToProseMirror` | Yes, `serializeToCarve` |
 | [carve-php](https://github.com/markup-carve/carve-php/blob/main/docs/prosemirror.md) | ProseMirror / Tiptap | PHP | Yes, `ProseMirrorRenderer` | Yes, `ProseMirrorToCarve` |
 

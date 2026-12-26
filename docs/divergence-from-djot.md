@@ -83,7 +83,7 @@ Superscript and subscript have **no bare delimiter** in Carve: `^text^` and `,te
 
 | Djot | Carve 0.2 | Why |
 |---|---|---|
-| `word{.c}` makes a span around the word | text | An attribute block attaches only to a span, link, image, code span, math, footnote reference, symbol or closed emphasis (C2-I-036). |
+| `word{.c}` makes a span around the word | text | An attribute block attaches only to a span, link, reference, image, autolink, code span, literal text span, math, footnote reference, inline footnote, symbol, inline extension, editorial comment, or closed emphasis or braced span (C2-I-036). |
 | an attribute block with nothing to attach to is dropped | it stays in the output as typed | C2-I-035. |
 | an attribute block may span lines and hold `% comments %` | one line, no comments | C2-I-028, C2-I-029. |
 | `{}` is an empty attribute block | text, except `[a]{}` | C2-I-040. |
@@ -196,7 +196,7 @@ The [pandoc-carve](./format-bridges) bridge converts a Carve tree to Pandoc's JS
 
 | Djot | Carve 0.2 | Why |
 |---|---|---|
-| `'He said "Note:"'` ends in `:”’` | `:“‘` | Behind `:` or `=` a quote closes before whitespace, closing punctuation or the end of the content, and not before another straight quote (C2-I-104). Write `”` and `’` where you need them. |
+| `'He said "Note:"'` ends in `:”’` | `:“‘` | After 0.2.3, a quote behind `:` or `=` closes before whitespace, closing punctuation or the end of the content, and not before another straight quote (C2-I-104); 0.2.3 and earlier always open it. Write `”` and `’` where you need them. |
 | `'tis` gives `’tis` | `‘tis` | A quote opens at the start of the content or after whitespace or opening punctuation (C2-I-104). Write `’` where you need it. |
 | `{"x"}` forces quote direction | `{“x”}`, with the braces as text | No forced quote form (C2-I-043). |
 | 13 hyphens give 3 em and 2 en dashes | 1 em and 5 en dashes | C2-I-111. |
@@ -532,7 +532,7 @@ Djot makes this item loose and wraps `a` and `c` in `<p>`. Carve 0.1 loosened it
 | `~~~` opens a code block | text | C2-B-108. |
 | `` ``` a b `` with spaces in the info is inline code | a code block with language `a`; lint reports the extra words | C2-B-122. |
 | `::: note {.x}` is text, and `` ``` python {.x} `` is inline code | a div and a code block with the class `x` | C2-B-254. |
-| a colon fence shorter than the open div is text | it opens a nested div | C2-B-108. |
+| a colon fence shorter than the open div is text directly below a paragraph line | it opens a nested div there too | C2-B-108. |
 | `:::` closes every open div | it closes the innermost one | C2-B-109. |
 | `::: note` is `<div class="note">` | `<aside class="admonition note">` for `danger`, `example`, `info`, `note`, `quote`, `success`, `tip` and `warning` | C2-H-154. |
 | `::: toc`, `::: footnotes`, `::: figure` are divs | directives and figure groups | C2-B-127. |
@@ -574,7 +574,7 @@ after
 
 Give each div its own closer. `unclosed-container-fence` reports the one that has none.
 
-**A fence shorter than the innermost div.** Under `:::: a`, a bare `:::` is content in Djot, and the div runs to the end of the input. In Carve it is too short to close `a`, so it opens an anonymous div, and `colon-fence-length-mismatch` reports it.
+**A fence shorter than the innermost div.** Under `:::: a`, a bare `:::` directly below a paragraph line is text of that paragraph in Djot. In Carve it is too short to close `a`, so it opens an anonymous div, and `colon-fence-length-mismatch` reports the mismatch when that div has no closer of its own.
 
 The canonical writer gives each div the shortest colon run of at least three that is longer than the run of every div inside it (C2-W-039), so the outermost fence is the widest, the form both languages read the same way.
 
@@ -685,7 +685,7 @@ The marks of the two languages do not mix: a Djot `: term` line followed by a bl
 
 ### Footnote labels
 
-Djot and Carve both trim the ends of a label and fold runs of whitespace for lookup. In 0.2 a Carve label folds every run of spaces, tabs and one line break to one space (C2-I-079), so a label holding a tab and a label that wraps onto the next line both find their definition, as in Djot. Case matters in both. Carve 0.1 folded spaces only and required a reference to stay on one line, so this is no longer a difference.
+Djot and Carve both trim the ends of a label and fold runs of whitespace for lookup. In 0.2 a Carve label folds every run of spaces, tabs and one line break to one space (C2-I-079), so a label holding a tab finds its definition, as in Djot, and so does a label that wraps onto the next line. djot.js 0.3.2 wraps link labels but leaves a wrapped footnote label as text. Case matters in both. Carve 0.1 folded spaces only and required a reference to stay on one line.
 
 <!-- carve-sample {"fmtSkip":"fmt joins the wrapped label onto one line"} -->
 ::: compare
@@ -797,14 +797,14 @@ These forms are text in Djot and syntax in Carve, so Djot text that happens to c
 Beyond those, Carve has features Djot does not, which are why it is more than restyled Djot:
 
 - **Cross-references.** `</#id>` takes its link text from the target heading.
-- **Heading references.** `[Heading][]` and `[text][Heading]` reach a heading with no separate `[label]: url` definition, and a shortcut `[text]` links when a definition `[text]:` exists.
-- **Tables with row and column spans** (a `<` or `^` cell joins the cell to its left or above) and **captions** on images, tables, code blocks, quotes, math blocks and figure groups.
+- **Shortcut references.** `[text]` links when a definition `[text]:` exists. The heading references `[Heading][]` and `[text][Heading]` work as in Djot.
+- **Tables with row and column spans** (a `<` or `^` cell joins the cell to its left or above) and **captions** on images, code blocks, quotes, math blocks and figure groups as well as tables. Djot captions tables only.
 - **Native admonitions**, editorial marks, mentions and tags.
 - **A fenced block quote.** `::: >` is a block quote written without a mark on every line. Same node, same HTML, and `carve fmt` writes back the form the author used. Djot has only the marker form; the proposal for a fenced one is `jgm/djot#401`.
 - **Inline footnotes.** `^[content]` carries a note in place, as in Pandoc, numbered into the same endnotes as a `[^label]` reference.
 - **Bare-dot ordered markers**, described [above](#bare-dot-markers).
 - **Boolean attributes.** A bare key in `{...}`, as in `[text]{featured}`, is an attribute with an empty value and renders as `featured=""`. Djot rejects bare words and leaves the whole block as text.
-- **Semantic span keys.** `kbd`, `abbr` and `time` on a span select an HTML element instead of an attribute, so `[Tab]{kbd}` is `<kbd>Tab</kbd>`. The values of `abbr` and `time` become `title` and `datetime`. In Djot the same span is `<span kbd="">`.
+- **Semantic span keys.** `kbd`, `abbr` and `time` on a span select an HTML element instead of an attribute, so `[Tab]{kbd}` is `<kbd>Tab</kbd>`. The values of `abbr` and `time` become `title` and `datetime`. Djot does not accept the bare word, so `{kbd}` stays in the output as text.
 
 ::: compare
 ```crv

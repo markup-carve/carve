@@ -26,7 +26,7 @@ A divergence between engines is a question, not a verdict. Decide the answer fro
 
 The cross-engine check for 0.2 is `scripts/next2-readiness.mjs`, run by the `next2-readiness` workflow. It replays the 0.2 clause cases, examples, tree fixtures and standard extension cases through the JavaScript, PHP and Rust 0.2 engines, and replays the 0.1 conformance pack and examples through the JavaScript `upgrade` path. It compares each outcome with `scripts/next2-readiness-baseline.json` and sorts every case into one of four classes:
 
-- **Regression**: an unchanged case now does worse than in the baseline. This fails the job.
+- **Regression**: an unchanged case now does worse than in the baseline. This fails the job, except in the push and daily replays of the engines' `main` heads, which report it as a warning.
 - **Expected gap**: a new or changed case that does not pass yet. Reported, never failing.
 - **Known failure**: unchanged and still failing as in the baseline. Reported.
 - **Newly passing**: unchanged and better than the baseline. Reported; advance the baseline to keep it.
@@ -259,7 +259,7 @@ the corpus population. It makes no timing assertions.
 
 It renders every document on the default target plus each target that document
 carries an expected-output file for. Those sidecars count toward `pass=N/M`,
-which is why the current core run scores 3,253 fixtures for 3,060 documents.
+which is why the core run above scores 3,264 fixtures for 3,070 documents.
 
 Use this mode to refresh scored-fixture counts. Use `compare:impls` to render
 every document on every target and compare unscored output between engines.

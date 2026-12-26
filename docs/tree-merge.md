@@ -47,6 +47,6 @@ A library caller gets the same result from `mergeTree`, then `createSourcePatch`
 
 A structural conflict exits 1 and starts stderr with `carve[merge-conflict]:`. Plain mode writes no stdout; JSON mode writes the conflict object to stdout. A valid merged tree that the writer cannot spell exits 1 with `carve[writer-refused]:` in plain mode, while JSON mode can return the tree. Unreadable or invalid input and bad flags use status 2. The command accepts neither stdin shorthand nor `--write`.
 
-The staged merge cases cover one-sided and independent edits, insertion order, moves, identity collisions, duplicate siblings, soft breaks, writer refusal, command errors and `--keep-layout` output. Engine ports activate them as their calls become available.
+The staged merge cases cover one-sided and independent edits, insertion order, moves, identity collisions, duplicate siblings, soft breaks, writer refusal, command errors and `--keep-layout` output. All three engines ship `mergeTree` and `carve merge` since 0.2.1; the shared cases are not yet part of the readiness gate.
 
 **Specification (external):** [C2-T-063 to C2-T-065](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#library), [node identity](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#node-identity), [command categories](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md#exit-codes), [staged cases](https://github.com/markup-carve/carve/blob/main/spec/0.2/conformance/merge-source-patch.json).

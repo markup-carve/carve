@@ -110,12 +110,12 @@ carve = { package = "carve-lang", version = "0.2" }
 ```
 
 ```rust
-use carve::api::{self, Options};
+use carve::api::{self, RenderOptions};
 
-let html = api::render("= Hello\n\nSome /emphasis/ and *strong* text.\n", &Options::default())?;
+let html = api::render("= Hello\n\nSome /emphasis/ and *strong* text.\n", &RenderOptions::default())?;
 ```
 
-The crate is published as `carve-lang` and imported as `carve`; its 0.2 calls live in `carve::api`. The crate also builds the `carve` command: `cargo install carve-lang`.
+The crate is published as `carve-lang` and imported as `carve`; its 0.2 calls live in `carve::api`. Carve 0.2.0 named the options type `Options`; from 0.2.1 on, each call has its own, such as `RenderOptions` and `ParseOptions`. The crate also builds the `carve` command: `cargo install carve-lang`.
 
 ### Browser and Node through WebAssembly: [carve-wasm](https://github.com/markup-carve/carve-wasm)
 
@@ -138,7 +138,7 @@ These bindings use `carve-rs`. Check each project for the engine version it bund
 | Write a documentation site | [MkDocs plugin](https://github.com/markup-carve/mkdocs-carve): `pip install mkdocs-carve` | Add `carve` under `plugins` in `mkdocs.yml` and list `.crv` source paths in `nav`. |
 | Edit content in WordPress | [Carve Markup on WordPress.org](https://wordpress.org/plugins/carve-markup/) | Test the editor and theme on your site before migrating existing posts. |
 | Extract a PDF to editable Carve | [PDF to Carve](https://github.com/markup-carve/pdf-to-carve): `pip install pdf-to-carve` | Review extracted text, tables and reading order against the PDF. |
-| Export a report to DOCX, EPUB or Typst | [Pandoc bridge](https://github.com/markup-carve/pandoc-carve): `npm install @markup-carve/pandoc-carve`, then `npx pandoc-carve` | Install Pandoc 3.x separately. Use `--diagnostics report.json` to inspect conversion losses. |
+| Export a report to DOCX, EPUB or Typst | [Pandoc bridge](https://github.com/markup-carve/pandoc-carve): `npm install @markup-carve/pandoc-carve`, then `npx pandoc-carve` | Install Pandoc 3.12.1 or later separately; Node.js 22 or newer is required. The command prints a warning for each conversion loss, and `--fail-on-loss` makes a loss exit with status 3. |
 | Add Carve tools to an MCP client | [Carve MCP](https://github.com/markup-carve/carve-mcp): `npx -y @markup-carve/carve-mcp` | Node.js 20 or newer. Filesystem access needs an explicit workspace root. |
 
 Each integration bundles or calls its own engine, and some still run the 0.1 line. Check the engine version each one documents before you feed it 0.2 source. The [Ecosystem](./ecosystem) lists other editors, site generators and output paths. The packages above solve different tasks and do not need to be installed together.
@@ -152,7 +152,7 @@ Syntax highlighting and language servers exist for most editors:
 - [tree-sitter-carve](https://github.com/markup-carve/tree-sitter-carve) and grammars and plugins for Emacs, Vim, Sublime Text, Helix, Zed and JetBrains IDEs, listed in the [Ecosystem](./ecosystem#editor-support).
 - [The Prettier plugin](https://github.com/markup-carve/carve-js/blob/main/docs/api.md#prettier) in carve-js, which formats `.crv` files as `carve fmt` does.
 
-Some editor tooling still recognizes only 0.1 spellings; 0.2 changes headings and several inline forms. Check what a plugin's grammar or bundled engine reads, and when the highlighting and the rendered output disagree, the engine decides.
+Older releases of these tools recognize only 0.1 spellings; 0.2 changes headings and several inline forms. Check what a plugin's grammar or bundled engine reads, and when the highlighting and the rendered output disagree, the engine decides.
 
 ## Core and optional features
 

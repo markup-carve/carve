@@ -89,7 +89,7 @@ Each node entry has `path`, `startOffset`, and `endOffset`, plus any facts measu
 
 ## Facts moved out of the tree
 
-These facts record spelling that has two equal forms in 0.2. Each was a tree field in an earlier draft of contract 2.0:
+These facts record spelling that has two equal forms in 0.2. All but `hardBreakOpener` were tree fields in an earlier draft of contract 2.0:
 
 | Fact | On the entry of | Value |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ These facts describe layout for editors and other tools. No writer rule reads th
 
 Source and ranges are the minimum. Every other fact is optional, and an absent fact means the producer did not measure it. A consumer must not read an absence as a default value, and a writer that finds no fact uses the canonical default without claiming the author wrote it.
 
-Two exceptions are always present in a parse: `blankLinesBefore` and `blankLinesAfter` on every block outside a caption or table cell and on every item, term, description, and caption (0 included), and `continuationStyle` on every list item, description, and footnote. An inline node has an entry only when it has a fact.
+Three exceptions are always present in a parse: `blankLinesBefore` and `blankLinesAfter` on every block outside a caption or table cell and on every item, term, description, and caption (0 included), `continuationStyle` on every list item, description, and footnote, and `attachment` on every caption. An inline node has an entry only when it has a fact.
 
 ## What the writer does with it
 

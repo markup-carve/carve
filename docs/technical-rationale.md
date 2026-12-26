@@ -568,8 +568,8 @@ so a table stays readable in source and a header can appear anywhere a row can.
 0.2 puts alignment on the same mark, `|={>}`, and drops the GFM separator row
 that 0.1 still accepted.
 
-Carve's own additions - visual mnemonics, captions, cross-references,
-references that resolve to headings, admonitions, abbreviations, comments,
+Carve's own additions - visual mnemonics, captions beyond tables,
+cross-references, admonitions, abbreviations, comments,
 mentions and tags, snippets, and target-aware rendering - are the subject of
 the section above and of the [Case Study](./case-study/). 0.1 also had a broad `+`
 list continuation line. 0.2 keeps only a lone `+` at column 0 directly under a

@@ -59,8 +59,9 @@ Inline ids (`I1` and later) were reserved for the time the inline pairing
 procedure became normative. The schema already reserves the inline record.
 
 The `S2` step and the `plus` family exist because of the 0.1 `+` continuation
-line. 0.2 removed that line: a block that belongs to an item is indented under
-it instead (see [Upgrading from 0.1](./upgrade-0-2)).
+line. 0.2 keeps only a narrow form, a lone `+` at column 0 directly under a list
+item or quote (C2-B-240 to C2-B-253); canonical output indents the block under
+its item instead (see [Upgrading from 0.1](./upgrade-0-2)).
 
 ### Format
 

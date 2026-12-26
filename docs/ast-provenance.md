@@ -68,7 +68,7 @@ What a host reads from this:
 }
 ```
 
-- **Where a finding came from.** A diagnostic about included content carries `file`, and `includedBy`, the chain of include nodes from the top-level document inward, each with its `file` and `range`.
+- **Where a finding came from.** A diagnostic about included content carries `file`, and `includedBy`, the chain of include nodes from the top-level document inward, each with its `range`, and with `file` unless the include stands in the top-level document.
 
 Without expansion (`--no-includes`, or a library parse with no resolver), the include node holds only `path` and its position, and no included node exists yet.
 

@@ -13,6 +13,7 @@ An attribute block `{…}` adds an id, classes or other HTML attributes to an el
 | Block element (paragraph, heading, list, table, code block, div, …) | on its own line, directly above the block |
 | Inline element (span, link, emphasis, code span, …) | glued to the end of the element, with no space |
 | List item or table cell | glued to the item marker or the cell pipe |
+| Table row | glued to the closing pipe of the row: `\| a \| b \|{.c}` |
 
 A block never takes attributes on a line below it. Only a fence line can also hold them at its own end; see [Attributes on a fence line](#fence-line-attributes).
 
@@ -492,7 +493,7 @@ The separator is a space: `:::>` opens nothing and stays paragraph text, as `:::
 
 ### Fences and raw content
 
-A backtick fence makes a code block. A colon fence makes a container. A raw fence, such as `` ```=html ``, passes its content through as HTML only when your site or tool allows raw HTML; otherwise it is shown as an escaped code block. A fence with no closer runs to the end of the document and is reported as `unclosed-code-fence` or `unclosed-container-fence`.
+A backtick fence makes a code block. A colon fence makes a container. A raw fence, such as `` ```=html ``, passes its content through as HTML only when your site or tool allows raw HTML; otherwise it is shown as an escaped code block. A fence with no closer runs to the end of its container (the list item, quote or div it stands in, or else the document) and is reported as `unclosed-code-fence` or `unclosed-container-fence`.
 
 ### Tables
 
@@ -1021,7 +1022,7 @@ Carve 0.2.2 and earlier open the block, drop the attributes and report them. Use
 
 ## The one outlier: list items {#list-items}
 
-Every block takes its attributes on the line above (a fence line can also hold them itself), and every inline element takes them glued after, with one exception: a list item's attribute block abuts its marker.
+Every block takes its attributes on the line above (a fence line can also hold them itself), and every inline element takes them glued after, with one exception: the attribute block of a list item or table cell abuts its marker, and that of a table row follows its closing pipe.
 
 An attribute line above a list attaches to the list, not to an item:
 
