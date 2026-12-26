@@ -40,7 +40,7 @@ function validateExportParseValues(array $options): void
 /** Match the public array API's field-level include refusals. */
 function validateExportIncludeFields(array $includes): void
 {
-    $limits = ['depth', 'bytes', 'maxDiagnostics'];
+    $limits = ['depth', 'bytes', 'maxDiagnostics', 'count'];
     foreach ($includes as $key => $value) {
         if ($key === 'resolver') continue;
         if ($key === 'file' && ($value === null || is_string($value))) continue;

@@ -466,12 +466,13 @@ function exportCase(string $source, array $case, array $options): array
 
 /**
  * Render and layout cases that ask the public call, which places a finding of an included selection in its file
- * (C2-N-020). A case with any other option stays on the array call, which reads or refuses it by name.
+ * (C2-N-020). A case with any other option stays on the array call: it reads or refuses the option by name, and it runs
+ * the transforms of a named extension, which the typed definitions do not carry.
  */
 function publicIncludeCall(array $case, array $options): bool
 {
     return isset($case['files']) && finalTypedOptions()
-        && array_diff(array_keys($options), ['includes', 'extensions', 'headingIds']) === [];
+        && array_diff(array_keys($options), ['includes', 'headingIds']) === [];
 }
 
 function publicIncludeResult(string $call, string $source, array $options): object
