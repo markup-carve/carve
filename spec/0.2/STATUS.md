@@ -1682,3 +1682,24 @@ Measured on the engine `main` heads carve-js `1cae18c4`, carve-php `6beeef0e` an
 | CC-9381, CC-9383 | [carve-php#7926](https://github.com/markup-carve/carve-php/issues/7926) | pass | differs | pass |
 
 The other cases of [carve-rs#6366](https://github.com/markup-carve/carve-rs/issues/6366) pass in all three: CC-9380, CC-9382 and CC-9384 to CC-9387.
+
+## Engine gaps for the fifth case bundle of 26 December
+
+Measured on the engine `main` heads carve-js `1cae18c4`, carve-php `48d131ab` and carve-rs `10736ada`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9339 | [carve-rs#6352](https://github.com/markup-carve/carve-rs/issues/6352) | pass | pass | differs |
+| CC-9340, CC-9341 | [carve-rs#6352](https://github.com/markup-carve/carve-rs/issues/6352) | differs | differs | differs |
+| CC-9342, CC-9343, CC-9346 | [carve-rs#6353](https://github.com/markup-carve/carve-rs/issues/6353) | pass | pass | differs |
+| CC-9344 | [carve-rs#6353](https://github.com/markup-carve/carve-rs/issues/6353) | differs | pass | differs |
+| CC-9345 | [carve-rs#6353](https://github.com/markup-carve/carve-rs/issues/6353) | differs | differs | differs |
+| CC-9362 | [#8863](https://github.com/markup-carve/carve/issues/8863) | differs | pass | differs |
+| CC-9363, CC-9367, CC-9368 | [carve-js#6948](https://github.com/markup-carve/carve-js/issues/6948) | pass | pass | differs |
+| CC-9364 | [carve-js#6948](https://github.com/markup-carve/carve-js/issues/6948), [carve-php#7928](https://github.com/markup-carve/carve-php/issues/7928) | pass | differs | differs |
+| CC-9369, CC-9371 to CC-9374 | [carve-php#7918](https://github.com/markup-carve/carve-php/issues/7918) | pass | pass | differs |
+| CC-9375 | [carve-php#7918](https://github.com/markup-carve/carve-php/issues/7918) | differs | pass | differs |
+
+In CC-9364 carve-php writes a `footer-rows=0` for the empty foot and reports the columns too.
+
+The other cases of this bundle pass in all three: CC-9359 to CC-9361, CC-9365, CC-9366 and CC-9370. So do the import fixtures of [carve-rs#6365](https://github.com/markup-carve/carve-rs/issues/6365).
