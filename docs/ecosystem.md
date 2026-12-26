@@ -150,6 +150,8 @@ Measurements of the language and its engines, each published as a website built 
 
 Skills and servers that let AI coding agents author, validate and convert Carve. They need version-specific syntax guidance: a helper that teaches 0.1 writes source that 0.2 reads differently.
 
+The site also serves [`llms.txt`](https://markup-carve.github.io/carve/llms.txt), a short summary for models with the rules that Markdown habits break and links to the plain-text sources.
+
 | Project | Target | Status |
 |---|---|---|
 | [carve-skill](https://github.com/markup-carve/carve-skill) | Claude Code / agents | Authoring skill: a syntax card, the Markdown and Djot trap list, and a `carve lint` validation loop so agents write valid `.crv` the first time. |
