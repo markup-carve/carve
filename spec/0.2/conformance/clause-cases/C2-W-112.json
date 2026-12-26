@@ -129,6 +129,51 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9293",
+   "clauses": [
+    "C2-W-112",
+    "C2-W-088"
+   ],
+   "why": "C2-W-112: written together, the two runs read as one span.",
+   "summary": "Text behind joined code spans keeps the escape that stops them from becoming a raw inline (carve#8839)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "<b>"
+       },
+       {
+        "type": "text",
+        "value": "{=html} *y*"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a<b>`\\{=html} \\*y*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

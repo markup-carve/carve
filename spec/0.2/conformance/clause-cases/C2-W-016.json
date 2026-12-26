@@ -555,6 +555,47 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9294",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-088"
+   ],
+   "why": "C2-W-016: the writer writes a space in place of the line feed before it and of the one behind it",
+   "summary": "Text behind a code span over a blank line keeps the escape that stops it from becoming a raw inline (carve#8806)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a\n\n<b>"
+       },
+       {
+        "type": "text",
+        "value": "{=html}"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`a  <b>`\\{=html}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
