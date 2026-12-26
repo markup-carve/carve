@@ -1637,15 +1637,6 @@ The other cases of this bundle pass in all three: CC-9189 to CC-9191, CC-9208, C
 
 ## Engine gaps for the second case bundle of 26 December
 
-Measured on the engine `main` heads carve-js `f3751710`, carve-php `6870c2b4` and carve-rs `e29cd73b`.
+None is left. CC-9261 to CC-9292 pass on the engine `main` heads carve-js `f3751710`, carve-php `4671c4ba` and carve-rs `6b6e9b57`, which hold the fixes for [#8826](https://github.com/markup-carve/carve/issues/8826) and [#8838](https://github.com/markup-carve/carve/issues/8838).
 
-| Cases | Ticket | carve-js | carve-php | carve-rs |
-|---|---|---|---|---|
-| CC-9277, CC-9281, CC-9282, CC-9284 | [#8826](https://github.com/markup-carve/carve/issues/8826) | pass | pass | differs |
-| CC-9283 | [#8841](https://github.com/markup-carve/carve/issues/8841) | pass | pass | not measured |
-| CC-9285 to CC-9291 | [#8838](https://github.com/markup-carve/carve/issues/8838) | pass | differs | differs |
-| CC-9292 | [#8838](https://github.com/markup-carve/carve/issues/8838) | pass | differs | pass |
-
-In CC-9283 the readiness adapter of carve-rs leaves out `includedBy` in render cases ([#8841](https://github.com/markup-carve/carve/issues/8841)), so the runner counts the case as failed. The engine reports the right place, and its command line prints the include chain. The carve-rs fix for [#8838](https://github.com/markup-carve/carve/issues/8838) merged after this measurement.
-
-The other cases of this bundle pass in all three: CC-9261 to CC-9275, CC-9278 to CC-9280, DR-060 to DR-062 and the import fixtures of [#8811](https://github.com/markup-carve/carve/issues/8811), with the corrected `test-gfm-581a7ba594`, `test-gfm-7363c28e14`, `test-gfm-a0d2e749d7` and `test-gfm-a1fa4c5b20`. For carve-rs the `renderDiff` cases rest on its own tests, which state the same three results.
+DR-060 to DR-062 and the import fixtures of [#8811](https://github.com/markup-carve/carve/issues/8811), with the corrected `test-gfm-581a7ba594`, `test-gfm-7363c28e14`, `test-gfm-a0d2e749d7` and `test-gfm-a1fa4c5b20`, passed in all three on carve-js `f3751710`, carve-php `6870c2b4` and carve-rs `e29cd73b`. For carve-rs the `renderDiff` cases rest on its own tests, which state the same three results.
