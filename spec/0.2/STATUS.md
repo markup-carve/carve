@@ -1640,3 +1640,19 @@ The other cases of this bundle pass in all three: CC-9189 to CC-9191, CC-9208, C
 None is left. CC-9261 to CC-9292 pass on the engine `main` heads carve-js `f3751710`, carve-php `4671c4ba` and carve-rs `6b6e9b57`, which hold the fixes for [#8826](https://github.com/markup-carve/carve/issues/8826) and [#8838](https://github.com/markup-carve/carve/issues/8838).
 
 DR-060 to DR-062 and the import fixtures of [#8811](https://github.com/markup-carve/carve/issues/8811), with the corrected `test-gfm-581a7ba594`, `test-gfm-7363c28e14`, `test-gfm-a0d2e749d7` and `test-gfm-a1fa4c5b20`, passed in all three on carve-js `f3751710`, carve-php `6870c2b4` and carve-rs `e29cd73b`. For carve-rs the `renderDiff` cases rest on its own tests, which state the same three results.
+
+## Engine gaps for the third case bundle of 26 December
+
+Measured on the engine `main` heads carve-js `d58c5e75`, carve-php `e4b1f56a` and carve-rs `37c86698`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9302, CC-9303 | [carve-php#7908](https://github.com/markup-carve/carve-php/issues/7908) | pass | differs | pass |
+| CC-9304, CC-9305 | [carve-php#7907](https://github.com/markup-carve/carve-php/issues/7907) | pass | differs | pass |
+| CC-9308 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847) | differs | pass | pass |
+| CC-9314 to CC-9318 | [carve-js#6936](https://github.com/markup-carve/carve-js/issues/6936), [carve-rs#6351](https://github.com/markup-carve/carve-rs/issues/6351) | differs | pass | differs |
+| CC-9319 | [carve-js#6936](https://github.com/markup-carve/carve-js/issues/6936), [carve-php#7904](https://github.com/markup-carve/carve-php/issues/7904), [carve-rs#6351](https://github.com/markup-carve/carve-rs/issues/6351) | differs | differs | differs |
+| CC-9320, CC-9321 | [carve-rs#6351](https://github.com/markup-carve/carve-rs/issues/6351) | pass | pass | differs |
+| CC-9322 | [carve-php#7904](https://github.com/markup-carve/carve-php/issues/7904), [carve-rs#6351](https://github.com/markup-carve/carve-rs/issues/6351) | pass | differs | differs |
+
+The other cases of this bundle pass in all three: CC-9300, CC-9301, CC-9306, CC-9307 and DR-063 to DR-074.
