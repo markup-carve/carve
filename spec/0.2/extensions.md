@@ -80,7 +80,7 @@ paragraph
       text "b"
 ```
 
-**C2-X-089** A node that a transform built is claimed as a node of the source is, unless C2-X-088 keeps it core. The claims of built nodes, each in the result of the one before, are counted from the last claim of a source node. When 32 of them follow in a row, the transform of that source node has failed as in C2-X-050: the source node stays core, nothing of its result stays, and the engine reports `extension-transform-failed` naming the extension that claimed it. A claim of a claimable node inside the source node, or of a copy of one, is not counted and starts the count again, so nested claimable nodes of the source never reach the limit.
+**C2-X-089** A core node that a transform built in the children or slots of its result is claimed as a node of the source is, unless C2-X-088 keeps it core. The fallback of an extension node is never claimed (C2-X-022). The claims of built nodes, each in the result of the one before, are counted from the last claim of a source node. When 32 of them follow in a row (`extension_claims`), the transform of that source node has failed as in C2-X-050: the source node stays core, nothing of its result stays, and the engine reports `extension-transform-failed` naming the extension that claimed it. A claim of a claimable node inside the source node, or of a copy of one, is not counted and starts the count again, so nested claimable nodes of the source never reach the limit.
 
 No conformance case covers C2-X-088 and C2-X-089: a case cannot register a claim transform of its own, and no catalog extension keeps its claimed node or builds a node that is claimed again.
 
