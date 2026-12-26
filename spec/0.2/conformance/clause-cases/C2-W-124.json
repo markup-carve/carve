@@ -845,6 +845,129 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9352",
+   "clauses": [
+    "C2-W-124",
+    "C2-A-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-A-069: A line block is a `line_block` whose `children` are `line` nodes, one per line of its body in order",
+   "summary": "emphasis around math with a line feed in a line of a line block is reported with the math (carve#8855)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "emphasis",
+          "children": [
+           {
+            "type": "math",
+            "display": false,
+            "value": "c\nd"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n/$`c\nd`/\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9353",
+   "clauses": [
+    "C2-W-124",
+    "C2-A-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-A-069: A line block is a `line_block` whose `children` are `line` nodes, one per line of its body in order",
+   "summary": "a link around emphasis around display math over a blank line in a line block: all three are reported (carve#8855)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "link",
+          "href": "/u",
+          "children": [
+           {
+            "type": "emphasis",
+            "children": [
+             {
+              "type": "math",
+              "display": true,
+              "value": "a\n\nb"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\n[/$$`a\n\nb`/](/u)\n:::\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
