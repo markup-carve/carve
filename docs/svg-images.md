@@ -80,7 +80,7 @@ By default the image is a sandboxed `<img>`, so page CSS such as `currentColor` 
 An `<img>` never takes the page's colors or dark mode, whatever its source. For icons that must follow them, use separate light and dark image files, a CSS mask, or ask the site owner for a dedicated extension.
 
 ::: info Changed in 0.2
-In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. The 0.2 specification has no such mode. carve-js still accepts `imgFence({ allowInline: true })`, which writes the sanitized SVG into the page without the `<img>` sandbox; use it only for trusted documents.
+In 0.1 the extension also had an opt-in inline mode (`allowInline` plus `{inline}`) that wrote a live `<svg>` into the page. In 0.2 it is an optional library setting that an engine may offer, off by default. carve-js has it: `imgFence({ allowInline: true })` writes the sanitized SVG of an `{inline}` fence into the page without the `<img>` sandbox. The page's CSS then reaches the SVG, and its ids can clash with others on the page, so use it only for trusted documents. After 0.2.3, carve-js writes an `alt` text as `role="img"` and an `aria-label` on the `<svg>`; 0.2.3 leaves it out.
 :::
 
 ## Security
@@ -145,4 +145,4 @@ const html = render(source, imgFence())
 
 Combine it with other extensions through `withExtensions(imgFence(), ...)`. For other engines, see their extension documentation and [Optional Features and Extensions](./extensions).
 
-**Specification (external):** [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md) (the `imgFence` extension, C2-X-059 and C2-X-060), [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md) (URL sinks, C2-H-159) and [links and images](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md#links-and-images).
+**Specification (external):** [Extensions](https://github.com/markup-carve/carve/blob/main/spec/0.2/extensions.md) (the `imgFence` extension, C2-X-059, C2-X-060 and C2-X-090), [HTML output](https://github.com/markup-carve/carve/blob/main/spec/0.2/html.md) (URL sinks, C2-H-159) and [links and images](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-inline.md#links-and-images).

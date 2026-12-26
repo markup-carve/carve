@@ -2022,6 +2022,7 @@
     },
     {
      "id": "snippet-in-heading-id",
+     "fix": {"before": "{$ver}: 2.4.0\n\n= Upgrade to Orbit {{ $ver }}\n", "after": "{$ver}: 2.4.0\n\n{#Upgrade-to-Orbit}\n= Upgrade to Orbit {{ $ver }}\n"},
      "severity": "warning",
      "channel": "lint",
      "status": "new",

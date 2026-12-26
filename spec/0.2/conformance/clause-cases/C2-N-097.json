@@ -119,6 +119,226 @@
    ]
   },
   "from": []
+ },
+  {
+  "id": "CC-9411",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: Its fix inserts an attribute line with an id directly above the heading, below any attribute lines the heading has.",
+  "summary": "the fix adds the id line below the attribute line of the heading",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n{.big}\n= Orbit {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{$v}: 2.4.0\n\n{.big}\n{#Orbit}\n= Orbit {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9412",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: Links, link definitions and cross-references of the document that name the old id change with it.",
+  "summary": "a link, a link definition and a cross-reference follow the new id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n[go](#Orbit-2-4-0), </#Orbit-2-4-0> and [ref][r]\n\n[r]: #Orbit-2-4-0\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{$v}: 2.4.0\n\n{#Orbit}\n= Orbit {{ $v }}\n\n[go](#Orbit), </#Orbit> and [ref][r]\n\n[r]: #Orbit\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9413",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: The finding stays and nothing is rewritten where the remaining text has no character of the Unicode categories L or N",
+  "summary": "near miss: a heading of one snippet use has no text left for an id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9414",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where another node already has that id",
+  "summary": "near miss: another heading has the id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= Orbit\n\n= Orbit {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= Orbit\n\n= Orbit {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9415",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where the old id or another generated id carries a counter that the change could move, as with two headings of the same text",
+  "summary": "near miss: two headings of the same text",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n= Orbit {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n= Orbit {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9416",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where the document has an include",
+  "summary": "near miss: a document with an include",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n{{ other.crv }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n{{ other.crv }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9417",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where raw HTML names the old id",
+  "summary": "near miss: raw HTML links to the old id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n`<a href=\"#Orbit-2-4-0\">x</a>`{=html}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= Orbit {{ $v }}\n\n`<a href=\"#Orbit-2-4-0\">x</a>`{=html}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9418",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where the remaining text has no character of the Unicode categories L or N",
+  "summary": "near miss: an emoji is no text for an id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 2.4.0\n\n= 🚀 {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 2.4.0\n\n= 🚀 {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9419",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where another node already has that id",
+  "summary": "a heading whose own id does not change gets the id line",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: !\n\n= Orbit {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{$v}: !\n\n{#Orbit}\n= Orbit {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9420",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: the fix of an earlier heading took it",
+  "summary": "of two headings that would take one id, the first is fixed",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 1\n\n{$w}: 2\n\n= Orbit {{ $v }}\n\n= Orbit {{ $w }}\n",
+  "options": {},
+  "expected": {
+   "status": 1,
+   "stdout": "{$v}: 1\n\n{$w}: 2\n\n{#Orbit}\n= Orbit {{ $v }}\n\n= Orbit {{ $w }}\n",
+   "stderrCategory": null
+  },
+  "from": []
+ },
+  {
+  "id": "CC-9421",
+  "clauses": [
+   "C2-N-097"
+  ],
+  "why": "C2-N-097: where the remaining text has no character of the Unicode categories L or N",
+  "summary": "a fraction character is a number, so the remaining text gives an id",
+  "kind": "cli",
+  "args": [
+   "fix"
+  ],
+  "stdin": "{$v}: 1\n\n= ½ {{ $v }}\n",
+  "options": {},
+  "expected": {
+   "status": 0,
+   "stdout": "{$v}: 1\n\n{id=\"s-½\"}\n= ½ {{ $v }}\n",
+   "stderrCategory": null
+  },
+  "from": []
  }
  ]
 }
