@@ -237,6 +237,8 @@ The node it returns must carry:
 
 The engine copies the claimed node's attributes onto the extension node, so a transform does not have to.
 
+A transform may keep the claimed node in the node it returns, as a child or in a slot. That node, or an equal copy of it, stays core there; the nodes inside it are claimed as usual (C2-X-088). Other claimable nodes that a transform builds are claimed too. If 32 such claims follow in a row, each in the result of the one before, the transform counts as failed (C2-X-089).
+
 **A document transform** sees the whole document. After includes and ordinary resolution, and before HTML rendering, each registered document transform receives a copy of the resolved render view and returns a view. Registration order is execution order. A document transform may insert or replace nodes of its own extension, claim an existing directive such as `::: toc`, and edit core nodes of the view, as heading numbers do. It does not change the authored tree or what the writer writes.
 
 After each document transform the host checks the result: an inserted or replaced node may not reuse an authored id that an earlier node already has, a directive may be claimed only once (the first registered transform owns it), and inserted extension nodes need their declaration, valid slots and a core fallback. A transform that fails these checks leaves its input view intact and reports a diagnostic naming the extension. Generated ids, heading ids included, are then allocated again over the final view, and references resolve against those final ids.
@@ -281,6 +283,7 @@ Failures stay inside the engine:
 | --- | --- | --- |
 | a transform throws | the claimed core node | `extension-transform-failed` |
 | the engine cannot prepare the source record | the claimed core node | `extension-transform-failed` |
+| the nodes a transform builds are claimed 32 times in a row, each in the result of the one before | the claimed core node of the source | `extension-transform-failed` |
 | a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` and `extension-fallback-rendered` |
 | no renderer matches the name and version in the selected mode | the fallback | `extension-fallback-rendered` |
 | a transform returns a node that does not validate | the claimed core node | `extension-fallback-rendered`, with the message `Invalid transform of NAME; the core source node was retained` |

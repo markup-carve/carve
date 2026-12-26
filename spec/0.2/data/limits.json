@@ -30,6 +30,14 @@
       ]
     },
     {
+      "name": "extension_claims",
+      "value": 32,
+      "unit": "entries",
+      "clauses": [
+        "C2-X-089"
+      ]
+    },
+    {
       "name": "extension_depth",
       "value": 32,
       "unit": "levels",

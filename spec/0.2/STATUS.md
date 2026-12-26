@@ -1704,3 +1704,7 @@ Measured on the engine `main` heads carve-js `1cae18c4`, carve-php `48d131ab` an
 In CC-9364 and CC-9370 carve-php writes a `footer-rows=0` for the empty foot. In CC-9364 it reports the columns too.
 
 The other cases of this bundle pass in all three: CC-9359 to CC-9361, CC-9365 and CC-9366. So do the import fixtures of [carve-rs#6365](https://github.com/markup-carve/carve-rs/issues/6365).
+
+## The claimed node in the result of its transform
+
+The ruling on [#8852](https://github.com/markup-carve/carve/issues/8852) keeps a claimed node core inside the result of its own transform (C2-X-088) and counts 32 claims of built nodes in a row as a failed transform (C2-X-089). One change for hosts: a finite chain of more than 32 claims, the one of the source node included, gave a tree before and now fails. No clause case: neither the case options nor `host` can register a claim transform. carve-js, carve-php and carve-rs implement both clauses and test them in their own suites ([carve-js#6947](https://github.com/markup-carve/carve-js/pull/6947), [carve-php#7921](https://github.com/markup-carve/carve-php/pull/7921), [carve-rs#6370](https://github.com/markup-carve/carve-rs/pull/6370)).
