@@ -2259,6 +2259,525 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9314",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the div source of an extension stays without its direction, which is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [],
+      "source": {
+       "form": "div",
+       "name": "foo",
+       "body": "q\n"
+      },
+      "dir": "rtl"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: foo\nq\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/dir"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9315",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a fence source keeps the language and the attributes beside a direction it cannot spell",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [],
+      "source": {
+       "form": "fence",
+       "name": "foo",
+       "body": "q\n"
+      },
+      "attrs": {
+       "id": "i",
+       "classes": [
+        "c"
+       ]
+      },
+      "lang": "de",
+      "dir": "rtl"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#i .c :de}\n```foo\nq\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/dir"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9316",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a leaf source is written and not the fallback where only the direction is lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "f"
+         }
+        ]
+       }
+      ],
+      "source": {
+       "form": "leaf",
+       "name": "foo",
+       "body": "q"
+      },
+      "dir": "rtl"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::foo[q]\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/dir"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9317",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "an inline source stays without its direction, which is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.y",
+        "version": "1",
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "foo",
+         "body": "q"
+        },
+        "dir": "rtl"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":foo[q]\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/dir"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9318",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "a class with a space is lost alone on the source of an extension",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [],
+      "source": {
+       "form": "fence",
+       "name": "foo",
+       "body": "q\n"
+      },
+      "attrs": {
+       "classes": [
+        "a b"
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{class=\"a b\"}\n```foo\nq\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/attrs"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9319",
+   "clauses": [
+    "C2-X-023",
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss",
+   "summary": "the metadata of an extension is lost alone",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [],
+      "source": {
+       "form": "div",
+       "name": "foo",
+       "body": "q\n"
+      },
+      "metadata": {
+       "title": [
+        {
+         "type": "text",
+         "value": "m"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: foo\nq\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/metadata"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9320",
+   "clauses": [
+    "C2-X-023"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "a fence body without a last line feed is not the content of the fence, so the source is not written",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [],
+      "source": {
+       "form": "fence",
+       "name": "foo",
+       "body": "q"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9321",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-082"
+   ],
+   "why": "C2-X-023: A writer without the extension writes that source form only when the written text parses back to one core node of that form and name whose canonical content is `body`, and otherwise writes the fallback and reports `structure-unspellable`.",
+   "summary": "the fallback fence with a caption is written for a source that does not read back, and both losses are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "block_extension",
+      "name": "x.y",
+      "version": "1",
+      "children": [],
+      "fallback": [
+       {
+        "type": "code_block",
+        "syntax": "foo",
+        "value": "q",
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "children": [
+            {
+             "type": "text",
+             "value": "cap"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "source": {
+       "form": "fence",
+       "name": "foo",
+       "body": "q"
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "```foo\nq\n```\n^ cap\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/fallback/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9322",
+   "clauses": [
+    "C2-X-023",
+    "C2-X-026"
+   ],
+   "why": "C2-X-023: The source form is written only where the title of that core node also gives the `title` of the record (C2-X-026).",
+   "summary": "an inline source with a title is not written, since no inline form holds a title",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "x.y",
+      "version": "1",
+      "required": false,
+      "slots": [
+       "s"
+      ]
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "x.y",
+        "version": "1",
+        "children": [],
+        "fallback": [],
+        "source": {
+         "form": "inline",
+         "name": "foo",
+         "body": "q",
+         "title": "T"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

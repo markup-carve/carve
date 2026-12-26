@@ -641,6 +641,106 @@
       "after": "[]{.x}\n",
       "options": {"profile": "comment"},
       "expected": {"html": "<del class=\"carve-diff\">\n  <p>one</p>\n</del>"}
+    },
+    {
+      "id": "DR-063",
+      "summary": "changed attributes on the one paragraph of an item are marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "- {.a}\n  one\n",
+      "after": "- {.b}\n  one\n",
+      "expected": { "html": "<ul>\n  <li><p class=\"b\"><ins class=\"carve-diff\">one</ins></p>\n    <del class=\"carve-diff\">\n      <p class=\"a\">one</p>\n    </del>\n  </li>\n</ul>" }
+    },
+    {
+      "id": "DR-064",
+      "summary": "a changed caption of the one paragraph of a description is marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": ":: t\n: ![a](b.png)\n  ^ x\n",
+      "after": ":: t\n: ![a](b.png)\n  ^ y\n",
+      "expected": { "html": "<dl>\n  <dt>t</dt>\n  <dd>\n    <figure>\n      <img src=\"b.png\" alt=\"a\">\n      <figcaption><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins></figcaption>\n    </figure>\n  </dd>\n</dl>" }
+    },
+    {
+      "id": "DR-065",
+      "summary": "changed attributes on the one paragraph of a description are marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": ":: t\n: {.a}\n  one\n",
+      "after": ":: t\n: {.b}\n  one\n",
+      "expected": { "html": "<dl>\n  <dt>t</dt>\n  <dd><p class=\"b\"><ins class=\"carve-diff\">one</ins></p>\n    <del class=\"carve-diff\">\n      <p class=\"a\">one</p>\n    </del>\n  </dd>\n</dl>" }
+    },
+    {
+      "id": "DR-066",
+      "summary": "changed attributes and a changed caption of the one paragraph of an item are marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "- {.a}\n  ![a](b.png)\n  ^ x\n",
+      "after": "- {.b}\n  ![a](b.png)\n  ^ y\n",
+      "expected": { "html": "<ul>\n  <li>\n    <del class=\"carve-diff\">\n      <figure class=\"a\">\n        <img src=\"b.png\" alt=\"a\">\n        <figcaption>x</figcaption>\n      </figure>\n    </del>\n    <ins class=\"carve-diff\">\n      <figure class=\"b\">\n        <img src=\"b.png\" alt=\"a\">\n        <figcaption>y</figcaption>\n      </figure>\n    </ins>\n  </li>\n</ul>" }
+    },
+    {
+      "id": "DR-067",
+      "summary": "a changed attribute of a span that the profile writes as text is no change",
+      "clauses": ["C2-H-165", "C2-H-219", "C2-H-221"],
+      "before": "a [x]{.p} b\n",
+      "after": "a [x]{.q} b\n",
+      "options": { "profile": "comment" },
+      "expected": { "html": "<p>a x b</p>" }
+    },
+    {
+      "id": "DR-068",
+      "summary": "a span that the profile writes as text equals the same plain text",
+      "clauses": ["C2-H-165", "C2-H-219", "C2-H-221"],
+      "before": "a [x]{.p} b\n",
+      "after": "a x b\n",
+      "options": { "profile": "comment" },
+      "expected": { "html": "<p>a x b</p>" }
+    },
+    {
+      "id": "DR-069",
+      "summary": "a changed attribute of a span is a change without a profile",
+      "clauses": ["C2-H-219", "C2-H-221"],
+      "before": "a [x]{.p} b\n",
+      "after": "a [x]{.q} b\n",
+      "expected": { "html": "<p>a <del class=\"carve-diff\"><span class=\"p\">x</span></del><ins class=\"carve-diff\"><span class=\"q\">x</span></ins> b</p>" }
+    },
+    {
+      "id": "DR-070",
+      "summary": "a refused link equals its text under the comment profile",
+      "clauses": ["C2-H-163", "C2-H-219", "C2-H-221"],
+      "before": "a [n](javascript:x) b\n",
+      "after": "a n b\n",
+      "options": { "profile": "comment" },
+      "expected": { "html": "<p>a n b</p>" }
+    },
+    {
+      "id": "DR-071",
+      "summary": "the soft break form applies to the changed paragraph",
+      "clauses": ["C2-H-219"],
+      "before": "a one\nb\n",
+      "after": "a two\nb\n",
+      "options": { "softBreak": "br" },
+      "expected": { "html": "<p>a <del class=\"carve-diff\">one</del><ins class=\"carve-diff\">two</ins><br>\nb</p>" }
+    },
+    {
+      "id": "DR-072",
+      "summary": "a caption added to the one paragraph of an item is marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "- ![a](b.png)\n",
+      "after": "- ![a](b.png)\n  ^ x\n",
+      "expected": { "html": "<ul>\n  <li>\n    <del class=\"carve-diff\">\n      <img src=\"b.png\" alt=\"a\">\n    </del>\n    <ins class=\"carve-diff\">\n      <figure>\n        <img src=\"b.png\" alt=\"a\">\n        <figcaption>x</figcaption>\n      </figure>\n    </ins>\n  </li>\n</ul>" }
+    },
+    {
+      "id": "DR-073",
+      "summary": "a caption removed from the one paragraph of an item is marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "- ![a](b.png)\n  ^ x\n",
+      "after": "- ![a](b.png)\n",
+      "expected": { "html": "<ul>\n  <li>\n    <del class=\"carve-diff\">\n      <figure>\n        <img src=\"b.png\" alt=\"a\">\n        <figcaption>x</figcaption>\n      </figure>\n    </del>\n    <ins class=\"carve-diff\">\n      <img src=\"b.png\" alt=\"a\">\n    </ins>\n  </li>\n</ul>" }
+    },
+    {
+      "id": "DR-074",
+      "summary": "a changed caption of the one paragraph of an item is marked",
+      "clauses": ["C2-H-220", "C2-H-221"],
+      "before": "- ![a](b.png)\n  ^ x\n",
+      "after": "- ![a](b.png)\n  ^ y\n",
+      "expected": { "html": "<ul>\n  <li>\n    <figure>\n      <img src=\"b.png\" alt=\"a\">\n      <figcaption><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins></figcaption>\n    </figure>\n  </li>\n</ul>" }
     }
   ]
 }

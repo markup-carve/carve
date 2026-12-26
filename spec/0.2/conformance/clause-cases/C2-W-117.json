@@ -6229,6 +6229,137 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9308",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the texts behind a line comment of a cell are reported each, also where the writer rejected an earlier spelling of the group (carve-rs#6339)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "table",
+          "columns": [],
+          "children": [
+           {
+            "type": "table_body",
+            "children": [
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "_u_"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "table",
+          "columns": [],
+          "children": [
+           {
+            "type": "table_body",
+            "children": [
+             {
+              "type": "table_row",
+              "children": [
+               {
+                "type": "table_cell",
+                "header": false,
+                "children": [
+                 {
+                  "type": "cell_paragraph",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "%% z"
+                   },
+                   {
+                    "type": "emphasis",
+                    "children": [
+                     {
+                      "type": "comment",
+                      "form": "line",
+                      "value": "c"
+                     },
+                     {
+                      "type": "soft_break"
+                     }
+                    ]
+                   },
+                   {
+                    "type": "text",
+                    "value": "^[n]"
+                   },
+                   {
+                    "type": "text",
+                    "value": "q"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": | \\_u_ |\n: | \\%% z{/ %% c /}^[n]q |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/0/children/0/children/0/children/0/children/2/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/children/0/children/0/children/0/children/0/children/3/value",
+      "channel": "render-loss"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

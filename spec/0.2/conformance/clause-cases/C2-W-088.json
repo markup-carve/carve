@@ -14611,6 +14611,382 @@
       "carve": "> :: t\n>\n> %%  c\n> ^[{-\\*c*\n> b-}]\n"
     },
     "from": []
+  },
+  {
+   "id": "CC-9302",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "imported text behind code in a braced span keeps its escape (carve#8839)",
+   "kind": "import",
+   "html": "<p><sup><code>&lt;b&gt;</code>{=html}</sup></p>",
+   "options": {},
+   "expected": {
+    "carve": "{^`<b>`\\{=html}^}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9303",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "imported text behind code in a deleted span keeps its escape (carve#8839)",
+   "kind": "import",
+   "html": "<p><del><code>&lt;b&gt;</code>{=html}</del></p>",
+   "options": {},
+   "expected": {
+    "carve": "{-`<b>`\\{=html}-}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9304",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-067"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "percent signs behind a soft break of a cell, which is written as a space, take one backslash, so they open no comment (carve#8837)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "emphasis",
+                "children": [
+                 {
+                  "type": "soft_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "%% z"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| {/ \\%% z/}a |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9305",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-067"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "percent signs behind small caps that end in a soft break of a cell take one backslash, since the small caps have no closing mark (carve#8837)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "emphasis",
+                "children": [
+                 {
+                  "type": "small_caps",
+                  "children": [
+                   {
+                    "type": "text",
+                    "value": "x"
+                   },
+                   {
+                    "type": "soft_break"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "text",
+                  "value": "%% z"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| /x \\%% z/ |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9306",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-067"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "the text behind a hard break in a footnote of a cell, which is written as a no-break space, keeps its escapes (carve#8837)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "inline_footnote",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "y"
+                 },
+                 {
+                  "type": "hard_break"
+                 },
+                 {
+                  "type": "text",
+                  "value": "*x* [z](u)"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| ^[y\\ \\*x* \\[z\\](u)]a |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9307",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-067"
+   ],
+   "why": "C2-W-088: Compare it with the tree and report each construct it holds that the tree does not",
+   "summary": "percent signs behind a hard break in the annotation of a ruby in a cell take one backslash (carve#8837)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "ruby",
+                "pairs": [
+                 {
+                  "type": "ruby_pair",
+                  "base": [
+                   {
+                    "type": "text",
+                    "value": "b"
+                   }
+                  ],
+                  "annotation": [
+                   {
+                    "type": "text",
+                    "value": "y"
+                   },
+                   {
+                    "type": "hard_break"
+                   },
+                   {
+                    "type": "text",
+                    "value": "%% z"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| b(y\\ \\%% z)a |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/pairs/0/annotation/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
