@@ -17,9 +17,26 @@
           "ticket-carve-7681",
           "ticket-carve-7683"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-rs-6365-html"
+        ]
       },
       "causes": [
+        {
+          "id": "html-meta-charset-stop",
+          "summary": "Input behind a meta element that names an encoding",
+          "cases": [
+            "ticket-carve-rs-6365-html"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#6365"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
         {
           "id": "cell-line-break",
           "summary": "HTML table cells: a <br> is a hard break and gets a continuation row (C2-M-038, C2-L-035)",
@@ -2164,9 +2181,26 @@
           "test-gfm-92d48992b6",
           "test-gfm-cbb0415f00"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-rs-6365"
+        ]
       },
       "causes": [
+        {
+          "id": "gfm-meta-charset-stop",
+          "summary": "Input behind a meta element that names an encoding",
+          "cases": [
+            "ticket-carve-rs-6365"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#6365"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
         {
           "id": "gfm-code-before-tag",
           "summary": "GFM code spans directly before raw HTML",
