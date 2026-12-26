@@ -15253,6 +15253,384 @@
   {"id":"CC-9376","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"a text behind the letters of a lost raw node takes no raw format (carve#8861)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"code","value":"q"},{"type":"raw_inline","format":"html","value":"<script>alert(1)</script>"}]},{"type":"paragraph","children":[{"type":"code","value":"<script>"},{"type":"code","value":"alert(1)</script>"},{"type":"text","value":"{=html}"}]}]},"options":{},"expected":{"carve":"`q``<script>alert(1)</script>`\\{=html}\n\n`<script>alert(1)</script>`\\{=html}\n","diagnostics":[{"code":"structure-unspellable","path":"/children/0/children/0","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/1/children/1","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
   {"id":"CC-9377","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"a text behind the letters of a lost attribute gives none (carve#8861)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"click here now","attrs":{"keyValues":[["onclick","y"]]}}]},{"type":"paragraph","children":[{"type":"text","value":"click here "},{"type":"code","value":"no"},{"type":"code","value":"w"},{"type":"text","value":"{onclick=y}"}]}]},"options":{},"expected":{"carve":"click here now\n\nclick here `now`\\{onclick=y}\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/attrs","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/1/children/2","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
   {"id":"CC-9378","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"a raw node before the text that spells it stays raw (carve#8861)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"x","attrs":{"keyValues":[["onclick","z"]]}}]},{"type":"paragraph","children":[{"type":"raw_inline","format":"html","value":"ab"},{"type":"text","value":" "},{"type":"code","value":"a"},{"type":"code","value":"b"},{"type":"text","value":"{=html}"}]}]},"options":{},"expected":{"carve":"x\n\n`ab`{=html} `ab`\\{=html}\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/attrs","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/1/children/3","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
-  {"id":"CC-9379","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"a raw node behind the text that spells it stays raw (carve#8861)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"x","attrs":{"keyValues":[["onclick","z"]]}}]},{"type":"paragraph","children":[{"type":"code","value":"a"},{"type":"code","value":"b"},{"type":"text","value":"{=html}"},{"type":"text","value":" "},{"type":"raw_inline","format":"html","value":"ab"}]}]},"options":{},"expected":{"carve":"x\n\n`ab`\\{=html} `ab`{=html}\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/attrs","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/1/children/1","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]}
+  {"id":"CC-9379","clauses":["C2-W-088","C2-W-117"],"why":"C2-W-088: Compare it with the tree and report each construct it holds that the tree does not","summary":"a raw node behind the text that spells it stays raw (carve#8861)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"text","value":"x","attrs":{"keyValues":[["onclick","z"]]}}]},{"type":"paragraph","children":[{"type":"code","value":"a"},{"type":"code","value":"b"},{"type":"text","value":"{=html}"},{"type":"text","value":" "},{"type":"raw_inline","format":"html","value":"ab"}]}]},"options":{},"expected":{"carve":"x\n\n`ab`\\{=html} `ab`{=html}\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/0/attrs","channel":"render-loss"},{"code":"structure-unspellable","path":"/children/1/children/1","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {
+   "id": "CC-9401",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span before a soft break at the end of a paragraph keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       },
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9402",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span behind a soft break that opens a paragraph keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": " x"
+       },
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\n x[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9403",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span behind a blank line of a paragraph keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": " b"
+       },
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\n b[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/4/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9404",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span before a blank line of a paragraph keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n\nz\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9405",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span before a blank line of a term keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_term",
+        "children": [
+         {
+          "type": "span",
+          "attrs": {
+           "classes": [
+            "c"
+           ]
+          },
+          "children": [
+           {
+            "type": "text",
+            "value": "^{t=\"^[\"}^[a]"
+           }
+          ]
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       },
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "d"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":: [\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n\n   z\n: d\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9406",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison",
+   "summary": "a span before a line feed in a text keeps its escapes (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
  ]
 }
