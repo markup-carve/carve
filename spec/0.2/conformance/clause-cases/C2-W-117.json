@@ -6911,6 +6911,1246 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9363",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "the value of a line comment that ends with a blank is reported beside a row that needs an escape",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "a "
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n%% a\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9364",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "an empty table foot is reported beside a row that needs an escape",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_foot",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\` | \\`x` |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9365",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "the source holds an image with another alternative text, so only its alternative text is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "image",
+                "src": "u",
+                "alt": "a\nb"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| ![a b](u) |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/alt"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9366",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "the source holds a mention without its attributes, so only its attributes are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "mention",
+                "kind": "user",
+                "target": "me",
+                "attrs": {
+                 "id": "z"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| @me |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/attrs"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9367",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a leading blank of a cell is reported at its text beside a lost boundary of the same row",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": " a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "p"
+               },
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "text",
+                "value": "q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` | a | p q |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/3/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9368",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a row that is spanned by the next one is escaped, and only its lost boundary is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "code",
+                "value": "a"
+               },
+               {
+                "type": "code",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n| `ab` | ^ |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {"id":"CC-9359","clauses":["C2-W-117","C2-W-145"],"why":"C2-W-117: No such loss is silent.","summary":"a column span hides no loss in front of its table (carve-php#7902)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"comment","form":"line","value":"co"},{"type":"text","value":"text"}]},{"type":"table","columns":[{"type":"table_column"},{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"colspan":2,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"q"}]}]},{"type":"table_cell","header":false,"span":"colspan","children":[]}]}]}]}]},"options":{},"expected":{"carve":"%% cotext\n\n| q | < |\n","diagnostics":[{"code":"structure-unspellable","path":"/children/0/children/0","channel":"render-loss"},{"code":"field-unspellable","path":"/children/0/children/1/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {"id":"CC-9360","clauses":["C2-W-117","C2-W-145","C2-A-161"],"why":"C2-W-117: No such loss is silent.","summary":"a span count without a mark hides no loss behind its table, and the added mark is no loss (carve-php#7902)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"table","columns":[{"type":"table_column"},{"type":"table_column"}],"children":[{"type":"table_body","children":[{"type":"table_row","children":[{"type":"table_cell","header":false,"colspan":2,"children":[{"type":"cell_paragraph","children":[{"type":"text","value":"q"}]}]}]}]}]},{"type":"paragraph","children":[{"type":"comment","form":"line","value":"co"},{"type":"text","value":"text"}]}]},"options":{},"expected":{"carve":"| q | < |\n\n%% cotext\n","diagnostics":[{"code":"structure-unspellable","path":"/children/1/children/0","channel":"render-loss"},{"code":"field-unspellable","path":"/children/1/children/1/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {"id":"CC-9361","clauses":["C2-W-117","C2-X-023"],"why":"C2-W-117: No such loss is silent.","summary":"the source of a block extension hides no loss beside it (carve-php#7902)","kind":"write","tree":{"type":"document","astVersion":"3.0","extensions":[{"name":"x.y","version":"1","required":false,"slots":["children","fallback"]}],"children":[{"type":"block_extension","name":"x.y","version":"1","children":[],"fallback":[{"type":"paragraph","children":[{"type":"text","value":"q"}]}],"source":{"form":"div","name":"foo","body":"q\n"}},{"type":"paragraph","children":[{"type":"comment","form":"line","value":"co"},{"type":"text","value":"text"}]}]},"options":{},"expected":{"carve":"::: foo\nq\n:::\n\n%% cotext\n","diagnostics":[{"code":"structure-unspellable","path":"/children/1/children/0","channel":"render-loss"},{"code":"field-unspellable","path":"/children/1/children/1/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {
+   "id": "CC-9369",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an empty caption is reported although the rows of its table read back with their escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": []
+      }
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/caption",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9370",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an empty foot is reported although the rows of its table read back with their escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_foot",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9371",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a line comment in front of the rows of a table is reported while the rows keep their escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "c"
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%% c\n| \\`x\\` | ` |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9372",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the scope of a data cell is reported although its row reads back with its escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "scope": "row",
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/scope",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9373",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the attributes of a mention in a cell are reported alone, and the texts of the table keep their escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`x`"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "`"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "mention",
+                "kind": "user",
+                "target": "me",
+                "attrs": {
+                 "id": "z"
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "w"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| \\`x\\` | ` |\n| @me | w |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/children/0/children/0/children/0/attrs",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9374",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-088"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a line comment in a cell of a table in a footnote takes the text behind it, and the texts of the table keep their escapes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "footnote_ref",
+        "namespace": "footnote",
+        "key": "n",
+        "number": 1
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "namespace": "footnote",
+      "key": "n",
+      "children": [
+       {
+        "type": "table",
+        "columns": [
+         {
+          "type": "table_column"
+         },
+         {
+          "type": "table_column"
+         }
+        ],
+        "children": [
+         {
+          "type": "table_body",
+          "children": [
+           {
+            "type": "table_row",
+            "children": [
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "`x`"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "`"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_row",
+            "children": [
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "comment",
+                  "form": "line",
+                  "value": "z"
+                 },
+                 {
+                  "type": "text",
+                  "value": "t"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "w"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a[^n]\n\n[^n]: | \\`x\\` | ` |\n  | %% zt | w |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/children/0/children/0/children/1/children/0/children/0/children/0/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/children/0/children/0/children/1/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9375",
+   "clauses": [
+    "C2-W-117",
+    "C2-B-171"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a cell that holds a soft break alone is written blank, and the break is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "soft_break"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "w"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| | w |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
