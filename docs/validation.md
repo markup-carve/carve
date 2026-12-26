@@ -2103,7 +2103,7 @@ $ carve lint doc.crv
 doc.crv:3:20: warning snippet-in-heading-id The id of this heading comes from text with the snippet "$ver", so it changes when the snippet does. Put an id line such as {#my-id} above the heading.
 ```
 
-An `{#upgrade}` line above the heading keeps its id when the version changes.
+An `{#upgrade}` line above the heading keeps its id when the version changes. `carve lint --fix` writes `{#Upgrade-to-Orbit}`, the id of the text without the snippet, and changes the links to the old id in the document. It leaves the heading alone where that id is taken or a link cannot be changed safely, for example in raw HTML or in a document with includes.
 
 ### `table-attribute-invalid`
 

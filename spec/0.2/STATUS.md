@@ -1722,3 +1722,9 @@ Measured on the engine `main` heads carve-js `8062019c`, carve-php `92ead7ee` an
 In CC-9379 carve-js writes the right source and reports both code spans, where the case names the second one alone.
 
 The other cases of this bundle pass in all three: CC-9376 to CC-9378, CC-9393 to CC-9400 and DR-075. For carve-rs DR-075 rests on its own test, which states the same result.
+
+## Inline SVG images and the heading id fix
+
+The ruling on [#8874](https://github.com/markup-carve/carve/issues/8874) keeps `allowInline` of `imgFence` as an optional library setting, off by default (C2-X-086, C2-X-090), and names the four sanitizer options that carve-js offers beside it. No clause case: neither the case options nor the renderer options of the command line carry them. carve-php and carve-rs have none of these settings on `imgFence`. carve-js drops the `alt` of an inline SVG up to 0.2.3 and writes it as `role="img"` with an `aria-label` after that.
+
+The row of `snippet-in-heading-id` gets its `fix`, and C2-N-097 states what the fix does and where there is none. Clause cases CC-9411 to CC-9421 pass in all three engines.
