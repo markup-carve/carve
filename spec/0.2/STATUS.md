@@ -1622,8 +1622,11 @@ Measured on the engine `main` heads carve-js `7ad4fca7`, carve-php `d45daada` an
 | CC-9209 | [#8812](https://github.com/markup-carve/carve/issues/8812) | pass | differs | pass |
 | CC-9226 | [#8812](https://github.com/markup-carve/carve/issues/8812) | pass | differs | differs |
 | CC-9241 to CC-9248 | [#8801](https://github.com/markup-carve/carve/issues/8801) | pass | pass | differs |
-| CC-9250 to CC-9252 | [carve-rs#6321](https://github.com/markup-carve/carve-rs/issues/6321) | pass | pass | differs |
+| CC-9250 | [carve-rs#6321](https://github.com/markup-carve/carve-rs/issues/6321) | pass | differs | differs |
+| CC-9251, CC-9252 | [carve-rs#6321](https://github.com/markup-carve/carve-rs/issues/6321) | pass | pass | differs |
 | CC-9253, CC-9254, CC-9256 to CC-9260 | [#8817](https://github.com/markup-carve/carve/issues/8817), [#8818](https://github.com/markup-carve/carve/issues/8818), [carve-js#6915](https://github.com/markup-carve/carve-js/issues/6915) | differs | differs | differs |
 | DR-057 to DR-059 | [#8822](https://github.com/markup-carve/carve/issues/8822) | pass | differs | differs |
+
+In CC-9250 the losses of carve-php have no `includedBy` ([carve-php#7871](https://github.com/markup-carve/carve-php/issues/7871)). The readiness runner does not compare that field, so it counts the case as passed there.
 
 The other cases of this bundle pass in all three: CC-9189 to CC-9191, CC-9208, CC-9234 to CC-9237, CC-9255, DR-055, DR-056, EXT-186, EXT-187 and the import fixtures of [#3323](https://github.com/markup-carve/carve/issues/3323) and [carve-php#7866](https://github.com/markup-carve/carve-php/pull/7866), with the corrected `test-gfm-a8f0db2a02`.

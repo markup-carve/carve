@@ -64,6 +64,24 @@
    "expected": {
     "diagnostics": [
      {
+      "code": "include-not-found",
+      "channel": "parse",
+      "line": 3,
+      "column": 7
+     },
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "line": 5,
+      "column": 7
+     },
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "line": 7,
+      "column": 1
+     },
+     {
       "code": "include-unresolved",
       "channel": "render-loss",
       "severity": "warning",
@@ -77,7 +95,9 @@
       "line": 5,
       "column": 7
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
