@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T06:08:17.973Z",
+  "generatedAt": "2026-12-26T06:32:08.595Z",
   "engineHeads": {
-    "carve-js": "f3751710d3d3cd95d94049fc8fc8a6d28b55d885",
+    "carve-js": "5d45e164c4376f57eba5b252985f2bf37ed3f340",
     "carve-php": "4671c4bad9910bb47c40fd49a7899212f34dce84",
-    "carve-rs": "6b6e9b57cdec337c77805a3ab036e22871254b60"
+    "carve-rs": "d4b8452cd335a5acb372ef71cf7dfad393f34856"
   },
   "areas": [
     "render",
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1195,
+        "pass": 1196,
         "fail": 4,
         "unsupported": 0,
-        "total": 1199,
+        "total": 1200,
         "rate": 99.67
       },
       "import": {
@@ -117,10 +117,10 @@
     },
     "carve-php": {
       "render": {
-        "pass": 1195,
+        "pass": 1196,
         "fail": 4,
         "unsupported": 0,
-        "total": 1199,
+        "total": 1200,
         "rate": 99.67
       },
       "import": {
@@ -204,18 +204,18 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1195,
-        "fail": 4,
+        "pass": 1197,
+        "fail": 3,
         "unsupported": 0,
-        "total": 1199,
-        "rate": 99.67
+        "total": 1200,
+        "rate": 99.75
       },
       "import": {
-        "pass": 504,
-        "fail": 2,
+        "pass": 506,
+        "fail": 0,
         "unsupported": 0,
         "total": 506,
-        "rate": 99.6
+        "rate": 100
       },
       "export": {
         "pass": 28,
@@ -232,11 +232,11 @@
         "rate": 99.59
       },
       "write": {
-        "pass": 521,
-        "fail": 5,
+        "pass": 523,
+        "fail": 3,
         "unsupported": 0,
         "total": 526,
-        "rate": 99.05
+        "rate": 99.43
       },
       "parse": {
         "pass": 305,
@@ -281,11 +281,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 186,
-        "fail": 2,
+        "pass": 188,
+        "fail": 0,
         "unsupported": 0,
         "total": 188,
-        "rate": 98.94
+        "rate": 100
       },
       "upgrade": null
     }
