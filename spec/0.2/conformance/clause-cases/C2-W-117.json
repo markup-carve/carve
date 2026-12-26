@@ -8151,6 +8151,432 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9409",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "summary": "the soft breaks that open a heading are left out (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "text",
+        "value": "\t"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9410",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "summary": "a soft break that opens a heading before a span is left out (carve-rs#6376)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= [\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9398",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the blank at the end of a table comment is reported beside an empty caption",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": []
+      },
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "a "
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| a | b |\n%% a\n| a | b |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/caption",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9399",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a line feed in the alt text of an image is reported as the loss of the alt text beside an empty caption",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "caption": {
+       "type": "caption",
+       "children": []
+      },
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "image",
+                "src": "u",
+                "alt": "a\nb"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "| ![a b](u) | b |\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0/alt",
+      "channel": "render-loss"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/caption",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9400",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an image behind a lost soft break keeps its place, and its alt text and direction are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "soft_break"
+               },
+               {
+                "type": "image",
+                "src": "u",
+                "alt": "a\nb",
+                "dir": "rtl"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "|  ![a b](u) | b |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1/alt",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/1/dir",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

@@ -1708,3 +1708,17 @@ The other cases of this bundle pass in all three: CC-9359 to CC-9361, CC-9365 an
 ## The claimed node in the result of its transform
 
 The ruling on [#8852](https://github.com/markup-carve/carve/issues/8852) keeps a claimed node core inside the result of its own transform (C2-X-088) and counts 32 claims of built nodes in a row as a failed transform (C2-X-089). One change for hosts: a finite chain of more than 32 claims, the one of the source node included, gave a tree before and now fails. No clause case: neither the case options nor `host` can register a claim transform. carve-js, carve-php and carve-rs implement both clauses and test them in their own suites ([carve-js#6947](https://github.com/markup-carve/carve-js/pull/6947), [carve-php#7921](https://github.com/markup-carve/carve-php/pull/7921), [carve-rs#6370](https://github.com/markup-carve/carve-rs/pull/6370)).
+
+## Engine gaps for the case bundle of 27 December
+
+Measured on the engine `main` heads carve-js `8062019c`, carve-php `92ead7ee` and carve-rs `6dea0f68`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9379 | [#8861](https://github.com/markup-carve/carve/issues/8861) | differs | pass | pass |
+| CC-9401 to CC-9407 | [carve-rs#6376](https://github.com/markup-carve/carve-rs/issues/6376) | differs | pass | differs |
+| CC-9408 to CC-9410 | [carve-rs#6376](https://github.com/markup-carve/carve-rs/issues/6376) | differs | differs | differs |
+
+In CC-9379 carve-js writes the right source and reports both code spans, where the case names the second one alone.
+
+The other cases of this bundle pass in all three: CC-9376 to CC-9378, CC-9393 to CC-9400 and DR-075. For carve-rs DR-075 rests on its own test, which states the same result.

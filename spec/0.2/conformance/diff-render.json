@@ -741,6 +741,15 @@
       "before": "- ![a](b.png)\n  ^ x\n",
       "after": "- ![a](b.png)\n  ^ y\n",
       "expected": { "html": "<ul>\n  <li>\n    <figure>\n      <img src=\"b.png\" alt=\"a\">\n      <figcaption><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins></figcaption>\n    </figure>\n  </li>\n</ul>" }
+    },
+    {
+      "id": "DR-075",
+      "summary": "a cross-reference in the caption of a claimed list table keeps its text outside the profile",
+      "clauses": ["C2-H-165", "C2-H-219", "C2-X-032"],
+      "before": "::: list-table \"C </#H>\"\n- - a\n  - b\n:::\n\n= H\n",
+      "after": "::: list-table \"C </#H>\"\n- - a\n  - x\n:::\n\n= H\n",
+      "options": { "profile": "comment", "extensions": ["carve.listTable"] },
+      "expected": { "html": "<p>C H - - a - <del class=\"carve-diff\">b</del><ins class=\"carve-diff\">x</ins></p>\n<p># H</p>" }
     }
   ]
 }
