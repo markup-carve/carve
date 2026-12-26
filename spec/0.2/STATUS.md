@@ -1667,5 +1667,8 @@ Measured on the engine `main` heads carve-js `79d44b2a`, carve-php `3e332697` an
 |---|---|---|---|---|
 | CC-8310, CC-8311, CC-9352, CC-9353 | [#8855](https://github.com/markup-carve/carve/issues/8855) | differs | differs | differs |
 | CC-9358 | [#8851](https://github.com/markup-carve/carve/issues/8851) | pass | differs | pass |
+| CC-9309, CC-9311 to CC-9313 | [#8844](https://github.com/markup-carve/carve/issues/8844) | pass | pass | differs |
+| CC-9335, CC-9336 | [#8850](https://github.com/markup-carve/carve/issues/8850) | pass | pass | differs |
+| CC-9347 to CC-9351 | [#8843](https://github.com/markup-carve/carve/issues/8843), [#8844](https://github.com/markup-carve/carve/issues/8844) | pass | pass | differs |
 
-The other cases of this bundle pass in all three: CC-9295 to CC-9299, CC-9309 to CC-9313, CC-9323 to CC-9338, CC-9347 to CC-9351 and CC-9354 to CC-9357.
+The other cases of this bundle pass in all three: CC-9295 to CC-9299, CC-9310, CC-9323 to CC-9334, CC-9337, CC-9338 and CC-9354 to CC-9357.
