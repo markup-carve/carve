@@ -1630,3 +1630,18 @@ Measured on the engine `main` heads carve-js `7ad4fca7`, carve-php `d45daada` an
 In CC-9250 the losses of carve-php have no `includedBy` ([carve-php#7871](https://github.com/markup-carve/carve-php/issues/7871)). The readiness runner compares that field since [#8828](https://github.com/markup-carve/carve/issues/8828). Measured again with it on carve-js `2352c789`, carve-php `46836e1a` and carve-rs `ed9568cf`, CC-9250 fails on carve-php alone, and the other cases that state `includedBy`, CC-2335, CC-2336 and CC-3445, pass in all three.
 
 The other cases of this bundle pass in all three: CC-9189 to CC-9191, CC-9208, CC-9234 to CC-9237, CC-9255, DR-055, DR-056, EXT-186, EXT-187 and the import fixtures of [#3323](https://github.com/markup-carve/carve/issues/3323) and [carve-php#7866](https://github.com/markup-carve/carve-php/pull/7866), with the corrected `test-gfm-a8f0db2a02`.
+
+## Engine gaps for the second case bundle of 26 December
+
+Measured on the engine `main` heads carve-js `f3751710`, carve-php `6870c2b4` and carve-rs `e29cd73b`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9277, CC-9281, CC-9282, CC-9284 | [#8826](https://github.com/markup-carve/carve/issues/8826) | pass | pass | differs |
+| CC-9283 | [#8841](https://github.com/markup-carve/carve/issues/8841) | pass | pass | not measured |
+| CC-9285 to CC-9291 | [#8838](https://github.com/markup-carve/carve/issues/8838) | pass | differs | differs |
+| CC-9292 | [#8838](https://github.com/markup-carve/carve/issues/8838) | pass | differs | pass |
+
+In CC-9283 the readiness adapter of carve-rs leaves out `includedBy` in render cases ([#8841](https://github.com/markup-carve/carve/issues/8841)), so the runner counts the case as failed. The engine reports the right place, and its command line prints the include chain. The carve-rs fix for [#8838](https://github.com/markup-carve/carve/issues/8838) merged after this measurement.
+
+The other cases of this bundle pass in all three: CC-9261 to CC-9275, CC-9278 to CC-9280, DR-060 to DR-062 and the import fixtures of [#8811](https://github.com/markup-carve/carve/issues/8811), with the corrected `test-gfm-581a7ba594`, `test-gfm-7363c28e14`, `test-gfm-a0d2e749d7` and `test-gfm-a1fa4c5b20`. For carve-rs the `renderDiff` cases rest on its own tests, which state the same three results.

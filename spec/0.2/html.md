@@ -1634,7 +1634,7 @@ a[^n]
 
 :::
 
-**C2-H-091** The backlinks are appended to the last block of the note that renders something when that block is written as `<p>`, and otherwise stand in a paragraph of their own. A note with one reference has one backlink, `<a href="#fnrefN" role="doc-backlink" aria-label="LABEL">↩</a>`, where LABEL is the `footnoteBacklink` label (C2-H-125). A note with several has one per reference, each with `<sup>K</sup>` after the glyph and `LABEL K` as its label, joined by one space.
+**C2-H-091** The backlinks are appended to the last block of the note that renders something when that block is written as `<p>`, and otherwise stand in a paragraph of their own. The blocks of an expanded include count in its place, recursively (C2-N-075), and an unexpanded include is written as `<p>` (C2-H-133), so the backlinks close its paragraph, or the paragraph of its caption when the caption renders something (C2-N-074). A note with one reference has one backlink, `<a href="#fnrefN" role="doc-backlink" aria-label="LABEL">↩</a>`, where LABEL is the `footnoteBacklink` label (C2-H-125). A note with several has one per reference, each with `<sup>K</sup>` after the glyph and `LABEL K` as its label, joined by one space.
 
 A comment after the last paragraph renders nothing and does not move the backlinks; a block image is no `<p>`, so they take a paragraph of their own.
 

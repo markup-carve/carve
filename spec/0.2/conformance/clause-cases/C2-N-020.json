@@ -121,6 +121,88 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9261",
+   "clauses": [
+    "C2-N-020",
+    "C2-N-018"
+   ],
+   "why": "C2-N-020: Its children are the blocks of the selected lines and then, as under a section (C2-N-031), in source order, every definition of the file that the selection did not take",
+   "summary": "an include in a footnote outside a line selection is expanded (carve#8819)",
+   "kind": "render",
+   "input": "{{ r.crv @lines:1-1 }}\n",
+   "files": {
+    "a.crv": {
+     "text": "Note text.\n"
+    },
+    "r.crv": {
+     "text": "L[^n]\n\n[^n]: {{ a.crv }}\n\n    End.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note text.</p>\n      <p>End.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9262",
+   "clauses": [
+    "C2-N-020",
+    "C2-N-018"
+   ],
+   "why": "C2-N-020: Its children are the blocks of the selected lines and then, as under a section (C2-N-031), in source order, every definition of the file that the selection did not take",
+   "summary": "the same in a region selection of a file that a line selection includes (carve#8819)",
+   "kind": "render",
+   "input": "{{ o.crv @lines:1-1 }}\n",
+   "files": {
+    "a.crv": {
+     "text": "Note text.\n"
+    },
+    "g.crv": {
+     "text": "%% #region x\nL[^n]\n%% #endregion x\n\n[^n]: {{ a.crv }}\n\n    End.\n"
+    },
+    "o.crv": {
+     "text": "{{ g.crv @region:x }}\n\nAside.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note text.</p>\n      <p>End.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9263",
+   "clauses": [
+    "C2-N-020",
+    "C2-N-061"
+   ],
+   "why": "C2-N-020: Its children are the blocks of the selected lines and then, as under a section (C2-N-031), in source order, every definition of the file that the selection did not take",
+   "summary": "a missing file in a footnote outside a line selection is reported at its place (carve#8819)",
+   "kind": "parse",
+   "input": "{{ r.crv @lines:1-1 }}\n",
+   "files": {
+    "r.crv": {
+     "text": "L[^n]\n\n[^n]: {{ a.crv }}\n\n    End.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "severity": "warning",
+      "file": "r.crv",
+      "line": 3,
+      "column": 7
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

@@ -22,6 +22,26 @@
     "html": "<p>x<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<p>x<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>Note.<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
    },
    "from": []
+  },
+  {
+   "id": "CC-9277",
+   "clauses": ["C2-N-053", "C2-N-055", "C2-H-087"],
+   "why": "C2-N-053: The file of a node is the file whose parse produced it: the top-level document, or the included file of the nearest expanded include around the node. C2-N-055: A footnote reference and an abbreviation look up their definition the same way: their own file first, then outward to the top-level document. C2-H-087: references that stand inside a note are numbered after them, note by note in the order of the notes' numbers.",
+   "summary": "a note of a file that a note includes is numbered after it (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "Z[^z]\n\n[^z]: inner\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Z<a id=\"fnref2\" href=\"#fn2\" role=\"doc-noteref\"><sup>2</sup></a><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n    <li id=\"fn2\">\n      <p>inner<a href=\"#fnref2\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

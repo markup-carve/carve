@@ -616,6 +616,31 @@
       "after": "a {=the two=} b\n",
       "options": {"profile": "minimal"},
       "expected": {"html": "<p>a the <del class=\"carve-diff\">one</del><ins class=\"carve-diff\">two</ins> b</p>"}
+    },
+    {
+      "id": "DR-060",
+      "summary": "a paragraph that becomes a comment is a deleted block",
+      "clauses": ["C2-H-019", "C2-H-221"],
+      "before": "one\n",
+      "after": "{% c %}\n",
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>one</p>\n</del>"}
+    },
+    {
+      "id": "DR-061",
+      "summary": "a paragraph in a quote that becomes a comment is a deleted block",
+      "clauses": ["C2-H-019", "C2-H-221"],
+      "before": "> one\n",
+      "after": "> {% c %}\n",
+      "expected": {"html": "<blockquote>\n  <del class=\"carve-diff\">\n    <p>one</p>\n  </del>\n</blockquote>"}
+    },
+    {
+      "id": "DR-062",
+      "summary": "a paragraph that the profile leaves without text is a deleted block",
+      "clauses": ["C2-H-019", "C2-H-165", "C2-H-221"],
+      "before": "[one]{.x}\n",
+      "after": "[]{.x}\n",
+      "options": {"profile": "comment"},
+      "expected": {"html": "<del class=\"carve-diff\">\n  <p>one</p>\n</del>"}
     }
   ]
 }
