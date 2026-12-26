@@ -1563,7 +1563,7 @@ A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes
 | `migration-loss` | render-loss | warning | a stored fact other than spelling that AST migration could not preserve (C2-A-180) |
 | `writer-refused` | render-loss | warning | the writer reached a repeated repair state or its repair limit (C2-W-133) |
 | `extension-fallback-rendered` | render-loss | warning | an extension node written through its fallback because no renderer matches it in the selected channel, whether or not its definition is registered (C2-X-035, C2-X-004, C2-H-076) |
-| `extension-transform-failed` | render-loss | warning | a claim source could not be prepared or a host transform threw, and the core node was retained (C2-X-050, C2-X-051) |
+| `extension-transform-failed` | render-loss | warning | a claim source could not be prepared, a host transform threw or the claims in its result reached the limit of C2-X-089, and the core node was retained (C2-X-050, C2-X-051, C2-X-089) |
 | `extension-renderer-failed` | render-loss | warning | a host renderer threw or returned output that failed the check of C2-X-084 (C2-X-050) |
 | `profile-construct-degraded` | render-loss | warning | a construct outside the active `profile` (C2-H-129) |
 | `duplicate-snippet` | parse | warning | a second snippet definition for a name (C2-N-090) |

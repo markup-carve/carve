@@ -906,8 +906,8 @@
       "severity": "warning",
       "channel": "render-loss",
       "status": "new",
-      "reports": "a claim source could not be prepared or a host transform threw, and the core node was retained (C2-X-050, C2-X-051)",
-      "clauses": ["C2-X-050", "C2-X-051"]
+      "reports": "a claim source could not be prepared, a host transform threw or the claims in its result reached the limit of C2-X-089, and the core node was retained (C2-X-050, C2-X-051, C2-X-089)",
+      "clauses": ["C2-X-050", "C2-X-051", "C2-X-089"]
     },
     {
       "id": "fence-closer-indented",

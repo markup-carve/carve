@@ -68,6 +68,22 @@ This document defines the extension interface for Carve 0.2.0.
 
 **C2-X-029** A transform gives the same node for the same claimed core node, extension version and configuration.
 
+**C2-X-088** A claimed core node that its transform keeps stays core. The result of a claim may hold the claimed node, or a copy of it, in its children or its slots, at any depth. No matcher claims that node again there. A copy is a node that is equal to the claimed node under C2-A-161 and has the same source record (C2-X-024), unless the positions of the two name different files. The nodes are compared as they were before a claim replaced a node inside them. The rule holds for every claim whose result holds the node, not only for the innermost one, so two extensions whose results hold each other's claimed node end at the first node that repeats. The nodes inside the kept node are claimed as usual.
+
+With a transform of `:foo` that returns an `o.x` node with the claimed node as its child, `a :foo[b]` gives this tree:
+
+```text
+paragraph
+  text "a "
+  inline_extension o.x
+    inline_extension foo
+      text "b"
+```
+
+**C2-X-089** A node that a transform built is claimed as a node of the source is, unless C2-X-088 keeps it core. The claims of built nodes, each in the result of the one before, are counted from the last claim of a source node. When 32 of them follow in a row, the transform of that source node has failed as in C2-X-050: the source node stays core, nothing of its result stays, and the engine reports `extension-transform-failed` naming the extension that claimed it. A claim of a claimable node inside the source node, or of a copy of one, is not counted and starts the count again, so nested claimable nodes of the source never reach the limit.
+
+No conformance case covers C2-X-088 and C2-X-089: a case cannot register a claim transform of its own, and no catalog extension keeps its claimed node or builds a node that is claimed again.
+
 **C2-X-030** A reader refuses more than 32 nested unqualified inline extension nodes along `children` used as fallback under C2-A-124, or more than 8 MiB of decoded payload on one extension node under C2-A-132. The nesting bound counts only that path, the `children` of unqualified inline extension nodes: a qualified fallback holds no extension node (C2-X-022), so it nests none.
 
 **C2-X-031** A reader refuses a `source.body` longer than 8 MiB in UTF-8 bytes and a qualified extension nesting depth greater than 32 through slots or children.
@@ -364,10 +380,10 @@ A Pandoc bridge can carry a quoted span as matching opening and closing `smart_p
 | Section | Clauses |
 | --- | ---: |
 | Registration and matching | 15 |
-| Transformation and carriage | 17 |
+| Transformation and carriage | 19 |
 | Resolution, rendering and equality | 20 |
 | Standard extension: tabs | 11 |
 | Standard extension source forms | 4 |
 | Standard extensions of the 0.1 catalog | 19 |
 | Writing consistency | 1 |
-| **Total** | **87** |
+| **Total** | **89** |
