@@ -1672,3 +1672,13 @@ Measured on the engine `main` heads carve-js `79d44b2a`, carve-php `3e332697` an
 | CC-9347 to CC-9351 | [#8843](https://github.com/markup-carve/carve/issues/8843), [#8844](https://github.com/markup-carve/carve/issues/8844) | pass | pass | differs |
 
 The other cases of this bundle pass in all three: CC-9295 to CC-9299, CC-9310, CC-9323 to CC-9334, CC-9337, CC-9338 and CC-9354 to CC-9357.
+
+## Engine gaps for the notes in a refused link under the comment profile
+
+Measured on the engine `main` heads carve-js `1cae18c4`, carve-php `6beeef0e` and carve-rs `10736ada`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9381, CC-9383 | [carve-php#7926](https://github.com/markup-carve/carve-php/issues/7926) | pass | differs | pass |
+
+The other cases of [carve-rs#6366](https://github.com/markup-carve/carve-rs/issues/6366) pass in all three: CC-9380, CC-9382 and CC-9384 to CC-9387.
