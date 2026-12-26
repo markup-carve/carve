@@ -500,23 +500,23 @@
    "from": []
   },
   {
-  "id": "CC-3529",
-  "clauses": [
-   "C2-H-165",
-   "C2-H-096"
-  ],
-  "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels.",
-  "summary": "a resolved cross-reference inside a definition list the profile degrades writes its target's text (carve-rs#5738)",
-  "kind": "render",
-  "input": ":: t\n: See </#e1> new\n\n{#e1}\n$$`E=mc^2`\n^ Equation #: Mass\n",
-  "options": {
-   "profile": "comment"
+   "id": "CC-3529",
+   "clauses": [
+    "C2-H-165",
+    "C2-H-096"
+   ],
+   "why": "C2-H-165: Inside a block that is degraded as a whole, the plain text is that of C2-H-143 for every node except an image, which keeps `[img: ALT]`, and a `raw_inline`, an `xref` and a `symbol`, which give the text of the inline forms, so a node with no children writes the same text at both levels.",
+   "summary": "a resolved cross-reference inside a definition list the profile degrades writes its target's text (carve-rs#5738)",
+   "kind": "render",
+   "input": ":: t\n: See </#e1> new\n\n{#e1}\n$$`E=mc^2`\n^ Equation #: Mass\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>t</p>\n<p>See Equation 1 new</p>\n<p>E=mc^2</p>\n<p>Equation 1: Mass</p>"
+   },
+   "from": []
   },
-  "expected": {
-   "html": "<p>t</p>\n<p>See Equation 1 new</p>\n<p>E=mc^2</p>\n<p>Equation 1: Mass</p>"
-  },
-  "from": []
- },
   {
    "id": "CC-8392",
    "clauses": [
@@ -571,6 +571,150 @@
     ],
     "diagnosticsComplete": true,
     "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9332",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-078"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "the plain-text export keeps the caption of a claimed list table outside the comment profile (carve#8850)",
+   "kind": "export",
+   "input": "::: list-table \"C [c][ref] ![alt](/i) </#H>\" [Set]\n- - [a][ref]\n  - b\n:::\n\n[ref]: /r\n\n= H\n",
+   "to": "plain",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "C c [img: alt] H - - a - b\n\n# H\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9333",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-078"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "the Markdown export keeps the caption of a claimed list table outside the comment profile (carve#8850)",
+   "kind": "export",
+   "input": "::: list-table \"C [c][ref] ![alt](/i) </#H>\" [Set]\n- - [a][ref]\n  - b\n:::\n\n[ref]: /r\n\n= H\n",
+   "to": "markdown",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "C c [img: alt\\] H - - a - b\n\n\\# H\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9334",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-078"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "the ANSI export keeps the caption of a claimed list table outside the minimal profile (carve#8850)",
+   "kind": "export",
+   "input": "::: list-table \"C [c][ref] ![alt](/i) </#H>\" [Set]\n- - [a][ref]\n  - b\n:::\n\n[ref]: /r\n\n= H\n",
+   "to": "ansi",
+   "options": {
+    "profile": "minimal",
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "C c [img: alt] H - - a - b\n\n# H\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9335",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-078"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "HTML keeps the caption of a claimed list table outside the comment profile (carve#8850)",
+   "kind": "render",
+   "input": "::: list-table \"C [c][ref] ![alt](/i) </#H>\" [Set]\n- - [a][ref]\n  - b\n:::\n\n[ref]: /r\n\n= H\n",
+   "options": {
+    "profile": "comment",
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "html": "<p>C c [img: alt] H - - a - b</p>\n<p># H</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9336",
+   "clauses": [
+    "C2-H-165",
+    "C2-X-078"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds",
+   "summary": "HTML keeps the caption of a claimed list table inside a degraded block (carve#8850)",
+   "kind": "render",
+   "input": ":::: note \"N\"\n::: list-table \"C\"\n- - a\n:::\n::::\n",
+   "options": {
+    "profile": "minimal",
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "html": "<p>N C - - a</p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9337",
+   "clauses": [
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "the title of a degraded admonition keeps an image, a cross-reference and a symbol (carve#8850)",
+   "kind": "export",
+   "input": "::: note \"N ![a](/i) </#H> :s:\"\nx\n:::\n\n= H\n",
+   "to": "plain",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "output": "N [img: a] H :s: x\n\n# H\n"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9338",
+   "clauses": [
+    "C2-H-165"
+   ],
+   "why": "C2-H-165: The degraded form of a node outside the profile is its plain text, and no placeholder word stands for it: a node writes the text it holds ... an image as `[img: ALT]` ... a resolved `xref` as the text it writes in its link",
+   "summary": "the caption of a degraded quote keeps an image and a cross-reference (carve#8850)",
+   "kind": "export",
+   "input": "> q\n^ C ![a](/i) </#H>\n\n= H\n",
+   "to": "plain",
+   "options": {
+    "profile": "minimal"
+   },
+   "expected": {
+    "output": "> q\n\nC [img: a] H\n\n# H\n"
    },
    "from": []
   }

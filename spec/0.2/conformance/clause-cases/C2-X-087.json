@@ -1,0 +1,116 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9295",
+   "clauses": [
+    "C2-X-087",
+    "C2-T-003"
+   ],
+   "why": "C2-X-087: they write an extension node's fallback as core content",
+   "summary": "the Markdown export resolves the references in the cells of a claimed list table (carve#8836)",
+   "kind": "export",
+   "input": "::: list-table\n- - p [site][ref]\n  - </#H>\n:::\n\n[ref]: https://example.com\n\n= H\n",
+   "to": "markdown",
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "|  |  |\n| --- | --- |\n| p [site](https://example.com) | [H](#h) |\n\n# H\n",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9296",
+   "clauses": [
+    "C2-X-087",
+    "C2-T-003"
+   ],
+   "why": "C2-X-087: they write an extension node's fallback as core content",
+   "summary": "the plain-text export resolves the references in the cells of a claimed list table (carve#8836)",
+   "kind": "export",
+   "input": "::: list-table\n- - p [site][ref]\n  - </#H>\n:::\n\n[ref]: https://example.com\n\n= H\n",
+   "to": "plain",
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "- - p site\n  - H\n\nH\n",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9297",
+   "clauses": [
+    "C2-X-087",
+    "C2-T-003"
+   ],
+   "why": "C2-X-087: they write an extension node's fallback as core content",
+   "summary": "a reference without a target in a claimed list table stays text in the Markdown export (carve#8836)",
+   "kind": "export",
+   "input": "::: list-table\n- - [no][gone]\n  - </#gone>\n:::\n",
+   "to": "markdown",
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "|  |  |\n| --- | --- |\n| [no\\][gone\\] | </#gone> |\n",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9298",
+   "clauses": [
+    "C2-X-087",
+    "C2-T-003"
+   ],
+   "why": "C2-X-087: they write an extension node's fallback as core content",
+   "summary": "the Markdown export resolves the references in the caption of a claimed list table (carve#8836)",
+   "kind": "export",
+   "input": "::: list-table \"C [k][ref] </#H>\" [Set]\n- - a\n  - b\n:::\n\n[ref]: https://example.com\n\n= H\n",
+   "to": "markdown",
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "**Set**\n\n|  |  |\n| --- | --- |\n| a | b |\n\nC [k](https://example.com) [H](#h)\n\n# H\n",
+    "diagnostics": []
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9299",
+   "clauses": [
+    "C2-X-087",
+    "C2-T-003"
+   ],
+   "why": "C2-X-087: they write an extension node's fallback as core content",
+   "summary": "the plain-text export writes the caption and the label of a claimed list table (carve#8836)",
+   "kind": "export",
+   "input": "::: list-table \"C [k][ref] </#H>\" [Set]\n- - a\n  - b\n:::\n\n[ref]: https://example.com\n\n= H\n",
+   "to": "plain",
+   "options": {
+    "extensions": [
+     "carve.listTable"
+    ]
+   },
+   "expected": {
+    "output": "C k H\n\nSet\n\n- - a\n  - b\n\nH\n",
+    "diagnostics": []
+   },
+   "from": []
+  }
+ ]
+}

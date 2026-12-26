@@ -1315,6 +1315,8 @@ The JavaScript, PHP and Rust readiness baselines omit container prefixes on cont
 
 In CC-8310 and CC-8311 the PHP baseline drops continuation prefixes. The JavaScript and Rust baselines can report a wrapper instead of the math span. See [#8341](https://github.com/markup-carve/carve/issues/8341).
 
+All three baselines report the math of CC-8310, CC-8311, CC-9352 and CC-9353 without the marks around it. See [#8855](https://github.com/markup-carve/carve/issues/8855).
+
 ## Engine gaps for held blanks and writer escapes
 
 The PHP and Rust readiness baselines miss the metadata block after an unclosed item fence in CC-8314 and CC-8315 (#8347, #8348, #8349). All three baselines miss the delimiter repair in CC-8316 (#8350). The PHP baseline misses the second line escape in CC-8317 (#8351) and the paragraph boundary after a comment fence in CC-8318 (#8349).
@@ -1656,3 +1658,17 @@ Measured on the engine `main` heads carve-js `d58c5e75`, carve-php `e4b1f56a` an
 | CC-9322 | [carve-php#7904](https://github.com/markup-carve/carve-php/issues/7904), [carve-rs#6351](https://github.com/markup-carve/carve-rs/issues/6351) | pass | differs | differs |
 
 The other cases of this bundle pass in all three: CC-9300, CC-9301, CC-9306, CC-9307 and DR-063 to DR-074.
+
+## Engine gaps for the fourth case bundle of 26 December
+
+Measured on the engine `main` heads carve-js `79d44b2a`, carve-php `3e332697` and carve-rs `ecd8a506`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-8310, CC-8311, CC-9352, CC-9353 | [#8855](https://github.com/markup-carve/carve/issues/8855) | differs | differs | differs |
+| CC-9358 | [#8851](https://github.com/markup-carve/carve/issues/8851) | pass | differs | pass |
+| CC-9309, CC-9311 to CC-9313 | [#8844](https://github.com/markup-carve/carve/issues/8844) | pass | pass | differs |
+| CC-9335, CC-9336 | [#8850](https://github.com/markup-carve/carve/issues/8850) | pass | pass | differs |
+| CC-9347 to CC-9351 | [#8843](https://github.com/markup-carve/carve/issues/8843), [#8844](https://github.com/markup-carve/carve/issues/8844) | pass | pass | differs |
+
+The other cases of this bundle pass in all three: CC-9295 to CC-9299, CC-9310, CC-9323 to CC-9334, CC-9337, CC-9338 and CC-9354 to CC-9357.

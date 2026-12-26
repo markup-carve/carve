@@ -404,16 +404,23 @@
     "C2-B-024",
     "C2-B-135",
     "C2-W-124",
-    "C2-W-031"
+    "C2-W-031",
+    "C2-W-117"
    ],
-   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
-   "summary": "quoted stanza math reports the lost span inside emphasis (carve#8341)",
+   "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "quoted stanza math reports the lost emphasis and the span inside it (carve#8341, carve#8855)",
    "kind": "import",
    "html": "<blockquote><div class=\"line-block\" data-carve-line-block=\"\"><p><em><span class=\"math inline\">\\(c\nd\\)</span></em></p></div></blockquote>",
    "options": {},
    "expected": {
     "carve": "> ::: |\n> /$`c\n> d`/\n> :::\n",
     "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0/children/0/children/0",
@@ -434,16 +441,23 @@
     "C2-B-135",
     "C2-W-124",
     "C2-W-031",
-    "C2-W-024"
+    "C2-W-024",
+    "C2-W-117"
    ],
-   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
-   "summary": "a blank math continuation in a quoted item keeps a bare quote mark (carve#8341)",
+   "why": "C2-W-117: No such loss is silent. C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "a blank math continuation in a quoted item keeps a bare quote mark, and the emphasis around it is reported too (carve#8341, carve#8855)",
    "kind": "import",
    "html": "<blockquote><ul><li><div class=\"line-block\" data-carve-line-block=\"\"><p><em><span class=\"math inline\">\\(a\n\nb\\)</span></em></p></div></li></ul></blockquote>",
    "options": {},
    "expected": {
     "carve": "> - ::: |\n>   /$`a\n>\n>   b`/\n>   :::\n",
     "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0/children/0",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0/children/0/children/0/children/0/children/0",
