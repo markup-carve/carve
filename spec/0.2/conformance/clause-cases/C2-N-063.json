@@ -63,6 +63,41 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9283",
+   "clauses": ["C2-N-063", "C2-B-165"],
+   "why": "C2-N-063: A failure in an included file is reported at the include node in that file. C2-B-165: A byte-order mark at the start of the source is not content: it is skipped before line 1 is read, whatever line 1 holds, and offsets count its bytes (C2-A-141).",
+   "summary": "a failed include in a note of a file behind a byte-order mark is reported at its own column (carve#8826)",
+   "kind": "render",
+   "input": "{{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "\ufeffü L[^n]\n\n[^n]: {{ gone.crv }}\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "include-not-found",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 3,
+      "column": 7,
+      "endLine": 3,
+      "endColumn": 21,
+      "file": "a.crv",
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

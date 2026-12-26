@@ -1,0 +1,91 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9278",
+   "clauses": ["C2-H-091", "C2-N-075"],
+   "why": "C2-H-091: The blocks of an expanded include count in its place, recursively (C2-N-075)",
+   "summary": "the backlink joins the paragraph of an included file (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "Note text.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>Note text.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9279",
+   "clauses": ["C2-H-091", "C2-N-075"],
+   "why": "C2-H-091: The blocks of an expanded include count in its place, recursively (C2-N-075)",
+   "summary": "the last paragraph of a file that the included file includes takes the backlink, and the comment and definition behind it do not count (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "One.\n\n{{ b.crv }}\n\n%% c\n\n[x]: /u\n"
+    },
+    "b.crv": {
+     "text": "Two.\n\nThree.\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>One.</p>\n      <p>Two.</p>\n      <p>Three.<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9280",
+   "clauses": ["C2-H-091", "C2-N-075"],
+   "why": "C2-H-091: The blocks of an expanded include count in its place, recursively (C2-N-075)",
+   "summary": "near miss: an included file that ends in a list leaves the backlink a paragraph of its own (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.crv }}\n",
+   "files": {
+    "a.crv": {
+     "text": "One.\n\n- x\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>One.</p>\n      <ul>\n        <li>x</li>\n      </ul>\n      <p><a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9281",
+   "clauses": ["C2-H-091", "C2-H-133"],
+   "why": "C2-H-091: an unexpanded include is written as `<p>` (C2-H-133), so the backlinks close its paragraph, or the paragraph of its caption when the caption renders something (C2-N-074).",
+   "summary": "an include that failed takes the backlink into its paragraph (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.crv }}\n",
+   "files": {},
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>{{ a.crv }}<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9282",
+   "clauses": ["C2-H-091", "C2-H-133", "C2-N-074"],
+   "why": "C2-H-091: an unexpanded include is written as `<p>` (C2-H-133), so the backlinks close its paragraph, or the paragraph of its caption when the caption renders something (C2-N-074).",
+   "summary": "the caption of an include that failed takes the backlink (carve#8826)",
+   "kind": "render",
+   "input": "L[^n]\n\n[^n]: {{ a.txt @code }}\n    ^ Cap\n",
+   "files": {},
+   "options": {},
+   "expected": {
+    "html": "<p>L<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>{{ a.txt @code }}</p>\n      <p>Cap<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
+   },
+   "from": []
+  }
+ ]
+}
