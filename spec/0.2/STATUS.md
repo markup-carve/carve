@@ -1604,6 +1604,8 @@ The ruling on [#8806](https://github.com/markup-carve/carve/issues/8806) writes 
 
 [carve-js#6916](https://github.com/markup-carve/carve-js/pull/6916), [carve-php#7875](https://github.com/markup-carve/carve-php/pull/7875) and [carve-rs#6335](https://github.com/markup-carve/carve-rs/pull/6335) have the engine changes. They merged after those heads.
 
+CC-9293 is about two joined code spans before a text that starts with `{=html}` ([#8839](https://github.com/markup-carve/carve/issues/8839)). carve-js `79ccd7df` and carve-php `14f8d679` write the brace bare, so the code reads back as raw HTML; [carve-rs#6335](https://github.com/markup-carve/carve-rs/pull/6335) escapes it. All three pass CC-9294, the same text behind one span over a blank line.
+
 ## Engine gaps for the count cap of includes
 
 The ruling of 25 December 2026, maintainer, on [#8815](https://github.com/markup-carve/carve/issues/8815) caps the includes of one expansion at `include_count`, 1000 (C2-N-067). CC-9228, CC-9229 and CC-9230 fail on carve-js `8ef519e8`, carve-php `4c9dea34e` and carve-rs `fc4f14ea`, which have no such cap. All three pass CC-9227.
