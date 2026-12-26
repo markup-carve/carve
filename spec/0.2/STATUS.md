@@ -1698,8 +1698,9 @@ Measured on the engine `main` heads carve-js `1cae18c4`, carve-php `48d131ab` an
 | CC-9363, CC-9367, CC-9368 | [carve-js#6948](https://github.com/markup-carve/carve-js/issues/6948) | pass | pass | differs |
 | CC-9364 | [carve-js#6948](https://github.com/markup-carve/carve-js/issues/6948), [carve-php#7928](https://github.com/markup-carve/carve-php/issues/7928) | pass | differs | differs |
 | CC-9369, CC-9371 to CC-9374 | [carve-php#7918](https://github.com/markup-carve/carve-php/issues/7918) | pass | pass | differs |
+| CC-9370 | [carve-php#7918](https://github.com/markup-carve/carve-php/issues/7918), [carve-php#7928](https://github.com/markup-carve/carve-php/issues/7928) | pass | differs | differs |
 | CC-9375 | [carve-php#7918](https://github.com/markup-carve/carve-php/issues/7918) | differs | pass | differs |
 
-In CC-9364 carve-php writes a `footer-rows=0` for the empty foot and reports the columns too.
+In CC-9364 and CC-9370 carve-php writes a `footer-rows=0` for the empty foot. In CC-9364 it reports the columns too.
 
-The other cases of this bundle pass in all three: CC-9359 to CC-9361, CC-9365, CC-9366 and CC-9370. So do the import fixtures of [carve-rs#6365](https://github.com/markup-carve/carve-rs/issues/6365).
+The other cases of this bundle pass in all three: CC-9359 to CC-9361, CC-9365 and CC-9366. So do the import fixtures of [carve-rs#6365](https://github.com/markup-carve/carve-rs/issues/6365).
