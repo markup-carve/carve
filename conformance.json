@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T17:42:18.061Z",
+  "generatedAt": "2026-12-26T19:33:14.809Z",
   "engineHeads": {
-    "carve-js": "df1af5b61f2aa400075c4e65d094373c68b43112",
-    "carve-php": "6beeef0ecaeefa2540e2e86568201e9628291cc6",
+    "carve-js": "1cae18c4d679cf3021c08c527e73315da6234982",
+    "carve-php": "48d131abeafeaaea167f5e39e461f9ed738350d9",
     "carve-rs": "10736adab1841b869b9ebcf4c6947c7bba8de501"
   },
   "areas": [
@@ -24,10 +24,10 @@
   "engines": {
     "carve-js": {
       "render": {
-        "pass": 1198,
+        "pass": 1200,
         "fail": 4,
         "unsupported": 0,
-        "total": 1202,
+        "total": 1204,
         "rate": 99.67
       },
       "import": {
@@ -38,10 +38,10 @@
         "rate": 100
       },
       "export": {
-        "pass": 38,
+        "pass": 44,
         "fail": 0,
         "unsupported": 0,
-        "total": 38,
+        "total": 44,
         "rate": 100
       },
       "format": {
@@ -117,10 +117,10 @@
     },
     "carve-php": {
       "render": {
-        "pass": 1198,
+        "pass": 1200,
         "fail": 4,
         "unsupported": 0,
-        "total": 1202,
+        "total": 1204,
         "rate": 99.67
       },
       "import": {
@@ -131,11 +131,11 @@
         "rate": 100
       },
       "export": {
-        "pass": 38,
-        "fail": 0,
+        "pass": 42,
+        "fail": 2,
         "unsupported": 0,
-        "total": 38,
-        "rate": 100
+        "total": 44,
+        "rate": 95.45
       },
       "format": {
         "pass": 489,
@@ -204,10 +204,10 @@
     },
     "carve-rs": {
       "render": {
-        "pass": 1199,
+        "pass": 1201,
         "fail": 3,
         "unsupported": 0,
-        "total": 1202,
+        "total": 1204,
         "rate": 99.75
       },
       "import": {
@@ -218,10 +218,10 @@
         "rate": 100
       },
       "export": {
-        "pass": 38,
+        "pass": 44,
         "fail": 0,
         "unsupported": 0,
-        "total": 38,
+        "total": 44,
         "rate": 100
       },
       "format": {
