@@ -259,7 +259,7 @@ An extension renderer is trusted host code. The HTML it returns is written uncha
 
 ## What you still own
 
-- **Social-token URLs.** `@mention` and `#tag` render as inert spans unless the `social` option provides `mentionUrl` or `tagUrl` templates, or `resolveMention` or `resolveTag` functions. A template percent-encodes the name. A resolver receives an object with `kind`, `name` and `context` and returns a URL, so it owns lookup authorization, tenant containment, timeouts and request bounds. Either way the URL passes through the URL policy, and neither path can return HTML.
+- **Social-token URLs.** `@mention` and `#tag` render as inert spans unless the `social` option provides `mentionUrl` or `tagUrl` templates, or `resolveMention` or `resolveTag` functions. A template percent-encodes the name. A resolver receives an object with `kind`, `name` and, where `social` sets it, `context`, and returns a URL, so it owns lookup authorization, tenant containment, timeouts and request bounds. Either way the URL passes through the URL policy, and neither path can return HTML.
 - **Arbitrary attributes.** Carve drops event handlers and script-bearing values on every element, but it is not a full HTML sanitizer: it does not allowlist which attributes may appear on which elements, and its URL and CSS checks are a denylist of known-dangerous constructs. If you accept untrusted input with arbitrary attributes, run the rendered HTML through a DOM sanitizer such as DOMPurify as well.
 - **Where the HTML ends up.** Carve returns an HTML string. Your application inserts it into a page and sets the Content-Security-Policy around it.
 

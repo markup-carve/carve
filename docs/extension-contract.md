@@ -488,7 +488,6 @@ gives the tree below. The position objects are replaced by `"..."` here to keep 
   ],
   "srcByteLength": 44,
   "stages": [
-    "includeExpansion",
     "referenceResolution",
     "tableAlignment"
   ],

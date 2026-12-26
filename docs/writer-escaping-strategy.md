@@ -49,11 +49,13 @@ parse with the tree:
 3. The result is parsed once more and kept if it reads back as the tree. If not,
    the writer starts again from the bare text and escapes only the openers that
    either parse reported. If that fails too, it takes the authored source of the
-   block when it has it. The last resort is a plain fallback that escapes the
-   text without looking for the smallest set.
+   block when it has it. After 0.2.3, the last resort is a plain fallback that
+   escapes the text without looking for the smallest set. 0.2.3
+   instead escapes every opener of every reported kind and repeats that until
+   the text reads back or no new escape is found.
 
-No other round follows, so the number of parses does not depend on how many
-escapes a block needs (C2-W-088).
+After 0.2.3, no other round follows, so the number of parses does not depend on
+how many escapes a block needs (C2-W-088).
 
 Step 2 is why one escape can bring others with it. This source has a link
 definition for `a` and the text `[a]` and `[b]`:
