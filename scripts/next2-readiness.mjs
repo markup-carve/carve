@@ -11,7 +11,7 @@ import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
 import { allowOtherBackslashes } from './next2-readiness-backslashes.mjs'
-import { diagnosticLinesMatch, fileSource, positionsAsExpected } from './next2-readiness-match.mjs'
+import { diagnosticLinesMatch, fileSource, includeChainMatches, point, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 import { expectedFailureCases, lacksParser, passingExpectedFailures } from './next2-readiness-import-fixtures.mjs'
@@ -128,13 +128,6 @@ function resolver(files) {
     return file ? file.error ? { error: file.error } : { text: fileSource(file), id: request.path } : { error: 'not-found' }
   }
 }
-function point(source, offset) {
-  const prefix = Buffer.from(source).subarray(0, offset).toString('utf8')
-  const lines = prefix.split('\n')
-  const line = lines.length
-  const text = line === 1 ? lines[0].replace(/^\uFEFF/u, '') : lines.at(-1)
-  return { line, column: [...text].length + 1 }
-}
 function diagPlace(d, source) {
   if (d.range && source !== undefined) return { ...point(source, d.range.startOffset), endLine: point(source, d.range.endOffset).line, endColumn: point(source, d.range.endOffset).column }
   return d
@@ -157,6 +150,7 @@ function diagMatches(d, wanted, c) {
   const source = d.file ? fileSource(c.files?.[d.file]) : (c.html ?? sourceOf(c))
   const place = diagPlace(d, source)
   for (const key of ['line', 'column', 'endLine', 'endColumn']) if (wanted[key] !== undefined && place[key] !== wanted[key]) return false
+  if (wanted.includedBy !== undefined && !includeChainMatches(d.includedBy, wanted.includedBy, file => file === undefined ? sourceOf(c) : fileSource(c.files?.[file]))) return false
   // The message is engine text (C2-T-020); a case compares it only through messageWhen.
   return wanted.messageWhen === undefined || messageMatches(d, wanted)
 }

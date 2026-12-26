@@ -20,3 +20,22 @@ export function fileSource(file) {
   if (typeof file === 'string') return file
   return file?.text ?? (file?.bytes === undefined ? undefined : Buffer.from(file.bytes.replaceAll(' ', ''), 'hex'))
 }
+
+/** The line and column of a byte offset, counted as `pos` counts them (C2-A-141). */
+export function point(source, offset) {
+  const prefix = Buffer.from(source).subarray(0, offset).toString('utf8')
+  const lines = prefix.split('\n')
+  const line = lines.length
+  const text = line === 1 ? lines[0].replace(/^\uFEFF/u, '') : lines.at(-1)
+  return { line, column: [...text].length + 1 }
+}
+
+/** An include chain (C2-T-020) matches as a whole: every link by its file and the start of its range in that file. */
+export const includeChainMatches = (actual, expected, sourceOfFile) => Array.isArray(actual) &&
+  actual.length === expected.length &&
+  expected.every((wanted, index) => {
+    const { file, range } = actual[index] ?? {}
+    if (file !== wanted.file || !Number.isInteger(range?.startOffset) || range.startOffset < 0) return false
+    const source = sourceOfFile(file)
+    return source !== undefined && range.startOffset <= Buffer.byteLength(source) && isDeepStrictEqual(point(source, range.startOffset), { line: wanted.line, column: wanted.column })
+  })
