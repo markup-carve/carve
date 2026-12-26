@@ -118,8 +118,8 @@ cause:
 
 ```txt
 $ carve lint doc.crv
-doc.crv:5:1: warning include-not-found Include "missing.crv" was not expanded: the file does not exist.
 part.crv:1:6: warning bare-html-tag This bare HTML tag is escaped as text; use a raw HTML block if markup is intended. (included from doc.crv:3:1)
+doc.crv:5:1: warning include-not-found Include "missing.crv" was not expanded: the file does not exist.
 ```
 
 `--include-root DIR` names another root. Standard input has no file and so
@@ -172,7 +172,7 @@ const findings = lint(source, {
 })
 ```
 
-When a tool needs both the resolved tree and lint results, `prepareLint(source, options)` parses once and returns `{ document }`. Pass that prepared value to `lint(prepared)` to reuse the parse:
+When a tool needs both the resolved tree and lint results, `prepareLint(source, options)` parses once and returns `{ document, diagnostics, suppressedDiagnostics }`. Give the lint options to `prepareLint`, then pass that prepared value to `lint(prepared)` to reuse the parse:
 
 ```ts
 import { lint, prepareLint } from '@markup-carve/carve'
@@ -192,7 +192,8 @@ extensions it is given. With `includes` (a resolver, as for a parse), included
 files are linted as well, and each finding of one carries its `file`.
 
 `fix(source, options)` returns `{ output, applied }`: the source with every fix
-applied, as `carve lint --fix` writes it, and a `Map` of fix counts by rule.
+applied, as `carve lint --fix` writes it, and an object with the number of fixes
+by rule id.
 `fixEdits(source, diagnostic)` returns the edits for one finding, for an editor
 quick fix.
 
@@ -906,7 +907,7 @@ doc.crv:1:1: warning delimited-table-wide-row A CSV/TSV record has more fields t
 
 ### `deprecated-bare-highlight`
 
-Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. `carve lint --fix` rewrites it. Reports a pair of bare `=` in one inline content that 0.1 read as highlight, read as if `=` were a bare delimiter of C2-I-046: the opener can open by C2-I-047, stands next to no other `=`, is not followed by `>` and is not the `=` of `!=`, `<=` or `>=`; the closer is the first later `=` that can close by C2-I-048 and is not the `=` of such a comparison, and a `=` between them that cannot close is text, so the pair does not nest; the content between them is not empty and may hold line breaks and other spans, and no pair forms where that content holds `=` between two word characters; a bare `=` followed by a combining mark, a variation selector or a zero-width joiner takes no part; once per pair, the range runs from the opener to the end of the closer.
+Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. `carve lint --fix` rewrites it. Reports a pair of bare `=` in one inline content that 0.1 read as highlight, read as if `=` were a bare delimiter of C2-I-046: the opener can open by C2-I-047 and neither it nor its closer touches `<`, `>`, `=` or `!`, including the `=` of `!=`, `<=` or `>=`; the closer is the first later eligible `=` that can close by C2-I-048, and a `=` between them that cannot close is text, so the pair does not nest; the content between them is not empty and may hold line breaks and other spans, and no pair forms where that content holds `=` between two word characters; a bare `=` followed by a combining mark, a variation selector or a zero-width joiner takes no part; once per pair, the range runs from the opener to the end of the closer.
 
 <!-- carve-sample {"lint":"shows deprecated-bare-highlight","fmtSkip":true} -->
 ```crv
@@ -1944,7 +1945,7 @@ doc.crv:1:5: warning platform-issue-reference GitHub re-linkifies a hash-number 
 
 ### `platform-mention-token`
 
-Severity `warning`, a platform rule, off unless `--platforms` selects its platform. Reports with the platform `github` selected, an at-sign followed by a name, which is an ASCII letter, digit or `_` and then letters, digits, `_` and `-`, with interior dots each followed by such a character, where the character before the at-sign is not an ASCII letter, digit, `_`, at-sign, `.`, `-` or `/`, in paragraph, heading, cell, term, caption or line of a line block text, with inline code expressly included; bare URLs and unreferenced footnote definitions are masked; the range is the at-sign and the name, once per token.
+Severity `warning`, a platform rule, off unless `--platforms` selects its platform. Reports with the platform `github` selected, an at-sign followed by a name, which is an ASCII letter, digit or `_` and then letters, digits, `_` and `-`, with interior dots each followed by such a character, where the character before the at-sign is not an ASCII letter, digit, `_`, at-sign, `.`, `-` or `/`, in paragraph, heading, cell, term, caption or line of a line block text, with inline code expressly included; bare URLs and unreferenced footnote definitions are masked, and so is, inside a code span, the destination of a balanced `](...)` that follows a `[` of the same span; the range is the at-sign and the name, once per token.
 
 ```crv
 ask @bob
@@ -2088,7 +2089,7 @@ doc.crv:1:1: warning snippet-definition-id A snippet definition is no anchor and
 
 ### `snippet-in-heading-id`
 
-Severity `warning`, on by default. Reports a heading with no authored id whose slug takes text from a snippet use; once per heading, the range is its first such use.
+Severity `warning`, on by default. `carve lint --fix` adds the id line. Reports a heading with no authored id whose slug takes text from a snippet use; once per heading, the range is its first such use.
 
 <!-- carve-sample {"lint":"shows snippet-in-heading-id"} -->
 ```crv
@@ -2530,7 +2531,7 @@ These codes come from the parser and from a render or write, not from a lint rul
 
 ## Retired 0.1 rule ids
 
-These 0.1 rule ids are not reported by 0.2. Where 0.2 reports the same text under another code, the second column names it. A suppression comment or a `--rules` setting that names a retired id does nothing; change it to the new code.
+These 0.1 rule ids are not reported by 0.2. Where 0.2 reports the same text under another code, the second column names it. A suppression comment that names a retired id does nothing, and a `--rules` setting that names one is refused as a usage error (status 2). Change both to the new code.
 
 | 0.1 id | 0.2 code |
 | --- | --- |

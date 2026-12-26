@@ -56,7 +56,7 @@ jq -r '.review[]' path/to/carve/migration-report.json
 
 The command prints a one-line summary of converted files, copied assets, files that need review and skipped entries. The report lists each file with its diagnostics and the state of each local link, the copied assets, the skipped entries and, under `review`, the files a person should check: a lost construct or a link the run could not check.
 
-Folder conversion also checks local links and image paths. It rewrites a link to a `.md` or `.markdown` file to the `.crv` name when the converted target exists and any fragment resolves in that target. An exact id wins. If there is no exact match, a case-insensitive match to one heading id rewrites the fragment to that Carve id, and the file's diagnostics record a `link-fragment-case-rewritten` hint naming the old and new fragment. Each link in a file's `links` list is `valid`, `rewritten` or `unresolved`; a missing file or fragment, for example, is `unresolved` and puts the file on the review list. External URLs are left alone.
+Folder conversion also checks local links and image paths. It rewrites a link to a `.md` or `.markdown` file to the `.crv` name when the converted target exists and any fragment resolves in that target. An exact id wins. If there is no exact match, a case-insensitive match to one heading id rewrites the fragment to that Carve id, and carve-js records a `link-fragment-case-rewritten` hint in the file's diagnostics, naming the old and new fragment. Each link in a file's `links` list is `valid`, `rewritten` or `unresolved`; a missing file or fragment, for example, is `unresolved` and puts the file on the review list. External URLs are left alone.
 
 Carve heading ids keep the case of the heading text: `= Intro` gets the id `Intro`. A Markdown link to `#intro` therefore needs the rewrite above, and inbound links from outside the converted folder need a check of their own, or an explicit id on the heading (see [Attributes](#attributes)). Routes and URLs that only the publishing host knows still need a check in the destination site.
 
@@ -286,7 +286,7 @@ VitePress and Docusaurus accept an unquoted title such as `::: tip Custom Title`
 
 A copied code fence such as `` ```js {1,3} `` loses its line highlights when parsed directly. Since 0.2.2, `carve lint --fix` moves recognized `{1,3-5}`, `showLineNumbers`, `showLineNumbers=42`, `showLineNumbers{42}`, `:line-numbers` and `:line-numbers=42` options to a preceding attribute line, using `data-highlight`, `.line-numbers` and `data-line-start`. Existing attribute keys take precedence; other info words still need manual review. Markdown and GFM import use the same mapping.
 
-Attributes in braces at the end of a fence line, as Pandoc and remark write them, are Carve syntax after 0.2.2: `::: {.card}` and `` ```python {.numberLines} `` keep them. In `` ``` {.python} `` Pandoc reads the class as the language and Carve does not, so write `` ```python ``. See [Attributes on a fence line](./blocks-and-attributes#fence-line-attributes).
+Attributes in braces at the end of a fence line, as Pandoc and remark write them, are Carve syntax since 0.2.3: `::: {.card}` and `` ```python {.numberLines} `` keep them. In `` ``` {.python} `` Pandoc reads the class as the language and Carve does not, so write `` ```python ``. See [Attributes on a fence line](./blocks-and-attributes#fence-line-attributes).
 
 ### Attributes
 
@@ -439,7 +439,7 @@ Planned work.
 
 Tags typed in Carve source, such as `<span>` or `<div>`, are always text: they are never read as HTML. This is the key safety difference from Markdown, which passes raw HTML through by default.
 
-The importer keeps the HTML of a Markdown document instead of dropping it. A block element becomes a raw ` ```=html ` block, and an inline tag becomes a raw `` `...`{=html} `` span, so `<span>note</span>` arrives as `` `<span>`{=html}note`</span>`{=html} ``.
+The importer keeps the HTML of a Markdown document instead of dropping it. A block element becomes a raw ` ```=html ` block. With `--from gfm`, simple inline tags such as `<b>`, `<em>`, `<sub>` and `<abbr title="...">` become their Carve form; other inline tags become raw `` `...`{=html} `` spans, so `<span>note</span>` arrives as `` `<span>`{=html}note`</span>`{=html} ``.
 
 The raw forms render as HTML only when the host allows it. By default they are escaped, so even a raw block shows its tags as text:
 
@@ -456,7 +456,7 @@ The raw forms render as HTML only when the host allows it. By default they are e
 ```
 :::
 
-For trusted content, turn raw HTML on: `render(source, { rawHtml: true })` in JavaScript, or `carve render --raw-html` on the command line. Leave it off for content that users write. After import, look for raw spans of tags that Carve can spell natively, such as `<kbd>`, `<abbr>` or `<b>`, and replace them with `[Tab]{kbd}`, `[HTML]{abbr="..."}` or `*bold*`. See [Security](./security) for the full model.
+For trusted content, turn raw HTML on: `render(source, { rawHtml: true })` in JavaScript, or `carve render --raw-html` on the command line. Leave it off for content that users write. After import, look for raw spans of tags that Carve can spell natively, such as `<kbd>`, `<br>` or `<a>`, and replace them with `[Tab]{kbd}`, a `\` at the end of the line or `[text](url)`. See [Security](./security) for the full model.
 
 ## Headings are wrapped in `<section>`
 
@@ -519,7 +519,7 @@ When moving a document from Markdown to Carve:
 - [ ] Check that GFM separator rows became `|=` header cells. A separator row left in place is a row of dashes.
 - [ ] Check strikethrough: the importer writes `~~strike~~` as a deletion, `{-strike-}`. Use `{~strike~}` where a plain strike is meant. Check that `---` breaks became `***`.
 - [ ] Move every heading `{#id}` onto the line above the heading. `carve lint` finds them; left in place they change the heading's anchor.
-- [ ] Review imported raw HTML: block elements become raw `=html` blocks and inline tags become raw spans. They render only when the host allows raw HTML. Replace what Carve can spell natively.
+- [ ] Review imported raw HTML: block elements become raw `=html` blocks and inline tags without a direct Carve form become raw spans. They render only when the host allows raw HTML. Replace what Carve can spell natively.
 - [ ] Run `carve lint` and `carve fmt --check` on the result.
 - [ ] Audit CSS and JavaScript for direct-child assumptions: headings now nest their content in `<section>` (see [Headings are wrapped in `<section>`](#headings-are-wrapped-in-section)).
 

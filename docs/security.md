@@ -211,11 +211,11 @@ Nested or repetitive input cannot drive unbounded work. The bounds live in the l
 | Derived text per render | 1,000,000 bytes or 8 times the source length, whichever is more | Further abbreviation expansions, resolved cross-reference texts and snippet copies degrade. |
 | Include depth | 16 levels | The directive stays unexpanded (`include-depth`). |
 | Include bytes | 8,388,608 bytes per expansion | Further includes stay unexpanded (`include-budget`). |
-| Include count | 1,000 includes per expansion, refused ones too | Further includes stay unexpanded (`include-budget`). |
+| Include count (after 0.2.3) | 1,000 includes per expansion, refused ones too | Further includes stay unexpanded (`include-budget`). |
 | Profile input length | `comment` 100,000 bytes, `minimal` 10,000 bytes | The render is refused before parsing. |
 | Profile nesting | `comment` 4, `minimal` 2 container levels | Deeper containers degrade. |
 
-The derived-text budget stops a small document, such as a long abbreviation reused thousands of times, from rendering to hundreds of megabytes. Extensions, metadata blocks and snippets have their own depth and size limits in the same data. A host may lower the include limits and may not raise them.
+The derived-text budget stops a small document, such as a long abbreviation reused thousands of times, from rendering to hundreds of megabytes. Extensions, the typed `metadata` of a tree and snippets have their own limits in the same data. A host may lower the include limits and may not raise them.
 
 For an explicit input-size ceiling, pick a profile with a length bound or check the length before calling the renderer.
 
@@ -259,7 +259,7 @@ An extension renderer is trusted host code. The HTML it returns is written uncha
 
 ## What you still own
 
-- **Social-token URLs.** `@mention` and `#tag` render as inert spans unless the `social` option provides `mentionUrl` or `tagUrl` templates or resolver functions. A template percent-encodes the name. A resolver receives the parsed name and returns a URL, so it owns lookup authorization, tenant containment, timeouts and request bounds. Either way the URL passes through the URL policy, and neither path can return HTML.
+- **Social-token URLs.** `@mention` and `#tag` render as inert spans unless the `social` option provides `mentionUrl` or `tagUrl` templates, or `resolveMention` or `resolveTag` functions. A template percent-encodes the name. A resolver receives an object with `kind`, `name` and `context` and returns a URL, so it owns lookup authorization, tenant containment, timeouts and request bounds. Either way the URL passes through the URL policy, and neither path can return HTML.
 - **Arbitrary attributes.** Carve drops event handlers and script-bearing values on every element, but it is not a full HTML sanitizer: it does not allowlist which attributes may appear on which elements, and its URL and CSS checks are a denylist of known-dangerous constructs. If you accept untrusted input with arbitrary attributes, run the rendered HTML through a DOM sanitizer such as DOMPurify as well.
 - **Where the HTML ends up.** Carve returns an HTML string. Your application inserts it into a page and sets the Content-Security-Policy around it.
 

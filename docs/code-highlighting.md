@@ -18,7 +18,7 @@ Common highlighters name these options differently. An adapter in your site maps
 | reveal.js | `data-line-numbers` on `<code>` |
 | Pygments, pymdownx | `linenums` and `hl_lines` |
 | Torchlight | `lineNumbersStart` |
-| Shiki | a transformer that reads the node's `attrs` |
+| Shiki | `lineOptionsTransformer(node.attrs)` from `@markup-carve/carve-grammars/shiki/line-options`; create one per block |
 
 A site that highlights through the `codeBlockRenderer` render option finds them in the node's `attrs`, also for a block with a caption. [Static output recipes](./static-rendering-recipes#highlight-code-blocks) shows a complete `codeBlockRenderer`.
 

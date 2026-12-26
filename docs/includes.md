@@ -551,8 +551,8 @@ A caption line below an include without `@code` is text, and lint reports
 
 With the `table` flag and the language `csv` or `tsv`, the child is the
 delimited table such a fence gives, with bad quoting reported as on an authored
-fence (`C2-N-045`). Data whose quoting cannot be read stays a code block, as in
-an authored fence. `data/plans.csv`:
+fence (`C2-N-045`). An unclosed quote does not stop the table: its cell holds
+the rest of the file, as in an authored fence. `data/plans.csv`:
 
 ```
 Plan,Seats
@@ -764,7 +764,7 @@ from `carve ast`, shortened to the include node and its paragraph:
   "type": "include",
   "path": "phrase.crv",
   "file": "phrase.crv",
-  "pos": {"startLine": 3, "endLine": 3, "startColumn": 1, "endColumn": 18, "startOffset": 6, "endOffset": 23},
+  "pos": {"startLine": 3, "endLine": 3, "startColumn": 1, "endColumn": 17, "startOffset": 6, "endOffset": 22},
   "children": [
     {
       "type": "paragraph",
@@ -1027,10 +1027,11 @@ tree, in the order of their first reference, and one footnote section collects
 the notes of every file (`C2-N-056`). Caption and equation numbers are counted
 over the expanded tree the same way (`C2-N-059`).
 
-Markdown, plain text and ANSI have one name space for notes, so those exports
-number a repeated label. When `a.crv` and an included file both define `[^1]`,
+Markdown, plain text and ANSI have one name space for notes, so in releases
+after 0.2.3 those exports number a repeated label. When `a.crv` and an included file both define `[^1]`,
 the note that is referenced second is written as `[^1-2]`, and so are its
-references (`C2-N-098`).
+references (`C2-N-098`). 0.2.3 writes both references as `[^1]` and loses the
+second note.
 
 ### Snippets
 
@@ -1079,8 +1080,8 @@ render(source, { includes: fileSystemResolver('/abs/path/to/book') })
 ```
 
 The `includes` object may also carry `file`, the id of the top-level document
-so that a cycle back to it is caught, and lower values for `depth`,
-`bytes` and `count`.
+so that a cycle back to it is caught, and lower values for `depth` and
+`bytes`, and in releases after 0.2.3 for `count`.
 
 ### When the medium is not a filesystem
 
@@ -1182,7 +1183,7 @@ the include node. Causes are tested in the order of `causes` in
 | options that may not combine | `include-selection-conflict` | `C2-N-024` |
 | the file would stand deeper than 16 | `include-depth` | `C2-N-064` |
 | the size cap is already spent | `include-budget` | `C2-N-065` |
-| 1,000 includes have already been tested | `include-budget` | `C2-N-067` |
+| 1,000 includes have already been tested (after 0.2.3) | `include-budget` | `C2-N-067` |
 | the target lies outside the root | `include-outside-root` | `C2-N-012`, `C2-N-013` |
 | no target exists | `include-not-found` | `C2-N-013` |
 | the target cannot be read | `include-unreadable` | `C2-N-013` |
@@ -1225,8 +1226,8 @@ table). `include-call-limit` became `include-budget`, and
 - **Cycles.** An include whose id is the top-level document or the `file` of an
   include around it is refused, so a file that includes itself, directly or
   through other files, is read once on that chain (`C2-N-066`).
-- **Count.** One expansion tests at most `include_count`, 1000, includes, over
-  all files together. A file included twice counts twice, and a refused include
+- **Count.** In releases after 0.2.3, one expansion tests at most
+  `include_count`, 1000, includes, over all files together. A file included twice counts twice, and a refused include
   counts too. Every later include stays unexpanded, and its resolver is not
   called. A host may lower the cap, never raise it (`C2-N-067`).
 - **Messages** name the path as the directive wrote it and never repeat a path
@@ -1334,8 +1335,8 @@ and `doc.crv`:
 ```
 
 the linter reports `delimited-table-malformed` in `data/plans.csv` at line 3,
-the record whose quote is never closed, reached from the directive on line 2
-of `doc.crv`.
+the record whose quote is never closed, reached from the include that starts on
+line 1 of `doc.crv`.
 
 ## Security
 
@@ -1433,8 +1434,9 @@ These 0.1 features have no 0.2 counterpart:
 - **Renaming on collision.** The tree and HTML no longer rename ids and footnote labels, see
   [References across files](#references-across-files).
 - **The size budget** of `max(1 MB, 8 × input length)`. A fixed size cap
-  replaces it (`C2-N-065`). The bound of 1000 resolver calls is now a bound of
-  1000 includes, which also counts a refused include (`C2-N-067`).
+  replaces it (`C2-N-065`). The bound of 1000 resolver calls is, in releases
+  after 0.2.3, a bound of 1000 includes, which also counts a refused include
+  (`C2-N-067`).
 
 The [upgrade guide](./upgrade-0-2/includes) lists how each change shows in a
 document.

@@ -152,8 +152,8 @@ Carve 0.2 fences code with backticks only; a `~~~` line, which Markdown and Djot
 ### Lists
 
 ```text
-- item                         # Markdown/CommonMark/GFM/Djot/Carve
-* item                         # AsciiDoc/Org Mode
+- item                         # Markdown/CommonMark/GFM/Djot/Carve/Org Mode
+* item                         # AsciiDoc
 - item                         # reST (with blank lines)
 * item                         # Textile/MediaWiki/Creole
 ```

@@ -78,7 +78,7 @@ There are no import modes in 0.2. Every input is read by the same mapping, and a
 | Option | Flag | Use it when |
 | --- | --- | --- |
 | `alignmentClasses` | none | map text alignment to stylesheet classes; pass a map such as `{ right: "align-right" }` to the library. The default is empty. |
-| `adapter` | `--adapter NAME` | the HTML came from an editor: `tiptap`, `prosemirror`, `ckeditor`, `tinymce`, `word` or `google-docs`. `word` and `google-docs` turn exported footnote links into real footnotes and CSS page breaks into `{.page-break}` thematic breaks (page breaks need an engine release after 0.2.3). The default is `generic`. |
+| `adapter` | `--adapter NAME` | the HTML came from an editor: `tiptap`, `prosemirror`, `ckeditor`, `tinymce`, `word` or `google-docs`. `word` and `google-docs` turn exported footnote links into real footnotes and CSS page breaks into `{.page-break}` thematic breaks (page breaks need an engine release after 0.2.3). They also clean up pasted content: Word list paragraphs become lists, and Google Docs bold and italic styles become strong and emphasis. The default is `generic`. |
 | `rawHtml` | `--raw-html` | you want comments, scripts, embeds and other raw HTML kept as raw nodes instead of dropped. Leave it off for untrusted input. |
 | `listTable` | `--list-table` | a table has cells that hold several blocks, and the processor that reads the output has the list-table extension enabled |
 | `strictLosses` | `--strict-losses` | any loss must fail the import |
@@ -119,7 +119,7 @@ Each entry has a `code`, a `severity`, a `message`, and a position: a byte range
 | --- | --- | --- |
 | `hint` | whitespace was trimmed; no visible text changed | usually allow it |
 | `warning` | something was dropped, mapped to a plainer node, or cannot be spelled in the source | review it when the affected content matters |
-| `error` | any loss, under `strictLosses` | the command line writes no source (the library still returns the nearest source); fix the input or allow the code |
+| `error` | any loss, under `strictLosses` | the command line writes no source, and the library call throws `CarveRenderError` with the entries in `diagnostics`; fix the input or allow the code |
 
 The codes you will see most:
 
@@ -148,7 +148,7 @@ These outcomes are normal, and most of them appear in the report:
 - MathML without a TeX annotation or `alttext` becomes its text, which can read wrong: a fraction of 1 over 2 reads `12`.
 - Ruby keeps its pairing in the tree, but Carve source cannot spell it. The writer reports `structure-unspellable` and writes `base(annotation)` source, on the command line and in the library.
 - A code block's language is read only from a `language-X` class on `<code>`.
-- A `style` attribute is kept as written, except the exact alignment spellings a Carve render writes.
+- A `style` attribute is kept as written, except the alignment of table cells, column widths and the exact paragraph alignment a Carve render writes. The `word` and `google-docs` adapters and `alignmentClasses` read more of it.
 
 These are not errors in themselves. What matters is that a meaningful change is reported rather than hidden.
 
@@ -173,7 +173,7 @@ Decide which codes you accept, pass them with `--allow-loss`, and run the bulk i
 
 The command is `carve import --from html`; the 0.1 `carve migrate --from html` is gone. The 0.1 modes `safe`, `semantic` and `roundtrip` are gone too: the importer reads every input the same way, raw content is controlled by `rawHtml`, and Carve HTML is recognized by its `data-carve-*` attributes. The diagnostic codes now start with `import-`, and `info` became `hint`. HTML comments are no longer imported as Carve comments; they are dropped, or kept as raw HTML with `--raw-html`.
 
-The specified import paths are HTML and BBCode. carve-js, carve-php and carve-rs ship BBCode import through `--from bbcode` (C2-T-076 to C2-T-079); its shared conformance cases are still staged. The reference JavaScript engine offers Markdown, GFM and Djot importers outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
+The specified import paths are HTML and BBCode. carve-js, carve-php and carve-rs ship BBCode import through `--from bbcode` (C2-T-076 to C2-T-079); its shared conformance cases are still staged. All three engines also offer Markdown, GFM and Djot importers outside the 0.2 import contract. To move one of those formats through the specified path, convert it to HTML first and import that HTML. See [Upgrading from 0.1](/upgrade-0-2) for the rest of the changes.
 
 ## Technical reference
 
