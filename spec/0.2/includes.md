@@ -1106,6 +1106,8 @@ Reported: `duplicate-id`.
 
 **C2-N-060** Within one file a second definition of a key is a duplicate (C2-B-085). A key that two files each define once is no duplicate and reports nothing.
 
+**C2-N-098** The Markdown, plain-text and ANSI exports (C2-T-003) write notes into one name space, so each note of the expanded tree takes a label of its own there. A file included twice gives two notes. A second definition of a key within one file (C2-N-060) is no note. The notes take their labels in the order of C2-H-087, and after them every other definition takes one, in document order. A note keeps its key when no earlier note in that order has the same key. Otherwise it takes its key with the suffix `-2`, then `-3`, and so on: the first one that is neither the key of a note of the document nor already given. The suffix follows the whole key, so a second `1-2` becomes `1-2-2`. Each reference is written with the label of the note it reaches (C2-N-055). One that reaches no note stays text (C2-H-086), also when a note of another file has its key. An inline footnote has no key. Markdown writes it with the next positive integer that is the key of no definition and no reference, and no note takes that label. Nothing is reported, since no note is lost.
+
 ## Failures and limits
 
 **C2-N-061** Every failure leaves the include unexpanded and reports one code, the code of its cause, at the include node in the parse channel with severity warning. The causes, their codes and the order in which they are tested are the rows of `causes` in `data/includes.json`; the first cause that applies is reported and no later one is tested. No failure removes the directive, and no failure is silent: past the cap `include_diagnostics` of `data/limits.json`, 100 entries, a failure is counted and not listed (C2-T-024).
@@ -1504,7 +1506,7 @@ I13 and I14 were unassigned in 0.1.
 | The resolver | 8 | 0 | 1 |
 | Expansion | 9 | 0 | 8 |
 | Selection, transforms and mode | 29 | 0 | 17 |
-| References across files | 8 | 0 | 4 |
+| References across files | 9 | 0 | 4 |
 | Failures and limits | 10 | 0 | 3 |
 | Attributes and captions | 4 | 2 | 3 |
 | Rendering | 5 | 0 | 3 |
@@ -1512,6 +1514,6 @@ I13 and I14 were unassigned in 0.1.
 | Dependencies | 2 | 0 | 1 |
 | Lint | 4 | 0 | 0 |
 | Snippets | 8 | 0 | 0 |
-| **Total** | **97** | **2** | **41** |
+| **Total** | **98** | **2** | **41** |
 
-The document has 97 clauses, 2 of them marked with the word "Exception", and 41 examples, all unverified. The clause count includes the exceptions. Clause ids are stable: a clause added later takes the next free number and stands at the end of its section.
+The document has 98 clauses, 2 of them marked with the word "Exception", and 41 examples, all unverified. The clause count includes the exceptions. Clause ids are stable: a clause added later takes the next free number and stands at the end of its section.
