@@ -21,7 +21,7 @@
         "to": {"type": "string"},
         "meaning02": {"type": "string"},
         "toolEntry": {"type": "string", "pattern": "^U-[0-9]{3}$"},
-        "silent": {"type": "boolean", "description": "True when 0.1 and 0.2 give different results for `from` and nothing in a 0.2 run reports the difference; `UPGRADING.md` marks the row SILENT."}
+        "silent": {"type": "boolean", "description": "True when unchanged 0.1 source of the row's shape still parses in 0.2 but gives different HTML, also where a 0.2 run reports a diagnostic; `UPGRADING.md` marks the row SILENT."}
       }
     },
     "tree": {

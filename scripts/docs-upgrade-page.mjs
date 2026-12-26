@@ -91,7 +91,7 @@ function fenced(lang, body) {
 
 // VitePress compiles page text as a Vue template: `{{` outside a fence needs v-pre.
 function vueSafe(markdown) {
-  const coded = markdown.replace(/(`+)([^`]*?\{\{[^`]*?)\1/g, (_, ticks, code) => `<code v-pre>${escapeHtml(code)}</code>`)
+  const coded = markdown.replace(/(`+)([^`]*?\{\{[^`]*?)\1/g, (_, ticks, code) => `<code v-pre>${escapeHtml(code).replaceAll('\\', '&#92;')}</code>`)
   return coded.split(/((`+)[^`]*?\2|<code[^>]*>.*?<\/code>)/).map((part, index) => {
     if (index % 3 === 2) return ''
     return index % 3 === 1 ? part : part.replace(/\\?\{\{/g, (open) => `<span v-pre>${open}</span>`)
