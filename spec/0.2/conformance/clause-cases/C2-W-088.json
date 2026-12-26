@@ -14611,6 +14611,40 @@
       "carve": "> :: t\n>\n> %%  c\n> ^[{-\\*c*\n> b-}]\n"
     },
     "from": []
+  },
+  {
+   "id": "CC-9302",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "imported text behind code in a braced span keeps its escape (carve#8839)",
+   "kind": "import",
+   "html": "<p><sup><code>&lt;b&gt;</code>{=html}</sup></p>",
+   "options": {},
+   "expected": {
+    "carve": "{^`<b>`\\{=html}^}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9303",
+   "clauses": [
+    "C2-W-088"
+   ],
+   "why": "C2-W-088: Text written from the tree rather than verbatim reference text (C2-W-075) takes one ordered escape procedure.",
+   "summary": "imported text behind code in a deleted span keeps its escape (carve#8839)",
+   "kind": "import",
+   "html": "<p><del><code>&lt;b&gt;</code>{=html}</del></p>",
+   "options": {},
+   "expected": {
+    "carve": "{-`<b>`\\{=html}-}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
