@@ -1,7 +1,7 @@
 // The playground maps the 0.2 engine's UTF-8 byte ranges to UTF-16 string offsets.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { applyByteEdits, byteToUtf16 } from '../docs/.vitepress/theme/editor/offsets.ts'
+import { applyByteEdits, byteToUtf16, lineAndColumn } from '../docs/.vitepress/theme/editor/offsets.ts'
 import { lint, fixEdits } from '../docs/.vitepress/engine.js'
 
 const SOURCE = '# Hällo 😀 ###\n\nÄ text\n'
@@ -23,4 +23,10 @@ test('quick-fix edits apply at the right place in a non-ASCII line', () => {
 test('an edit that overlaps an earlier one is skipped', () => {
   const edits = [{ startOffset: 0, endOffset: 3, text: 'X' }, { startOffset: 2, endOffset: 4, text: 'Y' }]
   assert.deepEqual(applyByteEdits('abcdef', edits), { text: 'Xdef', applied: 1 })
+})
+
+test('lines and columns count from 1, and an emoji is one column', () => {
+  const position = lineAndColumn('\nä😀b\n\nc')
+  const at = [0, 1, 2, 4, 5, 6, 7, 8].map((offset) => Object.values(position(offset)).join(':'))
+  assert.deepEqual(at, ['1:1', '2:1', '2:2', '2:3', '2:4', '3:1', '4:1', '4:2'])
 })
