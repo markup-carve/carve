@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Replay the 0.2 corpus against the live engine main checkouts, including unsupported operations.
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, mkdtempSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir, availableParallelism } from 'node:os'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -11,7 +11,7 @@ import { catalogRole, forbiddenCatalogReports } from './next2-readiness-catalog.
 import { verifyPreparedHeads } from './next2-readiness-heads.mjs'
 import { extensionFailures, extensionGate, extensionReport } from './next2-readiness-extensions.mjs'
 import { allowOtherBackslashes } from './next2-readiness-backslashes.mjs'
-import { diagnosticLinesMatch, fileSource, includeChainMatches, point, positionsAsExpected } from './next2-readiness-match.mjs'
+import { diagnosticFields, diagnosticLinesMatch, fileSource, includeChainMatches, point, positionsAsExpected } from './next2-readiness-match.mjs'
 import { runWriterEscapeDivergence } from './writer-escape-divergence.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 import { expectedFailureCases, lacksParser, passingExpectedFailures } from './next2-readiness-import-fixtures.mjs'
@@ -161,6 +161,7 @@ function compare(c, actual) {
   if (unhandled.length) return { status: 'fail', fields: unhandled.map(key => `unhandledExpected:${key}`) }
   if (actual?.error && !expected.refusal && expected.accepted !== false) return { status: 'fail', fields: [`error:${actual.error}`] }
   const fields = []
+  const statedDiagnostics = () => diagnosticFields(expected, actual?.diagnostics ?? [], (d, wanted) => diagMatches(d, wanted, c))
   if (expected.refusal) {
     if (!actual?.error) fields.push('refusal')
     else {
@@ -173,7 +174,8 @@ function compare(c, actual) {
     // The fields of data/errors.json a case states (C2-T-080); `codes` are the codes of the error's diagnostics.
     for (const key of ['reason', 'option', 'profile', 'limit', 'from']) if (expected.refusal[key] !== undefined && actual?.[key] !== expected.refusal[key]) fields.push(`refusal:${key}`)
     if (expected.refusal.codes !== undefined && !same((actual?.diagnostics ?? []).map(entry => entry.code), expected.refusal.codes)) fields.push('refusal:codes')
-    return { status: fields.length ? 'fail' : 'pass', fields }
+    fields.push(...statedDiagnostics())
+    return { status: fields.length ? 'fail' : 'pass', fields: [...new Set(fields)] }
   }
   if (c.kind === 'cli') {
     if (actual.status !== expected.status) fields.push('status')
@@ -203,16 +205,7 @@ function compare(c, actual) {
     const node = actual.layout?.nodes?.find(n => n.path === path)
     if (names.some(name => node && name in node)) fields.push('layoutAbsent')
   }
-  if (expected.diagnostics || expected.notReported || expected.diagnosticsComplete) {
-    const diagnostics = actual.diagnostics ?? []
-    for (const item of expected.diagnostics ?? []) {
-      const wanted = typeof item === 'string' ? { code: item } : item
-      if (!diagnostics.some(d => diagMatches(d, wanted, c))) fields.push(`diagnostic:${wanted.code}`)
-    }
-    for (const code of expected.notReported ?? []) if (diagnostics.some(d => d.code === code)) fields.push(`notReported:${code}`)
-    if (expected.diagnosticsComplete && diagnostics.length !== (expected.diagnostics ?? []).length) fields.push('diagnosticsComplete')
-    if (expected.diagnosticsOrdered && !(expected.diagnostics ?? []).every((item, i) => diagnostics[i] && diagMatches(diagnostics[i], typeof item === 'string' ? { code: item } : item, c))) fields.push('diagnosticsOrdered')
-  }
+  fields.push(...statedDiagnostics())
   if (c.kind === 'lint' && c.area === 'examples') {
     const wanted = (expected.diagnostics ?? []).map(d => typeof d === 'string' ? d : d.code).sort()
     if (!same((actual.diagnostics ?? []).map(d => d.code).sort(), wanted)) fields.push('lintComplete')
@@ -500,6 +493,9 @@ function errorFields(e) {
 }
 async function cliRun(c, engine) {
   const dir = mkdtempSync(join(tmpdir(), `carve-next2-${engine}-`))
+  try { return await cliRunIn(dir, c, engine) } finally { rmSync(dir, { recursive: true, force: true }) }
+}
+async function cliRunIn(dir, c, engine) {
   for (const [name, content] of Object.entries(c.files ?? {})) {
     const path = resolve(dir, name)
     if (!path.startsWith(dir + '/')) throw new Error(`unsafe fixture path: ${name}`)

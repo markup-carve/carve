@@ -1,6 +1,7 @@
 // C2-W-166: text that needs a repair may take other backslashes than the output of the case; bare text may not.
 import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
+import { unreportedDiagnostics } from './next2-readiness-match.mjs'
 
 // C2-W-134. A parse warning beside them is no loss; what an import reports is.
 const LOSSES = ['field-unspellable', 'structure-unspellable', 'writer-refused']
@@ -72,18 +73,7 @@ function backslashesConform(probes, written, [expectedTree, actualTree, ...bareT
 }
 
 /** Every stated loss is reported once and nothing else is; `matches` compares one reported entry with a stated one. */
-function sameLosses(reported, stated, matches) {
-  const owner = new Map()
-  // A later stated entry may move an earlier one to another report that also fits it.
-  const assign = (wanted, tried) => reported.some((entry, at) => {
-    if (tried.has(at) || !matches(entry, wanted)) return false
-    tried.add(at)
-    if (owner.has(at) && !assign(owner.get(at), tried)) return false
-    owner.set(at, wanted)
-    return true
-  })
-  return reported.length === stated.length && stated.every(wanted => assign(wanted, new Set()))
-}
+const sameLosses = (reported, stated, matches) => reported.length === stated.length && !unreportedDiagnostics(reported, stated, matches).length
 
 const pick = (options, names) => Object.fromEntries(Object.entries(options ?? {}).filter(([name]) => names.includes(name)))
 
