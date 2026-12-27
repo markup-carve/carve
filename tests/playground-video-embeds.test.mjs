@@ -31,6 +31,16 @@ test('the click loads the player from the domain without cookies', () => {
   assert.equal(root.querySelector('button'), null)
 })
 
+test('an ID keeps its hyphens under smart typography', () => {
+  for (const id of ['ABc-abc123Q', 'ABc--abc12Q', 'ABc---abc1Q', 'ABc----abcQ', 'A-----bcd-Q', '--abcdefghi', 'abcdefghi--']) {
+    for (const source of [`::youtube[${id}]\n`, `See :youtube[${id}] first.\n`]) {
+      const root = preview(source)
+      root.querySelector('button').click()
+      assert.equal(root.querySelector('iframe').src, `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`)
+    }
+  }
+})
+
 test('an inline embed gets a player inside its paragraph', () => {
   const root = preview('See :youtube[dQw4w9WgXcQ] first.\n')
   root.querySelector('p > span.ext-youtube > button').click()

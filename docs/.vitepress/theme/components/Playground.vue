@@ -1864,11 +1864,11 @@ textarea:focus {
   height: auto;
 }
 .carve-playground :deep(.video-embed) {
-  display: block;
+  display: grid;
   max-width: 640px;
-  aspect-ratio: 16 / 9;
   margin: 1rem 0;
-  overflow: hidden;
+  overflow: clip;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background: #18181b;
 }
@@ -1878,8 +1878,8 @@ textarea:focus {
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  width: 100%;
-  height: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
   padding: 1rem;
   border: 0;
   border-radius: inherit;
@@ -1888,6 +1888,7 @@ textarea:focus {
   font: inherit;
   line-height: 1.4;
   text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .carve-playground :deep(.video-play:hover) { background: #27272a; }
@@ -1902,7 +1903,7 @@ textarea:focus {
 }
 .carve-playground :deep(.video-title) { font-weight: 600; }
 .carve-playground :deep(.video-note) { color: #d4d4d8; font-size: .85em; }
-.carve-playground :deep(.video-frame) { display: block; width: 100%; height: 100%; border: 0; }
+.carve-playground :deep(.video-frame) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
 @media (max-width: 768px) {
   .pg-grid {
     grid-template-columns: 1fr;

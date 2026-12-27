@@ -7,7 +7,8 @@ const VIDEO_ID = /^[\w-]{11}$/
 /** The video ID of a fallback element, or null when it holds anything else. */
 export function youtubeId(element) {
   if (element.children.length) return null
-  const id = element.textContent.trim()
+  // Smart typography has turned the hyphen runs of an ID into dashes.
+  const id = element.textContent.trim().replaceAll('\u2014', '---').replaceAll('\u2013', '--')
   return VIDEO_ID.test(id) ? id : null
 }
 
