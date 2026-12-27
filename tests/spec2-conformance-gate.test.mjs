@@ -25,7 +25,7 @@ function runGate(edits) {
       writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
     }
     const run = spawnSync(process.execPath, ['scripts/spec2-conformance.mjs', '--check'], { cwd: copy, encoding: 'utf8' })
-    return { status: run.status, failures: run.stderr.split('\n').filter(line => /clause case CC-/.test(line)).map(line => line.trim()) }
+    return { status: run.status, stderr: run.stderr, failures: run.stderr.split('\n').filter(line => /clause case CC-/.test(line)).map(line => line.trim()) }
   } finally {
     rmSync(copy, { recursive: true, force: true })
   }
@@ -36,18 +36,23 @@ test('the gate refuses impossible expected trees and forbidden URL placeholders'
   const { status, failures } = runGate([
     ['CC-8990', 'C2-B-184.json', entry => { entry.expected.children[0].children[0].children[0].children[0].rowspan = 2 }],
     ['CC-310', `${social.clauses[0]}.json`, entry => { entry.options.social.mentionUrl = '/u/{user}' }],
+    ['CC-489', 'C2-A-044.json', entry => { entry.expected.tree = { astVersion: '3.0', document: entry.expected.tree } }],
+    ['CC-2482', 'C2-A-013.json', entry => { entry.annotations.ranges[0].end.offset = 9 }],
   ])
   assert.equal(status, 1)
-  assert.equal(failures.length, 2, failures.join('\n'))
+  assert.equal(failures.length, 4, failures.join('\n'))
   assert.match(failures[0], /^clause case CC-310: option social has a value/)
-  assert.match(failures[1], /^clause case CC-8990: a reader refuses the expected result at \/children\/0\/children\/0\/children\/0\/children\/0: a rowspan that reaches past its group \(C2-A-093\)$/)
+  assert.match(failures.at(-1), /^clause case CC-8990: a reader refuses the expected result at \/children\/0\/children\/0\/children\/0\/children\/0: a rowspan that reaches past its group \(C2-A-093\)$/)
+  assert.ok(failures.some(line => /^clause case CC-489: the expected tree is no document/.test(line)))
+  assert.ok(failures.some(line => /^clause case CC-2482: a reader refuses the expected result at .*\(C2-A-2(07|14)\)$/.test(line)), failures.join('\n'))
 })
 
 test('the gate accepts a label of a qualified extension name', () => {
-  const { failures } = runGate([
+  const { status, stderr, failures } = runGate([
     ['CC-310', `${social.clauses[0]}.json`, entry => { entry.options.labels = { 'carve.spoilerBlock': 'Show' } }],
   ])
   assert.deepEqual(failures, [])
+  assert.equal(status, 0, stderr)
 })
 
 test('a supplied rowspan agrees with the rowspan marks below its cell', () => {
@@ -63,4 +68,20 @@ test('a supplied rowspan agrees with the rowspan marks below its cell', () => {
   assert.deepEqual(problems(undefined), [])
   assert.deepEqual(problems(3), [])
   for (const rowspan of [1, 2]) assert.deepEqual(problems(rowspan), ['/children/0/children/0/children/0/children/1 C2-A-093'])
+})
+
+test('rowspan marks join by grid column', () => {
+  const readerProblems = readerChecks(join(root, 'spec/0.2'))
+  const cell = fields => ({ type: 'table_cell', children: [{ type: 'cell_paragraph', children: [{ type: 'text', value: 'x' }] }], ...fields })
+  const up = { type: 'table_cell', span: 'rowspan', children: [] }
+  const left = { type: 'table_cell', span: 'colspan', children: [] }
+  const problems = (...rows) => readerProblems({ type: 'document', astVersion: '3.0', children: [{ type: 'table', columns: [], children: [{ type: 'table_body', children: rows.map(children => ({ type: 'table_row', children })) }] }] }).map(({ path, clause }) => `${path.split('/').slice(6).join('/')} ${clause}`)
+  // An imported colspan has no mark, so the cells behind it stand further right than their index.
+  assert.deepEqual(problems([cell({ colspan: 2 }), cell({ rowspan: 2 }), cell({ rowspan: 1 })], [cell(), cell(), up, cell()]), [])
+  assert.deepEqual(problems([cell({ colspan: 2 }), cell({ rowspan: 1 })], [cell(), cell(), up]), ['0/children/1 C2-A-093'])
+  assert.deepEqual(problems([cell({ colspan: 2 }), left, cell({ rowspan: 1 })], [cell(), cell(), up]), ['0/children/2 C2-A-093'])
+  // An imported rowspan has no mark either and moves the cells below it.
+  assert.deepEqual(problems([cell({ rowspan: 3 }), cell({ rowspan: 2 })], [up], [cell()]), ['0/children/0 C2-A-093'])
+  assert.deepEqual(problems([cell({ rowspan: 2 }), cell(), cell({ rowspan: 1 })], [cell(), up]), ['0/children/2 C2-A-093'])
+  assert.deepEqual(problems([cell({ colspan: 2, rowspan: 2 }), cell({ rowspan: 2 })], [up]), [])
 })

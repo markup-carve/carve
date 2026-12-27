@@ -432,8 +432,10 @@ const ROOT_CLAUSES = new Set(['C2-A-029', 'C2-A-123', 'C2-A-131'])
 function expectedTreeProblems(entry) {
   if (entry.kind === 'view') return []
   const { children, tree } = entry.expected
-  const checks = { registered: entry.options.extensions }
+  const checks = { annotations: entry.annotations, registered: entry.options.extensions }
   const document = { type: 'document', astVersion: '3.0', children }
+  // The schema takes an envelope as well, but a decode returns its document (C2-A-013).
+  if (tree && tree.type !== 'document') return ['the expected tree is no document (C2-A-013)']
   if (tree && !validateTree(tree)) return [`the AST schema refuses the expected tree at ${validateTree.errors[0].instancePath || '/'}: ${validateTree.errors[0].message}`]
   const problems = [
     ...(children && validateTree(document) ? readerProblems(document, checks).filter(problem => !ROOT_CLAUSES.has(problem.clause)) : []),

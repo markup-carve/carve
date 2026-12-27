@@ -10,6 +10,39 @@ import { Ajv2020 } from 'ajv/dist/2020.js'
 
 const load = (spec, name) => JSON.parse(readFileSync(join(spec, 'data', name), 'utf8'))
 
+/**
+ * Each cell of a table group with the number of rowspan marks joined to it. Marks join by grid
+ * column (C2-B-172), which differs from the index in the row where an imported span has a count
+ * and no marks (C2-A-093, C2-W-145).
+ */
+function rowspanMarks (rows) {
+  const cells = []
+  let above = []
+  rows.forEach((row, r) => {
+    // The cells that cover this row by their count, or that a mark in this row would continue.
+    above = above.filter(span => span.row + Math.max(span.cell.rowspan ?? 1, span.marks + 1) > r || span.row + span.marks === r - 1)
+    const placed = []
+    let column = 0
+    let owed = 0 // columns of a colspan that no mark cell has taken yet
+    row.children.forEach((cell, c) => {
+      if (cell.span === 'colspan' && owed) { owed--; column++; return }
+      column += owed
+      owed = 0
+      const at = () => above.find(span => span.from <= column && column < span.to)
+      const joins = span => cell.span === 'rowspan' && span.to - span.from === 1 && span.row + span.marks === r - 1
+      for (let span = at(); span && !joins(span) && span.row + (span.cell.rowspan ?? 1) > r; span = at()) column = span.to
+      const owner = at()
+      if (owner && joins(owner)) owner.marks++
+      else if (!cell.span) placed.push({ row: r, c, cell, marks: 0, from: column, to: column + (cell.colspan ?? 1) })
+      owed = cell.span ? 0 : (cell.colspan ?? 1) - 1
+      column++
+    })
+    above.push(...placed)
+    cells.push(...placed)
+  })
+  return cells
+}
+
 export function readerChecks (spec) {
   const schema = load(spec, 'ast-schema.json')
   const NODE_TYPES = new Set(Object.keys(schema.$defs))
@@ -145,16 +178,13 @@ export function readerChecks (spec) {
         // C2-A-093: a rowspan does not reach past the last row of its group and agrees with the marks below its cell.
         node.children.forEach((group, g) => {
           if (group.type === 'comment') return
-          const rows = group.children.filter(row => row.type === 'table_row')
-          rows.forEach((row, r) => row.children.forEach((cell, c) => {
-            const at = `${path}/children/${g}/children/${group.children.indexOf(row)}/children/${c}`
-            if ((cell.rowspan ?? 1) > rows.length - r) add(at, 'C2-A-093', 'a rowspan that reaches past its group')
-            if (cell.span || cell.rowspan === undefined) return
-            // A mark cell keeps its place in the row, so marks of one column share an index.
-            let marks = 0
-            while (rows[r + 1 + marks]?.children[c]?.span === 'rowspan') marks++
-            if (marks && cell.rowspan !== marks + 1) add(at, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
+          const rows = [...group.children.entries()].filter(([, row]) => row.type === 'table_row')
+          rows.forEach(([at, row], r) => row.children.forEach((cell, c) => {
+            if ((cell.rowspan ?? 1) > rows.length - r) add(`${path}/children/${g}/children/${at}/children/${c}`, 'C2-A-093', 'a rowspan that reaches past its group')
           }))
+          for (const { row, c, cell, marks } of rowspanMarks(rows.map(([, row]) => row))) {
+            if (marks && cell.rowspan !== undefined && cell.rowspan !== marks + 1) add(`${path}/children/${g}/children/${rows[row][0]}/children/${c}`, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
+          }
         })
       }
       if (type === 'table_row') {
