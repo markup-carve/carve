@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { createDraftStore } from '../docs/.vitepress/playground-draft.js'
+
+function setup() {
+  const stored = new Map()
+  const state = { links: 0, stored }
+  const storage = { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value), removeItem: key => stored.delete(key) }
+  state.store = createDraftStore({ storage: () => storage, dropLink: () => { state.links++ } })
+  state.storage = storage
+  return state
+}
+
+test('opening a share link keeps the saved draft', () => {
+  const { store, ...state } = setup()
+  store.write('Draft A', false)
+  store.linkOpened('Link B')
+  store.write('Link B', true)
+  assert.deepEqual(store.read(), { source: 'Draft A', shared: false })
+  assert.equal(state.links, 0)
+})
+
+test('an edit of a shared document becomes the draft and drops the link', () => {
+  const state = setup()
+  state.store.linkOpened('Link B')
+  state.store.write('Edited C', true)
+  assert.deepEqual(state.store.read(), { source: 'Edited C', shared: true })
+  assert.equal(state.links, 1)
+  // Undoing back to the shared text is one more edit of the draft.
+  state.store.write('Link B', true)
+  assert.equal(state.store.read().source, 'Link B')
+  assert.equal(state.links, 1)
+})
+
+test('a copied link stays in the address bar until the document changes', () => {
+  const state = setup()
+  state.store.linkCopied('Mine')
+  state.store.write('Mine', false)
+  assert.deepEqual([state.store.read().source, state.links], ['Mine', 0])
+  state.store.write('Mine, edited', false)
+  assert.deepEqual([state.store.read().source, state.links], ['Mine, edited', 1])
+})
+
+test('the link stays where the draft cannot be stored', () => {
+  const state = setup()
+  state.storage.setItem = () => { throw new Error('full') }
+  state.store.linkOpened('Link B')
+  state.store.write('Edited C', true)
+  assert.equal(state.links, 0)
+  const blocked = createDraftStore({ storage: () => { throw new Error('blocked') }, dropLink: () => assert.fail('dropped') })
+  blocked.write('x', false)
+  blocked.clear()
+  assert.equal(blocked.read(), null)
+})
+
+test('a malformed draft reads as none, and an unknown origin reads as shared', () => {
+  const { store, stored } = setup()
+  for (const [text, draft] of [['{', null], ['null', null], ['{"source":1}', null], ['{"source":"x"}', { source: 'x', shared: true }]]) {
+    stored.set('carve-playground-draft', text)
+    assert.deepEqual(store.read(), draft)
+  }
+})

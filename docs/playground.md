@@ -27,7 +27,7 @@ A link also keeps the engine and active output tab. A received link always opens
 :::
 
 ::: details Drafts
-The playground saves the document in your browser and restores it on the next visit. A share link in the URL always wins over the saved draft. A draft that came from a link keeps raw HTML off after a reload. **Reset to demo** discards the draft and reloads the demo document.
+The playground saves the document in your browser and restores it on the next visit. A share link in the URL always wins over the saved draft, but opening one leaves the draft as it is. Once you edit the shared document, it replaces the draft and the link leaves the address bar, so a reload keeps your edits. A draft that came from a link keeps raw HTML off after a reload. **Reset to demo** discards the draft and reloads the demo document.
 :::
 
 </div>
