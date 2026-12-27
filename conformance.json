@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T08:48:12.918Z",
+  "generatedAt": "2026-12-27T09:48:17.185Z",
   "engineHeads": {
-    "carve-js": "9403c6f080305134a48d50a292dcc4c6ea025681",
-    "carve-php": "80f61a515d077a3ff85e502162cb6c45d3a2f276",
-    "carve-rs": "1b0218ba65d175ddb2878d02b2c4479a04465429"
+    "carve-js": "2e98da35dde7c214b4aa927ad996061630502bba",
+    "carve-php": "e79067cc6f3b5b80dab8879b25421b370d8a623f",
+    "carve-rs": "c82e09cd901294c9152637aea8d7de90509dce49"
   },
   "areas": [
     "render",
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 597,
-        "fail": 20,
+        "pass": 609,
+        "fail": 17,
         "unsupported": 0,
-        "total": 617,
-        "rate": 96.76
+        "total": 626,
+        "rate": 97.28
       },
       "parse": {
         "pass": 305,
@@ -145,11 +145,11 @@
         "rate": 99.8
       },
       "write": {
-        "pass": 612,
-        "fail": 5,
+        "pass": 617,
+        "fail": 9,
         "unsupported": 0,
-        "total": 617,
-        "rate": 99.19
+        "total": 626,
+        "rate": 98.56
       },
       "parse": {
         "pass": 305,
@@ -194,11 +194,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 1,
+        "pass": 185,
+        "fail": 3,
         "unsupported": 0,
         "total": 188,
-        "rate": 99.47
+        "rate": 98.4
       },
       "upgrade": null
     },
@@ -232,11 +232,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 614,
-        "fail": 3,
+        "pass": 619,
+        "fail": 7,
         "unsupported": 0,
-        "total": 617,
-        "rate": 99.51
+        "total": 626,
+        "rate": 98.88
       },
       "parse": {
         "pass": 305,
@@ -281,11 +281,11 @@
         "rate": 100
       },
       "catalog": {
-        "pass": 187,
-        "fail": 1,
+        "pass": 186,
+        "fail": 2,
         "unsupported": 0,
         "total": 188,
-        "rate": 99.47
+        "rate": 98.94
       },
       "upgrade": null
     }
