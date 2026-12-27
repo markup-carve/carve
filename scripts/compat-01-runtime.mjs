@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { DATA_DIR, serializeData } from './compat-01.mjs'
+import { DATA_DIR, isMain, serializeData } from './compat-01.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
@@ -530,4 +530,4 @@ async function main() {
   console.log(JSON.stringify({ counts, callCounts, ...emitted, captureSeconds, replaySeconds }))
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main()
+if (isMain(import.meta.url)) await main()

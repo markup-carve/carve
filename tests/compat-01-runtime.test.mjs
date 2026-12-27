@@ -1,11 +1,12 @@
 import { strict as assert } from 'node:assert'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { isMain } from '../scripts/compat-01.mjs'
 import { applyStringTransform, classify, emit, makeReplayer, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
@@ -254,4 +255,32 @@ test('the CLI starts from a checkout path containing a space', () => {
   const run = spawnSync(process.execPath, [cli], { encoding: 'utf8' })
   assert.notEqual(run.status, 0)
   assert.match(run.stderr, /usage: --old/)
+})
+
+test('the compat-01 CLIs start through a symlinked directory', () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'compat01-link-')), 'checkout')
+  symlinkSync(fileURLToPath(new URL('..', import.meta.url)), link, 'dir')
+  for (const [name, args, output] of [
+    ['compat-01.mjs', ['--no-engines'], /open rows: \d+/],
+    ['compat-01-runtime.mjs', [], /usage: --old/],
+    ['compat-01-explain.mjs', [], /--results and --current are required/],
+  ]) {
+    const run = spawnSync(process.execPath, [join(link, 'scripts', name), ...args], { encoding: 'utf8' })
+    assert.match(run.stdout + run.stderr, output, name)
+  }
+})
+
+test('the entry check compares real paths and accepts a missing entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'compat01-entry-'))
+  const file = join(dir, 'cli.mjs')
+  const other = join(dir, 'other.mjs')
+  writeFileSync(file, '')
+  writeFileSync(other, '')
+  symlinkSync(file, join(dir, 'link.mjs'))
+  const url = pathToFileURL(file).href
+  assert.equal(isMain(url, file), true)
+  assert.equal(isMain(url, join(dir, 'link.mjs')), true)
+  assert.equal(isMain(url, other), false)
+  assert.equal(isMain(url, join(dir, 'missing.mjs')), false)
+  assert.equal(isMain(url, undefined), false)
 })

@@ -15,11 +15,17 @@
 // Engine references resolve against <engines>/<repo> (default: siblings of
 // this checkout); --no-engines skips them.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+// Node resolves symlinks in import.meta.url but not in process.argv[1].
+export function isMain(moduleUrl, entry = process.argv[1]) {
+  return Boolean(entry) && existsSync(entry) && realpathSync(entry) === realpathSync(fileURLToPath(moduleUrl))
+}
+
 export const DATA_DIR = 'resources/compat/01-assertions'
 export const STATUSES = ['ported', 'removed', 'open']
 export const OPEN_REASONS = ['not-audited', 'unpinned', 'undocumented', 'unclear', 'unfiled']
@@ -216,4 +222,4 @@ function cli() {
   process.exit(errors.length ? 1 : 0)
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) cli()
+if (isMain(import.meta.url)) cli()

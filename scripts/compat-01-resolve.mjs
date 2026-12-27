@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from '@babel/parser'
-import { DATA_DIR, serializeData } from './compat-01.mjs'
+import { DATA_DIR, isMain, serializeData } from './compat-01.mjs'
 import { CASES_DIR, readCaseFiles } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -376,7 +376,7 @@ export function resolveCompat({ rootDir = root, engines = dirname(rootDir), writ
   return summary
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const write = process.argv.includes('--write')
   for (const item of resolveCompat({ write })) {
     console.log(`${item.file}: ${item.ported} ported, ${item.removed} removed, ${item.open} open`)
