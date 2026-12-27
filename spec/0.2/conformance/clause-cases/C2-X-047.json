@@ -209,6 +209,153 @@
     "html": "<div id=\"t\" class=\"tabs k\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">A</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A\"><p>a</p></div></div>"
    },
    "from": []
+  },
+  {
+   "id": "CC-9425",
+   "clauses": [
+    "C2-X-047",
+    "C2-X-056"
+   ],
+   "why": "C2-X-047: The panel of a tab writes the authored attributes of the `carve.tab` node by the same rules, except the key `selected` (C2-X-056): the authored id, `tab-panel` followed by the authored classes, and the other authored attributes in the order of C2-H-009, with an authored `role`, `aria-label` or `aria-labelledby` in place of the generated role or name.",
+   "summary": "the panel of a tab writes its authored id, classes and keys, and no selected",
+   "kind": "render",
+   "input": ":::: tabs\n{#one .wide data-k=v}\n::: tab \"One\"\nF\n:::\n\n{selected .n}\n::: tab \"Two\"\nS\n:::\n::::\n\n[Go](#one)\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\"><label for=\"tabs-1-0\">One</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\" checked><label for=\"tabs-1-1\">Two</label><div id=\"one\" class=\"tab-panel wide\" data-k=\"v\" role=\"group\" aria-label=\"One\"><p>F</p></div><div class=\"tab-panel n\" role=\"group\" aria-label=\"Two\"><p>S</p></div></div>\n<p><a href=\"#one\">Go</a></p>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9426",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: The panel of a tab writes the authored attributes of the `carve.tab` node by the same rules, except the key `selected` (C2-X-056): the authored id, `tab-panel` followed by the authored classes, and the other authored attributes in the order of C2-H-009, with an authored `role`, `aria-label` or `aria-labelledby` in place of the generated role or name.",
+   "summary": "an authored role and name of a tab replace those of its panel",
+   "kind": "render",
+   "input": ":::: tabs\n{role=region aria-label=Mine}\n::: tab \"One\"\nF\n:::\n\n{aria-labelledby=h}\n::: tab \"Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">One</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">Two</label><div class=\"tab-panel\" role=\"region\" aria-label=\"Mine\"><p>F</p></div><div class=\"tab-panel\" aria-labelledby=\"h\" role=\"group\"><p>S</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9427",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: In static mode the `section` writes them, with `tabs-panel` as the generated class.",
+   "summary": "in static mode the section of a tab writes its authored attributes",
+   "kind": "render",
+   "input": ":::: tabs\n{#one .wide data-k=v}\n::: tab \"One\"\nF\n:::\n\n{selected .n}\n::: tab \"Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    },
+    "mode": "static"
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><section id=\"one\" class=\"tabs-panel wide\" data-k=\"v\"><h3 class=\"tabs-label\">One</h3><p>F</p></section><section class=\"tabs-panel n\"><h3 class=\"tabs-label\">Two</h3><p>S</p></section></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9428",
+   "clauses": [
+    "C2-X-047",
+    "C2-X-044"
+   ],
+   "why": "C2-X-047: In `aria` mode the panel writes its generated attributes in the order of C2-X-043, the authored classes after `tab-panel`, and then the language, the direction and the other authored attributes before `hidden`. There the authored id takes the place of the generated panel id, on the panel and in the `aria-controls` of its button, unless it is empty or holds ASCII white space C2-X-044: The language and the direction of a tab stand on its panel and on its label, after `for`, or on its button in `aria` mode, after `aria-controls`.",
+   "summary": "in aria mode an authored tab id is the panel id its button controls",
+   "kind": "render",
+   "input": ":::: tabs\n{#one .wide data-k=v}\n::: tab \"One\"\nF\n:::\n\n{:fr}\n{#two hidden=x}\n::: tab \"Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"one\">One</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"two\" lang=\"fr\" tabindex=\"-1\">Two</button><div class=\"tab-panel wide\" role=\"tabpanel\" id=\"one\" aria-labelledby=\"tabs-1-0\" data-k=\"v\"><p>F</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"two\" aria-labelledby=\"tabs-1-1\" lang=\"fr\" hidden=\"x\"><p>S</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9430",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: an authored `role` takes the place of `role=\"tabpanel\"`, an authored `aria-label` or `aria-labelledby` the place of the generated `aria-labelledby`, and an authored `hidden` the place of the generated one.",
+   "summary": "in aria mode an authored role and name of a tab replace those of its panel",
+   "kind": "render",
+   "input": ":::: tabs\n{role=region aria-label=Mine}\n::: tab \"One\"\nF\n:::\n\n{aria-labelledby=h}\n::: tab \"Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">One</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"tabs-1-1-panel\" tabindex=\"-1\">Two</button><div class=\"tab-panel\" id=\"tabs-1-0-panel\" role=\"region\" aria-label=\"Mine\"><p>F</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-1-panel\" aria-labelledby=\"h\" hidden><p>S</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9431",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: In `aria` mode the panel writes its generated attributes in the order of C2-X-043, the authored classes after `tab-panel`, and then the language, the direction and the other authored attributes before `hidden`. There the authored id takes the place of the generated panel id, on the panel and in the `aria-controls` of its button, unless it is empty or holds ASCII white space",
+   "summary": "in aria mode an authored id that aria-controls cannot name leaves the generated panel id",
+   "kind": "render",
+   "input": ":::: tabs\n{id=\"one two\"}\n::: tab \"One\"\nF\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">One</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\"><p>F</p></div></div>"
+   },
+   "from": []
   }
  ]
 }

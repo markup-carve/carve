@@ -169,6 +169,33 @@
     "html": "<div class=\"code-group\" role=\"group\" aria-label=\"Code examples\"><input type=\"radio\" name=\"codegroup-1\" id=\"codegroup-1-tab-1\" class=\"code-group-radio\" checked><label for=\"codegroup-1-tab-1\" class=\"code-group-label\">NPM</label><div class=\"code-group-panel\" role=\"group\" aria-label=\"NPM\"><pre><code class=\"language-js\">npm i\n</code></pre></div></div>"
    },
    "from": []
+  },
+  {
+   "id": "CC-9429",
+   "clauses": [
+    "C2-X-048",
+    "C2-X-047"
+   ],
+   "why": "C2-X-048: The ids of a group are the ids it writes in its mode. For a panel that takes an authored id (C2-X-047), the generated id it replaces counts as the id of the group, and the authored one does not.",
+   "summary": "a generated panel id that an authored id replaces still belongs to its group",
+   "kind": "render",
+   "input": ":::: tabs\n{#one}\n::: tab \"One\"\nF\n:::\n::::\n\n{#tabs-1-0-panel}\nx\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-2-0\" aria-selected=\"true\" aria-controls=\"one\">One</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"one\" aria-labelledby=\"tabs-2-0\"><p>F</p></div></div>\n<p id=\"tabs-1-0-panel\">x</p>"
+   },
+   "from": []
   }
  ]
 }
