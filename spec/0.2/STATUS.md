@@ -1809,8 +1809,8 @@ The extension cases EXT-188 to EXT-206 come from [#8915](https://github.com/mark
 
 ## Engine gaps for a count that loses more than one mark
 
-Measured on the engine `main` heads carve-js `8322ea0a`, carve-php `8c9b213c` and carve-rs `06d013aa`.
+Measured on the engine `main` heads carve-js `bff473cb`, carve-php `3da1113` and carve-rs `06d013aa`. carve-js and carve-php also report three cells that read back (C2-W-124).
 
 | Case | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9467 | [#8905](https://github.com/markup-carve/carve/issues/8905) | differs | pass | differs |
+| CC-9467 | [#8905](https://github.com/markup-carve/carve/issues/8905) | differs | differs | differs |

@@ -10433,6 +10433,7 @@
    "id": "CC-9467",
    "clauses": [
     "C2-W-117",
+    "C2-W-124",
     "C2-W-145"
    ],
    "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
@@ -10719,20 +10720,10 @@
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0/children/1"
-     },
-     {
-      "code": "field-unspellable",
-      "path": "/children/0/children/0/children/0/children/2/children/0/children/0/value"
-     },
-     {
-      "code": "structure-unspellable",
-      "path": "/children/0/children/0/children/0/children/3/children/0/children/0"
-     },
-     {
-      "code": "field-unspellable",
-      "path": "/children/0/children/0/children/0/children/4/children/0/children/0/value"
      }
-    ]
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
