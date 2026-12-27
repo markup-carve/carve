@@ -571,6 +571,7 @@ function fixAll(): void {
   }
 }
 watch(source, value => { if (value !== formattedText) lintNote.value = '' })
+watch(lintOptions, () => { lintNote.value = '' })
 const formatResult = computed<{ text: string; error: boolean; fellBack: boolean }>(() => {
   if (engine.value === 'rust' && !wasmReady.value && !wasmError.value) {
     return { text: 'Loading the Rust writer…', error: true, fellBack: false }
@@ -1468,7 +1469,7 @@ void mermaidInit
                   <span class="pg-lint-pos">{{ finding.line }}:{{ finding.column }}</span>
                 </button>
                 <button
-                  v-if="finding.fixable"
+                  v-if="finding.fixableAlone"
                   class="pg-btn pg-btn-small"
                   type="button"
                   :aria-label="`Fix ${finding.diagnostic.code} at ${finding.line}:${finding.column}`"

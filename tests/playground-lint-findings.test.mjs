@@ -19,6 +19,22 @@ test('the heading ID option of the preview decides which fragments exist', () =>
   assert.equal(fixEvery(source, { headingIds: 'lower' }).remaining, 0)
 })
 
+test('line options of a code fence have a fix, other text after the language has none', () => {
+  const source = '```js showLineNumbers\nx\n```\n\n```qr wifi\nx\n```\n'
+  const found = lintFindings(source, keepCase).filter(({ diagnostic }) => diagnostic.code === 'fence-title-syntax')
+  assert.deepEqual(found.map(({ fixableAlone }) => fixableAlone), [true, false])
+  assert.deepEqual(found.map((finding) => fixOne(source, finding) !== null), [true, false])
+})
+
+test('a heading ID is fixed in the mode of the option', () => {
+  const source = '{$ver}: Beta\n\n= Alpha {{ $ver }}\n'
+  assert.deepEqual(lintFindings(source, keepCase).map(({ fixableAlone }) => fixableAlone), [true])
+  assert.ok(fixEvery(source, keepCase).text.includes('{#Alpha}'))
+  const lower = { headingIds: 'lower' }
+  assert.deepEqual(lintFindings(source, lower).map(({ fixable, fixableAlone }) => [fixable, fixableAlone]), [[true, false]])
+  assert.ok(fixEvery(source, lower).text.includes('{#alpha}'))
+})
+
 test('one fix and all fixes rewrite the source', () => {
   const source = 'A **b** and **c**.\n\n[x](#Nope)\n'
   assert.equal(fixOne(source, lintFindings(source, keepCase)[1]), 'A **b** and *c*.\n\n[x](#Nope)\n')
