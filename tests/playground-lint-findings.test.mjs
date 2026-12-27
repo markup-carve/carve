@@ -20,10 +20,10 @@ test('the heading ID option of the preview decides which fragments exist', () =>
 })
 
 test('line options of a code fence have a fix, other text after the language has none', () => {
-  const source = '```js showLineNumbers\nx\n```\n\n```qr wifi\nx\n```\n'
+  const source = ['js showLineNumbers', 'qr wifi', 'c# showLineNumbers', 'sh npm run lint --fix', 'js showLineNumbers'].map(opener => '```' + opener + '\nx\n```\n').join('\n')
   const found = lintFindings(source, keepCase).filter(({ diagnostic }) => diagnostic.code === 'fence-title-syntax')
-  assert.deepEqual(found.map(({ fixableAlone }) => fixableAlone), [true, false])
-  assert.deepEqual(found.map((finding) => fixOne(source, finding) !== null), [true, false])
+  assert.deepEqual(found.map(({ fixableAlone }) => fixableAlone), [true, false, false, false, true])
+  assert.deepEqual(found.map((finding) => fixOne(source, finding) !== null), [true, false, false, false, true])
 })
 
 test('a heading ID is fixed in the mode of the option', () => {
