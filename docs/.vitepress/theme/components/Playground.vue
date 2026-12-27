@@ -9,7 +9,7 @@ import { renderMathIn } from '../../render-math.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { finishShortLines } from '../../shiki-editor-source.js'
 // @ts-expect-error - local ESM helper without TS resolution context
-import { encodeShare, decodeShare } from '../../share-link.js'
+import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { createDraftStore } from '../../playground-draft.js'
 import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
@@ -112,7 +112,7 @@ const draftStore = createDraftStore({
   storage: () => localStorage,
   dropLink: () => {
     // Only a share fragment: the page may already show the address of another one.
-    if (/^#[sp]=/.test(window.location.hash)) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+    if (isShareFragment(window.location.hash)) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
   },
 })
 let draftReady = false
@@ -124,7 +124,7 @@ function writeDraft(): void {
 }
 function saveDraft(): void {
   if (!draftReady) return
-  if (draftStore.leavesLink(source.value)) { writeDraft(); return }
+  if (draftStore.savesNow(source.value)) { writeDraft(); return }
   clearTimeout(draftTimer)
   draftTimer = setTimeout(writeDraft, 400)
 }
@@ -175,10 +175,14 @@ async function copyShareLink(): Promise<void> {
   const encoded = await encodeShare({ source: shared, engine: engine.value, options: options.value, output: output.value })
   if (!encoded) { flashShareStatus('error', 'Too long to share as a link'); return }
   const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encoded}`
-  window.history.replaceState(null, '', url)
-  draftStore.linkCopied(shared)
+  // An edit made while the link was encoded: a reload must not open the older text.
+  const current = source.value === shared
+  if (current) {
+    window.history.replaceState(null, '', url)
+    draftStore.linkCopied(shared)
+  }
   try { await navigator.clipboard.writeText(url); flashShareStatus('copied', 'Link copied') }
-  catch { flashShareStatus('copied', 'Link is in the address bar') }
+  catch { flashShareStatus(current ? 'copied' : 'error', current ? 'Link is in the address bar' : 'The document changed, copy again') }
 }
 let formattedText: string | null = null
 async function formatSource(): Promise<void> {

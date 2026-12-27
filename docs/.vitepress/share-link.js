@@ -75,6 +75,14 @@ export async function encodeShare(state) {
   return encoded.length > MAX_ENCODED_LENGTH ? null : encoded
 }
 
+const paramsOf = (fragment) => new URLSearchParams((fragment ?? '').replace(/^#/, ''))
+
+/** Whether a fragment carries a share payload, readable or not. */
+export function isShareFragment(fragment) {
+  const params = paramsOf(fragment)
+  return params.has(KEY_DEFLATED) || params.has(KEY_PLAIN)
+}
+
 /**
  * Decode a fragment back into a playground state, or null if it carries no
  * share payload.
@@ -84,7 +92,7 @@ export async function encodeShare(state) {
  * take the page down over a truncated link.
  */
 export async function decodeShare(fragment) {
-  const params = new URLSearchParams((fragment ?? '').replace(/^#/, ''))
+  const params = paramsOf(fragment)
   const deflated = params.get(KEY_DEFLATED)
   const plain = params.get(KEY_PLAIN)
   if (deflated === null && plain === null) return null

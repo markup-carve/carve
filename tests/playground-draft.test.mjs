@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { isShareFragment } from '../docs/.vitepress/share-link.js'
 import { createDraftStore } from '../docs/.vitepress/playground-draft.js'
 
 function setup() {
@@ -18,8 +19,8 @@ test('opening a share link keeps the saved draft', () => {
   store.write('Link B', true)
   assert.deepEqual(store.read(), { source: 'Draft A', shared: false })
   assert.equal(state.links, 0)
-  assert.ok(!store.leavesLink('Link B'))
-  assert.ok(store.leavesLink('Edited C'))
+  assert.ok(!store.savesNow('Link B'))
+  assert.ok(store.savesNow('Edited C'))
 })
 
 test('an edit of a shared document becomes the draft and drops the link', () => {
@@ -28,7 +29,7 @@ test('an edit of a shared document becomes the draft and drops the link', () => 
   state.store.write('Edited C', true)
   assert.deepEqual(state.store.read(), { source: 'Edited C', shared: true })
   assert.equal(state.links, 1)
-  assert.ok(!state.store.leavesLink('Edited D'))
+  assert.ok(!state.store.savesNow('Edited D'))
   // Undoing back to the shared text is one more edit of the draft.
   state.store.write('Link B', true)
   assert.equal(state.store.read().source, 'Link B')
@@ -48,8 +49,13 @@ test('the link stays where the draft cannot be stored', () => {
   const state = setup()
   state.storage.setItem = () => { throw new Error('full') }
   state.store.linkOpened('Link B')
+  assert.ok(state.store.savesNow('Edited C'))
   state.store.write('Edited C', true)
   assert.equal(state.links, 0)
+  assert.ok(!state.store.savesNow('Edited D'))
+  state.storage.setItem = (key, value) => state.stored.set(key, value)
+  state.store.write('Edited D', true)
+  assert.deepEqual([state.store.read().source, state.links], ['Edited D', 1])
   const blocked = createDraftStore({ storage: () => { throw new Error('blocked') }, dropLink: () => assert.fail('dropped') })
   blocked.write('x', false)
   blocked.clear()
@@ -62,4 +68,9 @@ test('a malformed draft reads as none, and an unknown origin reads as shared', (
     stored.set('carve-playground-draft', text)
     assert.deepEqual(store.read(), draft)
   }
+})
+
+test('a share fragment is found wherever its key stands', () => {
+  for (const hash of ['#s=x', '#p=x', '#other=1&p=x']) assert.ok(isShareFragment(hash))
+  for (const hash of ['', '#', '#tabs', '#steps=2']) assert.ok(!isShareFragment(hash))
 })

@@ -11,11 +11,16 @@ export function createDraftStore({ storage, dropLink }) {
   // The source behind the link in the address bar, and whether it was opened rather than copied here.
   let linkSource = null
   let opened = false
+  let failed = false
+  const leavesLink = (source) => linkSource !== null && source !== linkSource
   return {
-    linkOpened(source) { linkSource = source; opened = true },
-    linkCopied(source) { linkSource = source },
-    /** The document moved on from its link: store it at once, because a reload would bring the link back. */
-    leavesLink(source) { return linkSource !== null && source !== linkSource },
+    linkOpened(source) { linkSource = source; opened = true; failed = false },
+    linkCopied(source) { linkSource = source; failed = false },
+    /**
+     * Whether to store without the save delay: the document moved on from its link, and a
+     * reload would bring the link back. Full or blocked storage is not tried on every key.
+     */
+    savesNow(source) { return leavesLink(source) && !failed },
     read() {
       try {
         const draft = JSON.parse(storage().getItem(DRAFT_KEY) ?? 'null')
@@ -29,8 +34,8 @@ export function createDraftStore({ storage, dropLink }) {
     write(source, shared) {
       if (opened && source === linkSource) return
       try { storage().setItem(DRAFT_KEY, JSON.stringify({ v: 1, source, shared })) }
-      catch { return /* Storage blocked or full: the link stays the only copy. */ }
-      if (!this.leavesLink(source)) return
+      catch { failed = true; return /* Storage blocked or full: the link stays the only copy. */ }
+      if (!leavesLink(source)) return
       linkSource = null
       opened = false
       dropLink()
