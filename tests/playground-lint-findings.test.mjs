@@ -43,6 +43,17 @@ test('a heading ID is fixed in the mode of the option', () => {
   assert.ok(fixEvery(source, lower).text.includes('{#alpha}'))
 })
 
+test('a heading without a safe ID offers no fix', () => {
+  for (const heading of ['= {{ $ver }}', '= Alpha\n\n= Alpha {{ $ver }}', '> = {{ $ver }}']) {
+    const source = `{$ver}: Beta\n\n${heading}\n`
+    for (const headingIds of ['keep-case', 'lower']) {
+      const found = lintFindings(source, { headingIds })
+      assert.deepEqual(found.map(({ diagnostic, fixable, fixableAlone }) => [diagnostic.code, fixable, fixableAlone]), [['snippet-in-heading-id', false, false]], source)
+      assert.equal(fixEvery(source, { headingIds }).text, source)
+    }
+  }
+})
+
 test('one fix and all fixes rewrite the source', () => {
   const source = 'A **b** and **c**.\n\n[x](#Nope)\n'
   assert.equal(fixOne(source, lintFindings(source, keepCase)[1]), 'A **b** and *c*.\n\n[x](#Nope)\n')

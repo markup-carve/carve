@@ -1,4 +1,4 @@
-// The findings the Lint tab lists. Except for fences, a fix is only looked up when it is asked for:
+// The findings the Lint tab lists. Except for fences and heading IDs, a fix is only looked up when it is asked for:
 // fixEdits parses the document again for each finding.
 import { fix, fixEdits, fixableRules, lint } from '../../engine.js'
 import { applyByteEdits, byteToUtf16, lineAndColumn, type ByteEdit } from './offsets.ts'
@@ -7,8 +7,9 @@ export type LintOptions = { headingIds: string }
 export type LintDiagnostic = { code: string; severity: string; message: string; range: { startOffset: number; endOffset: number } }
 export type Finding = { diagnostic: LintDiagnostic; from: number; to: number; line: number; column: number; fixable: boolean; fixableAlone: boolean }
 
-// fixableRules leaves out fence-title-syntax: only some fences have a fix, and only the engine knows which.
-const isFixable = (source: string, diagnostic: LintDiagnostic): boolean => diagnostic.code === 'fence-title-syntax'
+// Only some findings of these rules have a fix, and only the engine knows which. fixableRules leaves out the first.
+const LOOKED_UP = ['fence-title-syntax', 'snippet-in-heading-id']
+const isFixable = (source: string, diagnostic: LintDiagnostic): boolean => LOOKED_UP.includes(diagnostic.code)
   ? findingEdits(source, diagnostic).length > 0
   : (fixableRules as readonly string[]).includes(diagnostic.code)
 // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
