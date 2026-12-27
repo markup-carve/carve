@@ -1732,3 +1732,15 @@ The row of `snippet-in-heading-id` gets its `fix`, and C2-N-097 states what the 
 ## The attributes of a single tab
 
 The ruling on [#8878](https://github.com/markup-carve/carve/issues/8878) writes the authored attributes of a tab on its panel (C2-X-047) and keeps a replaced panel id with its group (C2-X-048). carve-js, carve-php and carve-rs drop them up to 0.2.3. Clause cases CC-9425 to CC-9432 state it for the `css`, `aria` and static output.
+
+## A cell of soft breaks alone
+
+The ruling on [#8895](https://github.com/markup-carve/carve/issues/8895) writes a pipe table cell that holds nothing but soft breaks as an empty cell, its prefix and one space, and still reports each break (C2-W-067). CC-9375 already states it for one break beside a text. Clause cases CC-9388, CC-9450 and CC-9451 add a comment in front of the rows, two breaks in a header cell and an aligned table.
+
+| Case | carve-js `f8afbee0` | carve-php `fbd194fe` | carve-rs `36cc45ae` |
+|---|---|---|---|
+| CC-9388 | differs | pass | differs |
+| CC-9450 | differs | pass | differs |
+| CC-9451 | differs | pass | differs |
+
+In CC-9388 carve-js and carve-rs also leave out the report of the comment.
