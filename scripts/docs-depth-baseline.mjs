@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const baselinePath = resolve(repo, 'tests/fixtures/docs-depth-0.1.json')
@@ -65,7 +66,7 @@ function git(args) {
   return execFileSync('git', args, { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const ref = process.argv[2] ?? 'origin/0.1'
   const commit = git(['rev-parse', ref]).trim()
   const pages = {}

@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto'
 import { resolve, dirname, basename } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dir = resolve(root, 'tests/sweep-corpus')
@@ -252,7 +253,7 @@ export function pruneAllow({ allow, failures, engine, corpus, pending = {} }) {
   return { allow: { ...allow, [engine]: rows }, stale }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const [command] = process.argv.slice(2)
   const option = name => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
   const n = option('sample') === undefined ? Infinity : Number(option('sample') || defaultSample)

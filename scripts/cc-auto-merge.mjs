@@ -4,6 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import { isMain } from './lib/is-main.mjs'
 import { BY_HAND, isCaseFile, rewriteIds } from './cc-merge.mjs'
 import { CASES_DIR } from './clause-cases.mjs'
 
@@ -95,4 +96,4 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) main()
+if (isMain(import.meta.url)) main()

@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = join(root, 'spec/0.2/data/ast-schema.json')
@@ -34,7 +35,7 @@ export function renderViewSchema(schema) {
   return view
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const generated = `${JSON.stringify(renderViewSchema(JSON.parse(readFileSync(source, 'utf8'))), null, 2)}\n`
   if (process.argv[2] === '--write') writeFileSync(target, generated)
   else if (readFileSync(target, 'utf8') !== generated) {

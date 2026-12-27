@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-import { resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { Parser } from 'commonmark'
+import { isMain } from './lib/is-main.mjs'
 
 const gap = String.raw`[ \t]*(?:\n[ \t]*)?`
 const closingKeyword = String.raw`(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)`
@@ -33,7 +32,7 @@ export function findSharedClosingKeywords(body) {
   return matches
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   const matches = findSharedClosingKeywords(process.env.PR_BODY ?? '')
   if (matches.length) {
     for (const match of matches) {

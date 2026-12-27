@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, treesEqual, write } from '@markup-carve/carve'
+import { isMain } from './lib/is-main.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const BUILDERS_PATH = join(root, 'spec/0.2/conformance/builders.json')
@@ -87,7 +88,7 @@ export function caseProblems(entry) {
   return problems
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const file = JSON.parse(readFileSync(BUILDERS_PATH, 'utf8'))
   if (process.argv.includes('--write')) {
     for (const entry of file.cases) entry.expected = expectedOf(entry.blocks)

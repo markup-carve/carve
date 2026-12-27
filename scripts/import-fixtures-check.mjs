@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Ajv2020 } from 'ajv/dist/2020.js'
+import { isMain } from './lib/is-main.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const spec = join(root, 'spec/0.2')
@@ -281,4 +282,4 @@ export function checkImportFixtures() {
     causes: Object.fromEntries(Object.entries(manifest.formats).map(([format, group]) => [format, group.causes?.length ?? 0])),
   }
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(JSON.stringify(checkImportFixtures()))
+if (isMain(import.meta.url)) console.log(JSON.stringify(checkImportFixtures()))

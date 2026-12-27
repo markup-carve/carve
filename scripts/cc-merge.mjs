@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { CASES_DIR, caseNumber, parseCases, renderCaseFile, writeCaseFiles } from './clause-cases.mjs'
 
 export const SINGLE_FILE = 'spec/0.2/conformance/clause-cases.json'
@@ -285,6 +285,6 @@ function main() {
   console.log(`cc-merge: ${CASES_DIR}/ written with ${cases.length} cases (target ${sideCases[0].length}, moving side ${sideCases[1].length}); check other conflicted files, then git add`)
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   try { main() } catch (error) { console.error(`cc-merge: ${error.message}`); process.exit(64) }
 }
