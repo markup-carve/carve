@@ -20,6 +20,28 @@ export function byteToUtf16(source: string): (byteOffset: number) => number {
   return (byteOffset) => offsets[Math.max(0, Math.min(offsets.length - 1, byteOffset))] ?? source.length
 }
 
+/** Maps a UTF-16 offset of `source` to its line and column, both from 1. An emoji is one column, as a reader sees it. */
+export function lineAndColumn(source: string): (offset: number) => { line: number; column: number } {
+  const lines = new Uint32Array(source.length + 1)
+  const columns = new Uint32Array(source.length + 1)
+  let line = 1
+  let column = 1
+  let at = 0
+  for (const scalar of source) {
+    for (let index = 0; index < scalar.length; index++, at++) {
+      lines[at] = line
+      columns[at] = column
+    }
+    if (scalar === '\n') { line++; column = 1 } else column++
+  }
+  lines[at] = line
+  columns[at] = column
+  return (offset) => {
+    const index = Math.max(0, Math.min(source.length, offset))
+    return { line: lines[index], column: columns[index] }
+  }
+}
+
 export type ByteEdit = { startOffset: number; endOffset: number } & ({ replacement: string } | { text: string })
 
 /** Applies edits given in UTF-8 byte ranges. Edits that overlap an earlier one are skipped. */

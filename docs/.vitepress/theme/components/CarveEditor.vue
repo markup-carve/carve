@@ -25,6 +25,7 @@ import {
   type ContinuationEdit,
 } from '@markup-carve/carve-lsp/browser'
 import { carveCompletion, carveDiagnostics, carveHover, carveLanguageTheme, carveTooltips } from '../editor/carve-language'
+import type { LintOptions } from '../editor/lint-findings'
 import { endTableAt, formatTable, isTableRow, isUnfinishedRow, nextCell, previousCell, unfinishedRow } from '../editor/carve-tables'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -36,6 +37,7 @@ import { isDiffCodeBlock } from '../../diff-fences.js'
 const props = defineProps<{
   modelValue: string
   wrap: boolean
+  lintOptions: LintOptions
   // Shared with the output pane so the editor and the rendered code blocks use
   // one Shiki instance and the same Carve TextMate grammar.
   getHighlighter: () => Promise<unknown>
@@ -51,6 +53,7 @@ const emit = defineEmits<{
 const host = ref<HTMLElement | null>(null)
 const view = shallowRef<EditorView | null>(null)
 const wrapping = new Compartment()
+const diagnostics = new Compartment()
 
 // Shiki tokenizes the whole document off the edit path; until a pass lands,
 // the previous decorations are mapped through the edits so colors stay put.
@@ -422,7 +425,7 @@ onMounted(() => {
         tokenField,
         unfinishedRow,
         theme,
-        carveDiagnostics,
+        diagnostics.of(carveDiagnostics(props.lintOptions)),
         carveCompletion,
         carveHover,
         carveLanguageTheme,
@@ -459,6 +462,10 @@ watch(
     if (!v || v.state.doc.toString() === value) return
     v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: value } })
   },
+)
+watch(
+  () => props.lintOptions,
+  (options) => view.value?.dispatch({ effects: diagnostics.reconfigure(carveDiagnostics(options)) }),
 )
 watch(
   () => props.wrap,

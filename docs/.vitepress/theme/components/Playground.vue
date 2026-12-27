@@ -13,9 +13,9 @@ import { finishShortLines } from '../../shiki-editor-source.js'
 import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { createDraftStore } from '../../playground-draft.js'
-import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
+import { render, parse, format, encodeTree, VERSION } from '../../engine.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
-import { applyByteEdits, byteToUtf16, type ByteEdit } from '../editor/offsets'
+import { fixEvery, fixOne, lintFindings, type Finding } from '../editor/lint-findings'
 import { isDiffPre } from '../../diff-fences.js'
 import { keepBlockAttributes } from '../../block-attributes.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -537,29 +537,12 @@ const tree = computed(() => {
   try { return JSON.stringify(JSON.parse(encodeTree(parse(source.value, { headingIds: headingIds.value }))), null, 2) }
   catch (error) { return error instanceof Error ? error.message : String(error) }
 })
-type LintDiagnostic = { code: string; severity: string; message: string; range: { startOffset: number; endOffset: number } }
-type Finding = { diagnostic: LintDiagnostic; from: number; to: number; line: number; column: number; edits: ByteEdit[] | null }
+const lintOptions = computed(() => ({ headingIds: headingIds.value }))
 const lintResult = computed<{ findings: Finding[]; error: string | null }>(() => {
-  const text = source.value
-  try {
-    const toUtf16 = byteToUtf16(text)
-    const findings = (lint(text) as LintDiagnostic[]).map((diagnostic): Finding => {
-      const from = toUtf16(diagnostic.range.startOffset)
-      const to = Math.max(from, toUtf16(diagnostic.range.endOffset))
-      const lineStart = text.lastIndexOf('\n', from - 1) + 1
-      const line = text.slice(0, lineStart).split('\n').length
-      // Columns count characters, so an emoji is one column as a reader sees it.
-      const column = Array.from(text.slice(lineStart, from)).length + 1
-      let edits: ByteEdit[] | null = null
-      try { edits = fixEdits(text, diagnostic) } catch { edits = null }
-      return { diagnostic, from, to, line, column, edits }
-    })
-    return { findings, error: null }
-  } catch (error) {
-    return { findings: [], error: error instanceof Error ? error.message : String(error) }
-  }
+  try { return { findings: lintFindings(source.value, lintOptions.value), error: null } }
+  catch (error) { return { findings: [], error: error instanceof Error ? error.message : String(error) } }
 })
-const fixableCount = computed(() => lintResult.value.findings.filter(f => f.edits?.length).length)
+const fixableCount = computed(() => lintResult.value.findings.filter(f => f.fixable).length)
 const findingsJson = computed(() => lintResult.value.error ?? JSON.stringify(lintResult.value.findings.map(f => f.diagnostic), null, 2))
 const lintNote = ref('')
 function selectFinding(finding: Finding): void {
@@ -571,22 +554,17 @@ function replaceSource(next: string): void {
   source.value = next
 }
 function fixFinding(finding: Finding): void {
-  if (!finding.edits?.length) return
-  replaceSource(applyByteEdits(source.value, finding.edits).text)
+  const next = fixOne(source.value, finding)
+  if (next === null) { lintNote.value = `no safe fix for ${finding.diagnostic.code} here`; return }
+  replaceSource(next)
   lintNote.value = `fixed ${finding.diagnostic.code}`
 }
-// fix() applies what it can prove; findings it leaves get their own quick-fix edits, one undo step in all.
+// One undo step in all.
 function fixAll(): void {
-  const before = source.value
   try {
-    let next = fix(before).output as string
-    const leftover = (lint(next) as LintDiagnostic[]).flatMap((diagnostic) => {
-      try { return fixEdits(next, diagnostic) ?? [] } catch { return [] }
-    })
-    if (leftover.length) next = applyByteEdits(next, leftover).text
-    if (next === before) { lintNote.value = 'nothing to fix'; return }
-    const remaining = lint(next).length
-    replaceSource(next)
+    const { text, remaining } = fixEvery(source.value, lintOptions.value)
+    if (text === source.value) { lintNote.value = 'nothing to fix'; return }
+    replaceSource(text)
     lintNote.value = remaining ? `fixed, ${remaining} left` : 'fixed all'
   } catch (error) {
     lintNote.value = `fix failed: ${error instanceof Error ? error.message : String(error)}`
@@ -619,11 +597,11 @@ const exported = computed<{ text: string; losses: number } | null>(() => {
     return { text: 'Loading the export entry...', losses: 0 }
   }
   try {
-    // Plain text and ANSI refuse headingShift (C2-T-005).
+    // Plain text and ANSI refuse headingShift (C2-T-005). An export keeps 100 losses and counts the others (C2-H-205).
     const document = parse(source.value, { headingIds: headingIds.value })
     const result = target === 'markdown' ? entry.toMarkdown(document, { headingShift: headingShift.value })
       : target === 'plain' ? entry.toPlainText(document) : entry.toAnsi(document)
-    return { text: result.output, losses: result.diagnostics?.length ?? 0 }
+    return { text: result.output, losses: (result.diagnostics?.length ?? 0) + (result.suppressedDiagnostics ?? 0) }
   } catch (error) {
     return { text: error instanceof Error ? error.message : String(error), losses: 0 }
   }
@@ -1400,6 +1378,7 @@ void mermaidInit
               ref="editorRef"
               v-model="source"
               :wrap="wrapLines"
+              :lint-options="lintOptions"
               @preview="previewSource = $event"
               @cursor="onCursor"
               :get-highlighter="getHighlighter"
@@ -1489,7 +1468,7 @@ void mermaidInit
                   <span class="pg-lint-pos">{{ finding.line }}:{{ finding.column }}</span>
                 </button>
                 <button
-                  v-if="finding.edits?.length"
+                  v-if="finding.fixable"
                   class="pg-btn pg-btn-small"
                   type="button"
                   :aria-label="`Fix ${finding.diagnostic.code} at ${finding.line}:${finding.column}`"

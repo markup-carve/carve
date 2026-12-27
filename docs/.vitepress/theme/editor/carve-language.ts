@@ -7,6 +7,7 @@ import { autocompletion, type CompletionContext, type CompletionResult } from '@
 import { completionAt, hoverAt } from '@markup-carve/carve-lsp/browser'
 import { lint } from '../../engine.js'
 import { byteToUtf16 } from './offsets'
+import type { LintOptions } from './lint-findings'
 
 type Position = { line: number; character: number }
 
@@ -20,13 +21,13 @@ function toPosition(doc: Text, offset: number): Position {
   return { line: line.number - 1, character: offset - line.from }
 }
 
-export const carveDiagnostics = linter(
+export const carveDiagnostics = (options: LintOptions) => linter(
   (view) => {
     const doc = view.state.doc
     try {
       const source = doc.toString()
       const fromByte = byteToUtf16(source)
-      return lint(source).map((d): LintDiagnostic => ({
+      return lint(source, options).map((d): LintDiagnostic => ({
         from: fromByte(d.range.startOffset),
         to: Math.max(fromByte(d.range.startOffset), fromByte(d.range.endOffset)),
         severity: d.severity === 'error' ? 'error' : d.severity === 'hint' ? 'hint' : 'warning',
