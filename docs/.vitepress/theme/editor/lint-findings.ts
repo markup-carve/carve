@@ -10,9 +10,11 @@ export type Finding = { diagnostic: LintDiagnostic; from: number; to: number; li
 const HEADING = 'snippet-in-heading-id'
 // Only some findings of these rules have a fix, and only the engine knows which. fixableRules leaves out the first.
 const LOOKED_UP = ['fence-title-syntax', HEADING]
-const isFixable = (source: string, diagnostic: LintDiagnostic, options: LintOptions): boolean => {
+const isFixable = (source: string, diagnostic: LintDiagnostic, from: number, options: LintOptions): boolean => {
   // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
   if (diagnostic.code === HEADING && options.headingIds !== 'keep-case') return false
+  // Without its closing run, a heading line that holds nothing else is no heading, and the engine gives no edits.
+  if (diagnostic.code === 'heading-closing-hashes' && /[=#][ \t]+$/.test(source.slice(source.lastIndexOf('\n', from - 1) + 1, from))) return findingEdits(source, diagnostic).length > 0
   return LOOKED_UP.includes(diagnostic.code) ? findingEdits(source, diagnostic).length > 0 : (fixableRules as readonly string[]).includes(diagnostic.code)
 }
 
@@ -22,7 +24,7 @@ export function lintFindings(source: string, options: LintOptions): Finding[] {
   return (lint(source, options) as LintDiagnostic[]).map((diagnostic) => {
     const from = toUtf16(diagnostic.range.startOffset)
     const to = Math.max(from, toUtf16(diagnostic.range.endOffset))
-    return { diagnostic, from, to, ...position(from), fixable: isFixable(source, diagnostic, options) }
+    return { diagnostic, from, to, ...position(from), fixable: isFixable(source, diagnostic, from, options) }
   })
 }
 
