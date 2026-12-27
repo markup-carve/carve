@@ -1033,6 +1033,11 @@ the note that is referenced second is written as `[^1-2]`, and so are its
 references (`C2-N-098`). 0.2.3 writes both references as `[^1]` and loses the
 second note.
 
+A GitHub reader ignores case in a footnote label and reads none with a space, so
+the Markdown export of releases after 0.2.3 replaces such a label.
+`[^my note]` is written as `[^note_1]`, and so is `[^A]` behind `[^a]`. Plain
+text and ANSI keep the label.
+
 ### Snippets
 
 Snippet names are the one exception to "own file first": they have one

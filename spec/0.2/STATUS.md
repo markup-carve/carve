@@ -1616,6 +1616,10 @@ The ruling of 25 December 2026, maintainer, on [#8815](https://github.com/markup
 
 The ruling on [#8808](https://github.com/markup-carve/carve/issues/8808) gives each note of an expanded tree a label of its own in the Markdown, plain-text and ANSI exports (C2-N-098, CC-9195 to CC-9204, CC-9238 and CC-9239). carve-js `f8a98328` and carve-php `9d282671` write every note with its key and drop the later ones with the same key, so they differ in all of these cases but CC-9200. carve-rs `9c4e1f1e` differs in CC-9195 to CC-9199 and CC-9201 to CC-9204; the last two cases are not measured there. The readiness adapters now serve the files of an export case to its parse.
 
+## Engine gaps for the note labels of the Markdown export
+
+The ruling on [#8894](https://github.com/markup-carve/carve/issues/8894) replaces a note label that a GFM reader does not read as one of its own with `note_1`, `note_2` and so on, in the Markdown export only (C2-N-098, CC-9442 to CC-9449). carve-js `f8afbee0` counts in the order of the definitions and differs in CC-9444 and CC-9446. carve-php `fbd194fe` and carve-rs `36cc45ae` keep every label and differ in all of these cases but CC-9448, the plain-text one.
+
 ## Engine gaps for the case bundle of 26 December
 
 Measured on the engine `main` heads carve-js `7ad4fca7`, carve-php `d45daada` and carve-rs `7e900614`.
