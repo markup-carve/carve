@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DATA_DIR, serializeData } from './compat-01.mjs'
+import { DATA_DIR, isMain, serializeData } from './compat-01.mjs'
 import { replayOptions } from './compat-01-runtime.mjs'
 import { makeEngine, propose } from './compat-01-runtime/difference.mjs'
 
@@ -62,4 +62,4 @@ async function main() {
   console.log(JSON.stringify({ different: proposals.length, byRef, applied }, null, 2))
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main()
+if (isMain(import.meta.url)) await main()
