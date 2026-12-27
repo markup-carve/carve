@@ -9995,7 +9995,8 @@
   {
    "id": "CC-9469",
    "clauses": [
-    "C2-W-117"
+    "C2-W-117",
+    "C2-W-124"
    ],
    "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "the closing fence of a raw block written as text is text, so the paragraph and the code block behind it read back (carve#8919)",
@@ -10029,8 +10030,8 @@
     "carve": "\\```==1\na\n\\```\n\nb\n\n```\na\n```\n",
     "diagnostics": [
      {
-      "code": "field-unspellable",
-      "path": "/children/0/format"
+      "code": "structure-unspellable",
+      "path": "/children/0"
      }
     ],
     "diagnosticsComplete": true,
@@ -10041,7 +10042,8 @@
   {
    "id": "CC-9470",
    "clauses": [
-    "C2-W-117"
+    "C2-W-117",
+    "C2-W-124"
    ],
    "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "a fence and a line comment in the value of a raw block written as text are text (carve#8919)",
@@ -10075,8 +10077,8 @@
     "carve": "\\`\\`\\`\\`=1\n\\```\n\\%% c\n\\`\\`\\`\\`\n\nb\n\n```\na\n```\n",
     "diagnostics": [
      {
-      "code": "field-unspellable",
-      "path": "/children/0/format"
+      "code": "structure-unspellable",
+      "path": "/children/0"
      }
     ],
     "diagnosticsComplete": true,
