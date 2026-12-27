@@ -1728,3 +1728,7 @@ The other cases of this bundle pass in all three: CC-9376 to CC-9378, CC-9393 to
 The ruling on [#8874](https://github.com/markup-carve/carve/issues/8874) keeps `allowInline` of `imgFence` as an optional library setting, off by default (C2-X-086, C2-X-090), and names the four sanitizer options that carve-js offers beside it. No clause case: neither the case options nor the renderer options of the command line carry them. carve-php and carve-rs have none of these settings on `imgFence`. carve-js drops the `alt` of an inline SVG up to 0.2.3 and writes it as `role="img"` with an `aria-label` after that.
 
 The row of `snippet-in-heading-id` gets its `fix`, and C2-N-097 states what the fix does and where there is none. Clause cases CC-9411 to CC-9421 pass in all three engines.
+
+## The attributes of a single tab
+
+The ruling on [#8878](https://github.com/markup-carve/carve/issues/8878) writes the authored attributes of a tab on its panel (C2-X-047) and keeps a replaced panel id with its group (C2-X-048). carve-js, carve-php and carve-rs drop them up to 0.2.3. Clause cases CC-9425 to CC-9429 state it for the `css`, `aria` and static output.

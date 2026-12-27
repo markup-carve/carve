@@ -1386,6 +1386,28 @@ With `--extensions '["carve.tabs"]'`:
 <div class="tabs" aria-label="Install steps" role="group"><input type="radio" name="tabs-1" id="tabs-1-0" checked><label for="tabs-1-0">A</label><div class="tab-panel" role="group" aria-label="A"><p>x</p></div></div>
 ```
 
+An id, a class and any other attribute on a single tab go to its panel, so a link to the id has a target. The panel follows the rules of the container: `tab-panel` stays the first class, and an authored `role`, `aria-label` or `aria-labelledby` replaces the generated one. `selected` only chooses the tab and is not written.
+
+```crv
+:::: tabs
+{#install .wide data-os=linux}
+::: tab "Install"
+Run setup.
+:::
+::::
+
+[Install it](#install)
+```
+
+With `--extensions '["carve.tabs"]'`:
+
+```html
+<div class="tabs" role="group" aria-label="Tabs"><input type="radio" name="tabs-1" id="tabs-1-0" checked><label for="tabs-1-0">Install</label><div id="install" class="tab-panel wide" data-os="linux" role="group" aria-label="Install"><p>Run setup.</p></div></div>
+<p><a href="#install">Install it</a></p>
+```
+
+In `aria` mode the authored id replaces the generated panel id, and the `aria-controls` of the button names it. In static mode the `<section>` of the tab takes the attributes. A stylesheet that hides the unselected panels hides the target of such a link too, so a page that wants the link to open the tab selects it with its own script.
+
 ### 13.6 Exactly one tab is selected, and the first mark wins
 
 A tab whose attributes hold `selected` is marked. The first marked tab is selected; with no mark the first tab is. A later mark is ignored without a diagnostic: the document is redundant, not wrong. First-wins matches what a radio group does with two `checked` inputs, so both modes agree.
