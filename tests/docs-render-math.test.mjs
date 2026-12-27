@@ -8,6 +8,7 @@ const mathOf = (source) => [...new JSDOM(render(source)).window.document.querySe
 
 test('inline and display math of the engine is typeset', () => {
   assert.deepEqual(mathOf('$`x^2` and $$`y`\n'), [true, true])
+  assert.deepEqual(mathOf('$`x`{role=img} $$`y`{.big}\n'), [true, true])
   assert.deepEqual(mathOf('$`a\\)`\n'), [true])
 })
 
