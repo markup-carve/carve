@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount, nextTick, defineAsyncComponent } from 'vue'
+import type { Chart, ChartConfiguration } from 'chart.js'
 import { withBase } from 'vitepress'
 import { diffCodeTransformer } from '../../diff-transformer.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -742,35 +743,84 @@ async function renderMermaid(): Promise<void> {
 // --- Chart (FencedRender `chart` json preset): render via Chart.js. ---
 // The chart() preset emits a `div.chart` wrapping a
 // `script[type=application/json]` config. Read that config, swap in a
-// <canvas>, and draw it.
+// <canvas>, and draw it. Without the extension, as in this playground, the fence
+// is a plain code block, which stays where its config cannot be drawn.
 let chartSeq = 0
+let drawnCharts: Chart[] = []
+// Chart.js keeps every chart until it is destroyed, also after the preview dropped its canvas.
+function destroyCharts(gone: (chart: Chart) => boolean): void {
+  drawnCharts = drawnCharts.filter((chart) => {
+    if (!gone(chart)) return true
+    chart.destroy()
+    return false
+  })
+}
+function newCanvas(): HTMLCanvasElement {
+  const canvas = document.createElement('canvas')
+  canvas.id = `carve-chart-${chartSeq++}`
+  return canvas
+}
 async function renderCharts(): Promise<void> {
   const root = outputEl.value
   if (typeof window === 'undefined' || !root) return
+  destroyCharts((chart) => !chart.canvas?.isConnected)
   const blocks = root.querySelectorAll<HTMLElement>('div.chart')
-  if (!blocks.length) return
-  const Chart = (await import('chart.js/auto')).default
+  const fences = root.querySelectorAll<HTMLElement>('pre > code.language-chart')
+  if (!blocks.length && !fences.length) return
+  const { default: ChartJs } = await import('chart.js/auto')
+  const draw = (canvas: HTMLCanvasElement, config: ChartConfiguration): boolean => {
+    try {
+      drawnCharts.push(new ChartJs(canvas, config))
+      return true
+    } catch {
+      ChartJs.getChart(canvas)?.destroy()
+      return false
+    }
+  }
   for (const el of Array.from(blocks)) {
-    if (el.dataset.chartDone) continue
+    if (el.dataset.chartDone || !el.isConnected) continue
     const script = el.querySelector('script[type="application/json"]')
     if (!script) continue
-    let config: unknown
+    let config: ChartConfiguration
     try {
       config = JSON.parse(script.textContent ?? '')
     } catch {
       continue // leave the raw block on invalid JSON
     }
-    const canvas = document.createElement('canvas')
-    canvas.id = `carve-chart-${chartSeq++}`
+    const canvas = newCanvas()
     el.replaceChildren(canvas)
     el.dataset.chartDone = '1'
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      new Chart(canvas, config as any)
-    } catch {
-      // leave the empty canvas on a bad config
-    }
+    draw(canvas, config)
   }
+  for (const code of Array.from(fences)) {
+    const pre = code.parentElement!
+    if (!pre.isConnected) continue
+    let config: ChartConfiguration
+    try {
+      config = JSON.parse(code.textContent ?? '')
+      // An unknown type throws here; the constructor may only notice it later.
+      for (const type of chartTypes(config)) ChartJs.registry.getController(type)
+    } catch {
+      continue
+    }
+    const canvas = newCanvas()
+    const figure = document.createElement('div')
+    figure.className = 'chart'
+    keepBlockAttributes(pre, figure)
+    // The names the chart extension writes, since the readable JSON goes away.
+    if (!figure.hasAttribute('role')) figure.setAttribute('role', 'img')
+    if (!figure.hasAttribute('aria-label')) figure.setAttribute('aria-label', 'chart')
+    figure.append(canvas)
+    // Chart.js takes its size from the parent, so the canvas has to be in the page.
+    pre.replaceWith(figure)
+    if (!draw(canvas, config)) figure.replaceWith(pre)
+  }
+}
+// A mixed chart names the type on each dataset and may leave out the top-level one.
+function chartTypes(config: ChartConfiguration): string[] {
+  const { type, data } = config as { type?: string; data?: { datasets?: { type?: string }[] } }
+  const own = (data?.datasets ?? []).map((dataset) => dataset.type ?? type)
+  return [...(type === undefined && own.length ? [] : [type]), ...own] as string[]
 }
 
 // --- Spoiler (Tier-2): inline `:spoiler[…]` blurs, reveals on click/keyboard.
@@ -998,6 +1048,7 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => {
+  destroyCharts(() => true)
   clearTimeout(shareStatusTimer)
   flushDraft()
   window.removeEventListener('pagehide', flushDraft)
