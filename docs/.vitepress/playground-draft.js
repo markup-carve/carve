@@ -15,7 +15,12 @@ export function createDraftStore({ storage, dropLink }) {
   const leavesLink = (source) => linkSource !== null && source !== linkSource
   return {
     linkOpened(source) { linkSource = source; opened = true; failed = false },
-    linkCopied(source) { linkSource = source; failed = false },
+    linkCopied(source) {
+      // A link to an edited document is no longer the one that was opened.
+      if (source !== linkSource) opened = false
+      linkSource = source
+      failed = false
+    },
     /**
      * Whether to store without the save delay: the document moved on from its link, and a
      * reload would bring the link back. Full or blocked storage is not tried on every key.

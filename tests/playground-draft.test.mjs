@@ -62,6 +62,23 @@ test('the link stays where the draft cannot be stored', () => {
   assert.equal(blocked.read(), null)
 })
 
+test('a link copied after a failed save does not hold the edit back', () => {
+  const state = setup()
+  const { setItem } = state.storage
+  state.store.linkOpened('Link B')
+  state.storage.setItem = () => { throw new Error('full') }
+  state.store.write('Too long', true)
+  state.storage.setItem = setItem
+  state.store.linkCopied('Short')
+  state.store.write('Short', true)
+  assert.deepEqual([state.store.read().source, state.links], ['Short', 0])
+  // Copying the document that was opened is no edit.
+  state.store.linkOpened('Link C')
+  state.store.linkCopied('Link C')
+  state.store.write('Link C', true)
+  assert.equal(state.store.read().source, 'Short')
+})
+
 test('a malformed draft reads as none, and an unknown origin reads as shared', () => {
   const { store, stored } = setup()
   for (const [text, draft] of [['{', null], ['null', null], ['{"source":1}', null], ['{"source":"x"}', { source: 'x', shared: true }]]) {
