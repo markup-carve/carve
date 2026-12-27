@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { equal, deepStrictEqual } from 'node:assert/strict'
-import { diagnosticLinesMatch, fileSource, includeChainMatches, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
+import { diagnosticFields, diagnosticLinesMatch, fileSource, includeChainMatches, positionsAsExpected } from '../scripts/next2-readiness-match.mjs'
 
 test('geometry is compared only on nodes whose expected entry states pos', () => {
   const expected = [{ type: 'paragraph', children: [{ type: 'text', value: 'x', pos: { startOffset: 1 } }] }]
@@ -63,4 +63,17 @@ test('an include chain matches as a whole, each link placed in the file that hol
     equal(matches([outer, { file: 'b.crv', range }], expected), false, 'link without a usable range')
   }
   equal(matches([{ range: { startOffset: 99 } }], [{ line: 4, column: 1 }]), false, 'offset past the end')
+})
+
+test('each stated diagnostic needs a reported one of its own', () => {
+  const matches = (entry, wanted) => Object.entries(wanted).every(([key, value]) => entry[key] === value)
+  const stated = ['mapped', { code: 'mapped', line: 1 }]
+  const complete = { diagnostics: stated, diagnosticsComplete: true }
+  deepStrictEqual(diagnosticFields(complete, [{ code: 'mapped', line: 1 }, { code: 'mapped', line: 2 }], matches), [])
+  deepStrictEqual(diagnosticFields(complete, [{ code: 'mapped', line: 1 }, { code: 'dropped' }], matches), ['diagnostic:mapped'])
+  deepStrictEqual(diagnosticFields({ diagnostics: stated }, [{ code: 'mapped', line: 1 }], matches), ['diagnostic:mapped'])
+  deepStrictEqual(diagnosticFields({ diagnostics: ['mapped'] }, [{ code: 'dropped' }, { code: 'mapped' }], matches), [])
+  deepStrictEqual(diagnosticFields({ notReported: ['mapped'] }, [{ code: 'mapped' }], matches), ['notReported:mapped'])
+  deepStrictEqual(diagnosticFields({ diagnostics: ['a', 'b'], diagnosticsOrdered: true }, [{ code: 'b' }, { code: 'a' }], matches), ['diagnosticsOrdered'])
+  deepStrictEqual(diagnosticFields({}, [{ code: 'mapped' }], matches), [])
 })
