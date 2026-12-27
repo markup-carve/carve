@@ -142,12 +142,18 @@ export function readerChecks (spec) {
           || groups.filter(g => g === 'table_head').length > 1 || groups.filter(g => g === 'table_foot').length > 1) {
           add(path, 'C2-A-086', `table groups in the order ${groups.join(', ')}`)
         }
-        // C2-A-093: a rowspan does not reach past the last row of its group.
+        // C2-A-093: a rowspan does not reach past the last row of its group and agrees with the marks below its cell.
         node.children.forEach((group, g) => {
           if (group.type === 'comment') return
           const rows = group.children.filter(row => row.type === 'table_row')
           rows.forEach((row, r) => row.children.forEach((cell, c) => {
-            if ((cell.rowspan ?? 1) > rows.length - r) add(`${path}/children/${g}/children/${group.children.indexOf(row)}/children/${c}`, 'C2-A-093', 'a rowspan that reaches past its group')
+            const at = `${path}/children/${g}/children/${group.children.indexOf(row)}/children/${c}`
+            if ((cell.rowspan ?? 1) > rows.length - r) add(at, 'C2-A-093', 'a rowspan that reaches past its group')
+            if (cell.span || cell.rowspan === undefined) return
+            // A mark cell keeps its place in the row, so marks of one column share an index.
+            let marks = 0
+            while (rows[r + 1 + marks]?.children[c]?.span === 'rowspan') marks++
+            if (marks && cell.rowspan !== marks + 1) add(at, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
           }))
         })
       }

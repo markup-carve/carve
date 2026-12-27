@@ -171,6 +171,9 @@ const extensionNames = new Set(extensionRows.map(row => row.name))
 const rendererOptions = new Map(extensionRows.map(row => [row.name, row.rendererOptions ?? {}]))
 /** A renderer option takes one of its values, or any string when it is open (C2-X-075). */
 const rendererAccepts = (row, setting) => row !== undefined && (row.values.includes(setting) || (row.open === true && typeof setting === 'string'))
+const QUALIFIED_NAME = /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)+$/
+/** `{name}` is the only placeholder of a mention or tag template (C2-H-126). */
+const socialTemplate = (value) => typeof value === 'string' && (value.match(/\{[A-Za-z0-9_]+\}/g) ?? []).every(placeholder => placeholder === '{name}')
 const OPTION_VALUE = {
   allowLosses: (value) => value.every(code => ruleChannel.get(code) === 'render-loss'),
   codeBlockRenderer: (value) => typeof value.result !== 'number' || Number.isFinite(value.result),
@@ -179,14 +182,15 @@ const OPTION_VALUE = {
   maxLosses: (value) => Number.isInteger(value) && value >= 0,
   headingShift: (value) => Number.isInteger(value) && value >= 0 && value <= optionRows.get('headingShift').maximum,
   idPrefix: (value) => typeof value === 'string' && new RegExp(optionRows.get('idPrefix').pattern).test(value),
-  labels: (value) => Object.keys(value).every(key => Object.hasOwn(optionRows.get('labels').default, key)),
+  // A core key or a qualified extension name (C2-H-125).
+  labels: (value) => Object.keys(value).every(key => Object.hasOwn(optionRows.get('labels').default, key) || QUALIFIED_NAME.test(key)),
   platforms: (value) => value.every(name => optionRows.get('platforms').values.includes(name)),
   // `{ output }` is the fixed renderer of conformance/README.md ("Options"), for any qualified name (C2-X-083).
-  renderers: (value) => Object.entries(value).every(([name, renderer]) => renderer?.output !== undefined ? /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(name) :
+  renderers: (value) => Object.entries(value).every(([name, renderer]) => renderer?.output !== undefined ? QUALIFIED_NAME.test(name) :
     extensionNames.has(name) &&
     (renderer === 'standard' || Object.entries(renderer.standard).every(([key, setting]) => rendererAccepts(rendererOptions.get(name)?.[key], setting)))),
   rules: (value) => Object.keys(value).every(code => codes.has(code)),
-  social: (value) => Object.keys(value).every(key => ['mentionUrl', 'tagUrl', 'context'].includes(key)),
+  social: (value) => Object.entries(value).every(([key, setting]) => key === 'context' || (['mentionUrl', 'tagUrl'].includes(key) && socialTemplate(setting))),
   urlPolicy: (value) => Object.keys(value).every(key => ['allow', 'deny'].includes(key) && Array.isArray(value[key])) && !(value.allow && value.deny),
 }
 /** The option names of `options` whose value data/options.json does not allow. */
@@ -422,6 +426,21 @@ for (const document of ['syntax-blocks', 'syntax-inline', 'ast', 'html', 'writer
 }
 const validateTree = new Ajv2020({ strict: true, allErrors: false }).compile(readJson(join(spec, 'data/ast-schema.json')))
 const validateView = new Ajv2020({ strict: true, allErrors: false }).compile(readJson(join(spec, 'data/render-view-schema.json')))
+// `expected.children` leaves out the root, so the checks against its declarations and resources cannot run.
+const ROOT_CLAUSES = new Set(['C2-A-029', 'C2-A-123', 'C2-A-131'])
+/** The reader checks of an expected result (C2-A-188). */
+function expectedTreeProblems(entry) {
+  if (entry.kind === 'view') return []
+  const { children, tree } = entry.expected
+  const checks = { registered: entry.options.extensions }
+  const document = { type: 'document', astVersion: '3.0', children }
+  if (tree && !validateTree(tree)) return [`the AST schema refuses the expected tree at ${validateTree.errors[0].instancePath || '/'}: ${validateTree.errors[0].message}`]
+  const problems = [
+    ...(children && validateTree(document) ? readerProblems(document, checks).filter(problem => !ROOT_CLAUSES.has(problem.clause)) : []),
+    ...(tree ? readerProblems(tree, checks) : []),
+  ]
+  return problems.map(problem => `a reader refuses the expected result at ${problem.path}: ${problem.what} (${problem.clause})`)
+}
 const exampleInputs = new Set(built['examples.json'].examples.map(entry => JSON.stringify([entry.input, entry.options])))
 const ids = new Set()
 for (const entry of equivalent.cases) {
@@ -454,6 +473,7 @@ for (const entry of cases.cases) {
     const validate = entry.kind === 'view' ? validateView : validateTree
     if (!validate({ type: 'document', astVersion: '3.0', children: entry.expected.children })) fail(`clause case ${entry.id}: the ${entry.kind === 'view' ? 'render view' : 'AST'} schema refuses the expected children at ${validate.errors[0].instancePath || '/'}: ${validate.errors[0].message}`)
   }
+  for (const problem of expectedTreeProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
   if ((entry.kind ?? 'render') === 'render' && entry.input !== undefined && !entry.files && exampleInputs.has(JSON.stringify([entry.input, entry.options]))) fail(`clause case ${entry.id}: duplicates an example`)
   for (const problem of diagnosticProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
   for (const problem of refusalProblems(entry)) fail(`clause case ${entry.id}: ${problem}`)
