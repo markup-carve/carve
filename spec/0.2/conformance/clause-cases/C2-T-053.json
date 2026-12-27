@@ -103,7 +103,7 @@
     "C2-T-017"
    ],
    "why": "C2-T-053: A run leaves it as it was where it has no result for that input, because a failure of status 2 stopped the run at it or before it or because the file has no product of its own.",
-   "summary": "a stopped run leaves an output that is a later input",
+   "summary": "a stopped run leaves an output that is a later input, however its path is spelled",
    "kind": "cli",
    "files": {
     "a.crv": {
@@ -119,7 +119,7 @@
     "z.crv",
     "a.crv",
     "missing.crv",
-    "z.crv"
+    "./z.crv"
    ],
    "options": {},
    "expected": {
