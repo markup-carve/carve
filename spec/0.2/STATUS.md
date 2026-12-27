@@ -1786,11 +1786,11 @@ Measured on the engine `main` heads carve-js `c9e588dc`, carve-php `baed68a4` an
 
 ## Engine gaps for a column span in a joined cell
 
-Measured on the engine `main` heads carve-js `d0e9814f`, carve-php `8c9b213c` and carve-rs `f2b113b7`.
+Measured on the engine `main` heads carve-js `07daf079`, carve-php `3c53f336` and carve-rs `e9c28092`.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9465, CC-9466 | [carve-js#6998](https://github.com/markup-carve/carve-js/issues/6998), [#8905](https://github.com/markup-carve/carve/issues/8905) | differs | pass | differs |
+| CC-9465, CC-9466 | [carve-js#6998](https://github.com/markup-carve/carve-js/issues/6998), [#8905](https://github.com/markup-carve/carve/issues/8905) | pass | pass | differs |
 
 ## Engine gaps for a link in front of a line comment
 
