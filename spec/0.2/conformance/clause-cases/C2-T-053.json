@@ -245,6 +245,38 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9464",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: Where one leads to no file, the two are compared as C2-T-015 compares two report paths.",
+   "summary": "a missing input that is the output is not created",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "z.crv",
+    "a.crv",
+    "./z.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "filesAfter": {
+     "z.crv": null
+    },
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
   }
  ]
 }
