@@ -179,6 +179,14 @@
         "C2-B-004",
         "C2-B-005"
       ]
+    },
+    {
+      "name": "written_colspan",
+      "value": 1000,
+      "unit": "columns",
+      "clauses": [
+        "C2-W-145"
+      ]
     }
   ]
 }
