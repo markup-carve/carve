@@ -1744,3 +1744,17 @@ The ruling on [#8895](https://github.com/markup-carve/carve/issues/8895) writes 
 | CC-9451 | differs | pass | differs |
 
 In CC-9388 carve-js and carve-rs also leave out the report of the comment.
+
+## Engine gaps for the reports of table parts that stand
+
+Measured on the engine `main` heads carve-js `dccb708c`, carve-php `3e6764ea` and carve-rs `25818516`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9389 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952), [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8113690940) | differs | differs | pass |
+| CC-9390 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952), [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8113690649) | differs | differs | differs |
+| CC-9391 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952), [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8113691252) | differs | pass | differs |
+| CC-9392 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952), [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8113690428) | differs | differs | differs |
+| CC-9441 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952) | differs | pass | pass |
+
+CC-9388 is reserved for a comment in front of a row whose only cell holds a soft break alone. It waits for [#8895](https://github.com/markup-carve/carve/issues/8895).
