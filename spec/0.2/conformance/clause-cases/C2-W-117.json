@@ -8650,7 +8650,8 @@
       "path": "/children/0/children/1/children/0/children/0/attrs"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -8721,7 +8722,8 @@
       "path": "/children/0/children/1/children/0/children/0/children/0/children/0/value"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -8730,7 +8732,7 @@
    "clauses": [
     "C2-W-117"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "a link that stands in the source loses only its direction beside a cell that a code span takes in",
    "kind": "write",
    "tree": {
@@ -8811,7 +8813,8 @@
       "path": "/children/0/children/0/children/0/children/1"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -8820,7 +8823,7 @@
    "clauses": [
     "C2-W-117"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "the comment in a span is reported and not the span",
    "kind": "write",
    "tree": {
@@ -8947,7 +8950,7 @@
    "clauses": [
     "C2-W-117"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "a lost mention is reported once, without its attributes",
    "kind": "write",
    "tree": {
@@ -9031,7 +9034,8 @@
       "path": "/children/0/children/0/children/0/children/0/children/0/children/1"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -9040,7 +9044,7 @@
    "clauses": [
     "C2-W-117"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "the comment in the emphasis of a caption is reported and not the emphasis",
    "kind": "write",
    "tree": {
@@ -9122,7 +9126,7 @@
    "clauses": [
     "C2-W-117"
    ],
-   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. ... a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092);",
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
    "summary": "a joined text beside a line feed in an attribute is reported at its own path",
    "kind": "write",
    "tree": {
@@ -9169,7 +9173,8 @@
       "path": "/children/0/children/2/attrs/keyValues/0/1"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
