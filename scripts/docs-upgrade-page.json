@@ -225,6 +225,7 @@
   ]
 ,
   "rowNotes": {
+    "U-130": "nothing for this sample: both versions render it alike, so `carve upgrade` writes no record. It reports the shapes that do change, such as the unclosed fence above or trailing no-break spaces on a line; review those by hand.",
     "U-163": "`carve upgrade --write` leaves one space after the bullet (U-434) where that keeps the 0.1 task item, as it does here. Review the shapes it reports instead.",
     "U-167": "`carve upgrade --write` rewrites this source to `|={<} =|` (U-055), which keeps the 0.1 text and alignment. Review the shapes it reports instead.",
     "U-209": "`carve upgrade --write` rewrites this source as shown: a quoted blank line for the `+`, the quote mark on the item (U-016) and a quoted blank line before `> more` (U-437). Review the container boundary in the shapes it reports instead.",
