@@ -1406,7 +1406,7 @@ With `--extensions '["carve.tabs"]'`:
 <p><a href="#install">Install it</a></p>
 ```
 
-In `aria` mode the authored id replaces the generated panel id, and the `aria-controls` of the button names it. An empty id or one with white space leaves the generated one, since `aria-controls` could not name it. In static mode the `<section>` of the tab takes the attributes. A stylesheet that hides the unselected panels hides the target of such a link too, so a page that wants the link to open the tab selects it with its own script.
+In `aria` mode the authored id replaces the generated panel id, and the `aria-controls` of the button names it. An empty id or one with ASCII white space leaves the generated one, since `aria-controls` could not name it. In static mode the `<section>` of the tab takes the attributes. A stylesheet that hides the unselected panels hides the target of such a link too, so a page that wants the link to open the tab selects it with its own script.
 
 ### 13.6 Exactly one tab is selected, and the first mark wins
 
