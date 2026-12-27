@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { fix } from '../docs/.vitepress/engine.js'
 import { countFixable, fixEvery, fixOne, lintFindings } from '../docs/.vitepress/theme/editor/lint-findings.ts'
 
 const keepCase = { headingIds: 'keep-case' }
@@ -85,4 +86,26 @@ test('a heading that holds nothing but its closing run offers no fix', () => {
     assert.equal(countFixable(heading, keepCase, found), 0)
   }
   assert.deepEqual(lintFindings('= a ##\n\n= # ##\n', keepCase).map(({ fixable }) => fixable), [true, true])
+})
+
+test('many findings are judged like single ones', () => {
+  const fences = ['```js showLineNumbers\nx\n```\n', '```qr wifi\nx\n```\n', '- ```js {1,3}\n  x\n  ```\n', '{.a}\n```js {2}\nx\n```\n']
+  const headings = [0, 1, 2, 3, 4, 5].flatMap((n) => [`= Alpha${n} {{ $ver }}\n`, `= Alpha${n} Beta {{ $ver }}\n`, '= {{ $ver }}\n', `> = Gamma${n} {{ $ver }}\n`])
+  const source = `{$ver}: Beta\n\n${[...headings, ...Array(6).fill(fences).flat()].join('\n')}`
+  const numbered = '\n= Alpha0 {{ $ver }}-2\n\n= Alpha0 Beta-2 Beta\n'
+  for (const document of [source, source + numbered, `${source}\n[x](#Missing)\n`]) {
+    const found = lintFindings(document, keepCase)
+    assert.ok(found.length > 40)
+    assert.deepEqual(found.map(({ fixable }) => fixable), found.map((finding) => fixOne(document, finding) !== null))
+  }
+})
+
+test('many fences or headings do not cost a parse each', () => {
+  const time = (run) => Math.min(...[1, 2].map(() => { const start = performance.now(); run(); return performance.now() - start }))
+  for (const block of [() => '```js showLineNumbers\nx\n```\n', (n) => `= Alpha${n} {{ $ver }}\n`]) {
+    const source = `{$ver}: Beta\n\n${Array.from({ length: 500 }, (_, n) => block(n)).join('\n')}`
+    const batch = time(() => fix(source, keepCase))
+    const findings = time(() => lintFindings(source, keepCase))
+    assert.ok(findings < batch * 12, `${findings} ms for the findings, ${batch} ms for fix()`)
+  }
 })
