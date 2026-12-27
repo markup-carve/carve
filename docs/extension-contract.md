@@ -49,6 +49,7 @@ These are the standard extensions in the catalog. "Claims" is the core node the 
 | `carve.wiki` | inline `:wiki[...]` | site-internal page links (section 12) |
 | `carve.headingReference` | transform | a class on links a heading resolves (section 12) |
 | `carve.fencedRender.*` | fences `mermaid`, `d2`, `dot`, `graphviz`, `plantuml`, `puml`, `wavedrom`, `abc`, `chart`, `vega-lite` | client-rendered diagrams (section 14) |
+| `carve.tableChart` | transform | a chart above a pipe table with `chart=bar`, `line` or `pie` (section 14) |
 | `carve.mathBlock` | fence `math` | display math (section 14) |
 | `carve.imgFence.img`, `carve.imgFence.image` | fences `img`, `image` | sanitized SVG as an `<img>` (section 14) |
 | `carve.colorSwatch` | inline `:color[...]` | a color chip (section 14) |
@@ -286,6 +287,7 @@ Failures stay inside the engine:
 | the nodes a transform builds are claimed 32 times in a row, each in the result of the one before | the claimed core node of the source | `extension-transform-failed` |
 | a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` |
 | no renderer matches the name and version in the selected mode | the fallback | `extension-fallback-rendered` |
+| `carve.tableChart` cannot draw a table | the table | `extension-fallback-rendered`, with the reason (section 14) |
 | a transform returns a node that does not validate | the claimed core node | `extension-fallback-rendered`, with the message `Invalid transform of NAME; the core source node was retained` |
 
 "Unresolved" means that references, footnote references and cross-references inside that fallback render as plain text and its headings get no generated id, because resolution already visited the slots instead.
@@ -1518,6 +1520,56 @@ With `--extensions '["carve.fencedRender.d2","carve.fencedRender.chart"]'`:
 ```
 
 Carve writes only the marker element; loading the client library is the host's job. An authored `role`, `aria-label` or `aria-labelledby` replaces the generated one. A sanitizer that runs after Carve usually removes `<script>` elements; a host that sanitizes either allows `<script type="application/json">` or registers the language with `fencedRender({ language: 'chart', contentMode: 'text' })` so the configuration travels as escaped text in a `<pre>`. Any other client-rendered language needs only a new `fencedRender` instance with its fence word.
+
+### Charts from tables
+
+New in 0.2.4. `carve.tableChart` draws a chart from a pipe table with the attribute `chart=bar`, `chart=line` or `chart=pie`. The numbers stand in the document once: the first column gives the labels, and each further column is one data series named by its header cell. It is a document transform, so a table without the attribute does not change.
+
+```crv
+{#sales chart=bar}
+|= Quarter |= North |= South |
+| Q1 | 120 | 98 |
+| Q2 | 135 | 104 |
+^ Sales by region
+```
+
+With `--extensions '["carve.tableChart"]'`:
+
+```html
+<figure id="sales" class="chart-figure">
+  <figcaption>Sales by region</figcaption>
+  <div class="chart" role="img" aria-label="Sales by region"><script type="application/json">{"type":"bar","data":{"labels":["Q1","Q2"],"datasets":[{"label":"North","data":[120,135]},{"label":"South","data":[98,104]}]}}</script></div>
+  <table chart="bar">
+    <thead>
+      <tr><th scope="col">Quarter</th><th scope="col">North</th><th scope="col">South</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Q1</td><td>120</td><td>98</td></tr>
+      <tr><td>Q2</td><td>135</td><td>104</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+The marker element is that of the `chart` fence, so a page that already loads Chart.js for the fence draws it too. The table stays below the chart as the readable form of the data. The figure takes the id, the language, the direction and the caption with its number, so a link such as `[sales](#sales)` still works, and the caption names the chart for a screen reader. Without the extension, and in every export, the document holds the plain table.
+
+A data cell holds a plain number: `1200`, `-3` or `4.5`. `1,200`, `12 %`, an empty cell and any markup are refused, since `1,200` means different values in different countries. A table that cannot be drawn stays a table and gets one `extension-fallback-rendered` warning with the reason. That is also the case for:
+
+- a merged cell or a row of another length;
+- a label or a series name without text;
+- a missing or a second header row, no data column or no data row;
+- a second data column in a pie chart;
+- a chart type other than the three.
+
+A table that is a panel of a figure group, whose letter belongs to the table, or that stands inside another chart table is never drawn and gives no warning. The rows of a table foot, such as a total, are not drawn.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `table` | `visible` | `details` puts the table in a collapsed `<details>`, which static mode writes open |
+| `summary` | `Data table` | the text of its `<summary>` |
+| `build` | none | a function from the Chart.js JSON to HTML, for static mode (section 2.5) |
+
+These are library options; the command line sets none of them. In static mode without a build function the output is the plain table with its caption.
 
 ### MathBlock
 

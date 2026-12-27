@@ -714,6 +714,24 @@
       "slotOrder": []
     },
     {
+      "name": "carve.tableChart",
+      "version": "1",
+      "transform": true,
+      "props": {},
+      "slots": {
+        "table": {
+          "kind": "block"
+        }
+      },
+      "clauses": [
+        "C2-X-072",
+        "C2-X-091"
+      ],
+      "slotOrder": [
+        "table"
+      ]
+    },
+    {
       "name": "carve.tabs",
       "version": "1",
       "ids": true,

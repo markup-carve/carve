@@ -654,7 +654,16 @@ flowchart LR
 ```
 :::
 
-Diagram extensions are off by default; without them the fence is a code block. See [Diagrams and Charts](./diagrams).
+With the table chart extension of Carve 0.2.4, `chart=bar`, `line` or `pie` on a table draws a chart from its numbers:
+
+```crv
+{chart=bar}
+|= Quarter |= Sales |
+| Q1 | 120 |
+| Q2 | 135 |
+```
+
+Diagram extensions are off by default; without them the fence is a code block and the table stays a table. See [Diagrams and Charts](./diagrams).
 
 ## Next
 

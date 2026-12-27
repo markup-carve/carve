@@ -85,6 +85,7 @@ const EXCLUDED = {
   colorSwatch: 'needs :color[…] markers, nothing to show zero-config',
   headingNumbers: 'needs section-numbering config / overlaps core heading numbering',
   codeCallouts: 'needs <n> markers inside a fenced code block plus a bound list, nothing to show zero-config',
+  tableChart: 'needs a table with a chart attribute and Chart.js on the page, nothing to show zero-config',
   imgFence: 'needs an ```img``` fence with an SVG body to show anything zero-config; js-first extension (spec/docs deferred)',
   // Classified AHEAD of the pin: carve-js main exports semanticSpan, 0.1.3
   // does not. Without this entry the guard fires the moment the pin moves.

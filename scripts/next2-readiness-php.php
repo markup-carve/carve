@@ -89,6 +89,7 @@ function optionsOf(array $case): array
         'carve.listTable' => static fn () => Extension\ListTable::bundle(),
         'carve.semanticSpan' => static fn () => Extension\SemanticSpan::bundle(),
         'carve.codeCallouts' => static fn () => Extension\CodeCallouts::bundle(),
+        'carve.tableChart' => static fn () => Extension\TableChart::bundle(),
         'carve.fencedRender.d2' => static fn () => Extension\FencedRender::d2(),
         'carve.fencedRender.graphviz' => static fn () => Extension\FencedRender::graphviz(),
         'carve.fencedRender.dot' => static fn () => Extension\FencedRender::graphviz(),

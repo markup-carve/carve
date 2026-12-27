@@ -2117,6 +2117,17 @@
       "slotOrder": [],
       "slots": {}
     },
+    "carve.tableChart": {
+      "version": "1",
+      "slotOrder": [
+        "table"
+      ],
+      "slots": {
+        "table": {
+          "kind": "block"
+        }
+      }
+    },
     "carve.tabs": {
       "version": "1",
       "slotOrder": [

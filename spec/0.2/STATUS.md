@@ -4,6 +4,8 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 5-6 December 2026, maintainer, [carve#7679](https://github.com/markup-carve/carve/issues/7679).** A narrow column-0 plus form attaches the next block to a list item or quote. C2-B-240 to C2-B-253 define the reading and its plus-free equivalent. C2-W-161 to C2-W-163 define writer escapes, lint and fix; C2-L-025, C2-L-028 and C2-L-052 keep authored positions and layout. The 0.1 upgrade rewrites remain in force.
 
+**Ruling of 27 December 2026, maintainer, [carve#8915](https://github.com/markup-carve/carve/issues/8915).** An optional standard extension, `carve.tableChart`, draws a chart from a pipe table with the attribute `chart` (C2-X-091). It is off by default and needs no new syntax. A table that it cannot draw stays a table and gets a report, and no value is guessed.
+
 **Ruling of 27 December 2026, maintainer, [carve#8904](https://github.com/markup-carve/carve/issues/8904).** A run that stops with status 2 does not write its partial product over an input that it did not convert (C2-T-053, CC-9460 to CC-9464). The same holds for an input that is refused with status 1, such as one with a loss under `--strict-losses`. Any other output still gets the products of the files that have one.
 
 **Ruling of 23 December 2026, [carve#8586](https://github.com/markup-carve/carve/issues/8586).** A task box that starts the line below a marker-line plus is the box of the item, as on the merged line (C2-B-046, C2-B-245). No clause changes; EQ-85 to EQ-87 pin it.
@@ -1789,3 +1791,6 @@ For [#8883](https://github.com/markup-carve/carve/issues/8883), carve-js `eabf21
 ## Engine gaps for the reports of joined code spans
 
 Clause cases CC-9435 to CC-9438 come from [#8861](https://github.com/markup-carve/carve/issues/8861). carve-js `c9e588dc` writes the source of all four, but reports too much in two: the div around the title in CC-9435 and the first of the two joined spans in CC-9438 ([carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8106490224)). carve-php `baed68a4` and carve-rs `f2b113b7` pass all four.
+## Engine gaps for charts from tables
+
+The extension cases EXT-188 to EXT-206 come from [#8915](https://github.com/markup-carve/carve/issues/8915) and check `carve.tableChart` (C2-X-091). No engine at the baseline heads has the extension.

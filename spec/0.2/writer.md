@@ -1562,7 +1562,7 @@ A glued attribute run is no finding: glued blocks merge (C2-B-093), `fmt` writes
 | `image-src-unknown` | render-loss | warning | an image with neither `src` nor `key`, written with an empty destination (C2-W-011) |
 | `migration-loss` | render-loss | warning | a stored fact other than spelling that AST migration could not preserve (C2-A-180) |
 | `writer-refused` | render-loss | warning | the writer reached a repeated repair state or its repair limit (C2-W-133) |
-| `extension-fallback-rendered` | render-loss | warning | an extension node written through its fallback because no renderer matches it in the selected channel, whether or not its definition is registered (C2-X-035, C2-X-004, C2-H-076) |
+| `extension-fallback-rendered` | render-loss | warning | an extension node written through its fallback because no renderer matches it in the selected channel, whether or not its definition is registered (C2-X-035, C2-X-004, C2-H-076); also an extension node whose transform returned an invalid result, so the core source node was retained; also a table that `carve.tableChart` cannot draw and writes as the core does, at the cell, row or table that prevents the chart (C2-X-091) |
 | `extension-transform-failed` | render-loss | warning | a claim source could not be prepared, a host transform threw or the claims in its result reached the limit of C2-X-089, and the core node was retained (C2-X-050, C2-X-051, C2-X-089) |
 | `extension-renderer-failed` | render-loss | warning | a host renderer threw or returned output that failed the check of C2-X-084 (C2-X-050) |
 | `profile-construct-degraded` | render-loss | warning | a construct outside the active `profile` (C2-H-129) |

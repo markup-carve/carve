@@ -4043,6 +4043,483 @@
       "expected": {
         "html": "<p>y <span id=\"idx-k2-1\" class=\"index-term\"></span></p>\n<div class=\"index\">\n  <ul class=\"index\">\n    <li>k2 <a href=\"#idx-k2-1\" class=\"index-backref\" aria-label=\"Back to k2\">↩</a></li>\n  </ul>\n</div>"
       }
+    },
+    {
+      "id": "EXT-188",
+      "extension": "carve.tableChart",
+      "summary": "a bar chart above its table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{#sales chart=bar}\n|= Quarter |= North |= South |\n| Q1 | 120 | 98 |\n| Q2 | 135 | 104 |\n^ Sales by region\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure id=\"sales\" class=\"chart-figure\">\n  <figcaption>Sales by region</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Sales by region\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"Q1\",\"Q2\"],\"datasets\":[{\"label\":\"North\",\"data\":[120,135]},{\"label\":\"South\",\"data\":[98,104]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">Quarter</th><th scope=\"col\">North</th><th scope=\"col\">South</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Q1</td><td>120</td><td>98</td></tr>\n      <tr><td>Q2</td><td>135</td><td>104</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-189",
+      "extension": "carve.tableChart",
+      "summary": "a line chart without a caption keeps the digits as written",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=line}\n|= t |= v |\n| a | -3 |\n| b | 4.50 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"line\",\"data\":{\"labels\":[\"a\",\"b\"],\"datasets\":[{\"label\":\"v\",\"data\":[-3,4.50]}]}}</script></div>\n  <table chart=\"line\">\n    <thead>\n      <tr><th scope=\"col\">t</th><th scope=\"col\">v</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>a</td><td>-3</td></tr>\n      <tr><td>b</td><td>4.50</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-190",
+      "extension": "carve.tableChart",
+      "summary": "a pie chart takes one data column",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=pie}\n|= Part |= Share |\n| A | 60 |\n| B | 40 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"pie\",\"data\":{\"labels\":[\"A\",\"B\"],\"datasets\":[{\"label\":\"Share\",\"data\":[60,40]}]}}</script></div>\n  <table chart=\"pie\">\n    <thead>\n      <tr><th scope=\"col\">Part</th><th scope=\"col\">Share</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>A</td><td>60</td></tr>\n      <tr><td>B</td><td>40</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-191",
+      "extension": "carve.tableChart",
+      "summary": "a numbered caption, a reference to it and the attributes of the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "See </#t>.\n\n{#t .wide chart=bar lang=de}\n|= a |= b |\n| x | 1 |\n^ Table #: Parts /here/\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>See <a href=\"#t\">Table 1</a>.</p>\n<figure id=\"t\" class=\"chart-figure\" lang=\"de\">\n  <figcaption>Table 1: Parts <em>here</em></figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Table 1: Parts here\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n  <table class=\"wide\" chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-192",
+      "extension": "carve.tableChart",
+      "summary": "in a list item and a block quote",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "- item\n\n  {chart=bar}\n  |= a |= b |\n  | x | 1 |\n\n> {chart=bar}\n> |= a |= b |\n> | x | 1 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<ul>\n  <li>item\n    <figure class=\"chart-figure\">\n      <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n      <table chart=\"bar\">\n        <thead>\n          <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>x</td><td>1</td></tr>\n        </tbody>\n      </table>\n    </figure>\n  </li>\n</ul>\n<blockquote>\n  <figure class=\"chart-figure\">\n    <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n    <table chart=\"bar\">\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</blockquote>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-193",
+      "extension": "carve.tableChart",
+      "summary": "escaped user text",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n|= a |= </script> \"q\" |\n| `<!--` \\\\ é | 1 |\n^ A \"b\" <c>\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure class=\"chart-figure\">\n  <figcaption>A “b” &lt;c&gt;</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"A “b” &lt;c&gt;\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"<\\u0021-- \\\\ é\"],\"datasets\":[{\"label\":\"<\\/script> “q”\",\"data\":[1]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">&lt;/script&gt; “q”</th></tr>\n    </thead>\n    <tbody>\n      <tr><td><code>&lt;!--</code> \\ é</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-194",
+      "extension": "carve.tableChart",
+      "summary": "a data cell that is no number keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n|= a |= b |\n| x | 1,200 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td>1,200</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-195",
+      "extension": "carve.tableChart",
+      "summary": "an empty data cell keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n|= a |= b |= c |\n| x | 1 |  |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th><th scope=\"col\">c</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td>1</td><td></td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-196",
+      "extension": "carve.tableChart",
+      "summary": "a merged cell keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n|= a |= b |= c |\n| x | 7 | < |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th><th scope=\"col\">c</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td colspan=\"2\">7</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-197",
+      "extension": "carve.tableChart",
+      "summary": "a table without a header row stays a table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n| x | 1 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <tbody>\n    <tr><td>x</td><td>1</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-198",
+      "extension": "carve.tableChart",
+      "summary": "a second data column of a pie chart keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=pie}\n|= a |= b |= c |\n| x | 1 | 2 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"pie\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th><th scope=\"col\">c</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td>1</td><td>2</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-199",
+      "extension": "carve.tableChart",
+      "summary": "an unknown chart type keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=radar}\n|= a |= b |\n| x | 1 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"radar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td>1</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-200",
+      "extension": "carve.tableChart",
+      "summary": "a label without text keeps the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar}\n|= a |= b |\n| :ny: | 1 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>:ny:</td><td>1</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-201",
+      "extension": "carve.tableChart",
+      "summary": "a table in a note without a use is not reported",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "Text\n\n[^n]: Note\n\n  {chart=bar}\n  |= a |= b |\n  | x | no |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<p>Text</p>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-202",
+      "extension": "carve.tableChart",
+      "summary": "a panel of a figure group stays a table without a report",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "::: figure\n{#p chart=bar}\n|= a |= b |\n| x | 1 |\n^ (a) P\n\n{chart=bar}\n|= a |= b |\n| x | 2 |\n^ (b) Q\n:::\n^ Figure #: G\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <table id=\"p\" chart=\"bar\">\n      <caption>(a) P</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <table chart=\"bar\">\n      <caption>(b) Q</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>2</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figcaption>Figure 1: G</figcaption>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-203",
+      "extension": "carve.tableChart",
+      "summary": "the value of a snippet use is a number",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{$n}: 5\n\n{chart=bar}\n|= a |= b |\n| x | {{ $n }} |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[5]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>5</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-204",
+      "extension": "carve.tableChart",
+      "summary": "a refused table in a block quote and a list item is written as the core writes it",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "> {chart=bar}\n> |= a |= b |\n> | x | no |\n\n- a\n\n  {chart=bar}\n  |= a |= b |\n  | y | no |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<blockquote>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>no</td></tr>\n    </tbody>\n  </table>\n</blockquote>\n<ul>\n  <li>a\n    <table chart=\"bar\">\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>y</td><td>no</td></tr>\n      </tbody>\n    </table>\n  </li>\n</ul>",
+        "diagnostics": [
+          "extension-fallback-rendered",
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-205",
+      "extension": "carve.tableChart",
+      "summary": "a header row in the body counts as a second header row",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{chart=bar body-rows=0 body-header-rows=1}\n|= a |= b |\n| x | 1 |\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        }
+      },
+      "expected": {
+        "html": "<table chart=\"bar\">\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">x</th><th scope=\"row\">1</th></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
+    },
+    {
+      "id": "EXT-206",
+      "extension": "carve.tableChart",
+      "summary": "static mode without a build function writes the table",
+      "clauses": [
+        "C2-X-091"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "{#s chart=bar}\n|= a |= b |\n| x | 1 |\n^ T\n",
+      "options": {
+        "extensions": [
+          "carve.tableChart"
+        ],
+        "renderers": {
+          "carve.tableChart": "standard"
+        },
+        "mode": "static"
+      },
+      "expected": {
+        "html": "<table id=\"s\" chart=\"bar\">\n  <caption>T</caption>\n  <thead>\n    <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>x</td><td>1</td></tr>\n  </tbody>\n</table>",
+        "diagnostics": [
+          "extension-fallback-rendered"
+        ]
+      }
     }
   ]
 }
