@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T15:35:09.563Z",
+  "generatedAt": "2026-12-27T20:08:56.573Z",
   "engineHeads": {
-    "carve-js": "8322ea0a3218e257b755e3f826db655b55517458",
-    "carve-php": "8c9b213c1ff4d22dbb824f0da622a55e2e9923bc",
-    "carve-rs": "06d013aa775a7d7db5ac7b756a918035d30fd834"
+    "carve-js": "0a853986174824a41fd127ca95da1c54dd26a80b",
+    "carve-php": "3da111365bde03dc398f7e5a193fe7094e24c70f",
+    "carve-rs": "3d86bd0b0691e6d968421ab249437eac2ba87898"
   },
   "areas": [
     "render",
@@ -52,11 +52,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 621,
+        "pass": 623,
         "fail": 19,
         "unsupported": 0,
-        "total": 640,
-        "rate": 97.03
+        "total": 642,
+        "rate": 97.04
       },
       "parse": {
         "pass": 305,
@@ -94,11 +94,11 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 188,
-        "fail": 19,
+        "pass": 207,
+        "fail": 0,
         "unsupported": 0,
         "total": 207,
-        "rate": 90.82
+        "rate": 100
       },
       "catalog": {
         "pass": 185,
@@ -145,11 +145,11 @@
         "rate": 99.8
       },
       "write": {
-        "pass": 631,
+        "pass": 633,
         "fail": 9,
         "unsupported": 0,
-        "total": 640,
-        "rate": 98.59
+        "total": 642,
+        "rate": 98.6
       },
       "parse": {
         "pass": 305,
@@ -187,11 +187,11 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 188,
-        "fail": 19,
+        "pass": 207,
+        "fail": 0,
         "unsupported": 0,
         "total": 207,
-        "rate": 90.82
+        "rate": 100
       },
       "catalog": {
         "pass": 185,
@@ -232,11 +232,11 @@
         "rate": 100
       },
       "write": {
-        "pass": 629,
-        "fail": 11,
+        "pass": 633,
+        "fail": 9,
         "unsupported": 0,
-        "total": 640,
-        "rate": 98.28
+        "total": 642,
+        "rate": 98.6
       },
       "parse": {
         "pass": 305,
