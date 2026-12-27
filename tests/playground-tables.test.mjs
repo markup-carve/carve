@@ -80,6 +80,24 @@ test('a blank row pasted over the unfinished one belongs to the author', () => {
   assert.ok(isUnfinishedRow(view.state, 3))
 })
 
+test('one undo of Tab and typing leaves a blank row of the author unmarked', () => {
+  const view = editor('| hello\n|  |  ¦|')
+  nextCell(view)
+  view.dispatch({ changes: { from: view.state.selection.main.head, insert: ' ' }, userEvent: 'input.type' })
+  undo(view)
+  assert.equal(view.state.doc.toString(), '| hello\n|  |  |')
+  assert.ok(!isUnfinishedRow(view.state, 2))
+})
+
+test('an unfinished row stays one without its indentation', () => {
+  const view = editor('  | a | b¦ |')
+  nextCell(view)
+  assert.ok(view.unfinished())
+  const { from } = view.state.doc.line(2)
+  view.dispatch({ changes: { from, to: from + 2 } })
+  assert.ok(view.unfinished())
+})
+
 test('a blank row of the author is a table row', () => {
   const view = editor('| A | B |\n|   |   ¦|\n| X | Y |')
   assert.ok(!view.unfinished())

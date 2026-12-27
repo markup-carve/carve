@@ -77,32 +77,34 @@ function isBlankRow(line: string): boolean {
   return !!row && !row.tail && row.cells.every((cell) => cell.opener === '|' && cell.text === '')
 }
 
-const markUnfinishedRow = StateEffect.define<number>({ map: (at, changes) => changes.mapPos(at) })
+const markUnfinishedRow = StateEffect.define<number | null>({ map: (at, changes) => at === null ? null : changes.mapPos(at) })
+const openingPipe = (line: { from: number; text: string }): number => line.from + line.text.search(/\S|$/)
 
 /**
- * The start of the blank row that Tab added and that has no content yet. The preview
+ * The opening pipe of the blank row that Tab added and that has no content yet. The preview
  * hides it, and Enter or Tab past its last cell drops it and ends the table. A blank
  * row the author wrote is a table row like any other (C2-B-166), so it is never marked.
  */
 export const unfinishedRow = StateField.define<number | null>({
   create: () => null,
   update(value, tr) {
-    // A replaced row is the author's, unless the edit marks it again.
+    // A row whose pipe was replaced is the author's, unless the edit marks it again.
     let at = value === null ? null : tr.changes.mapPos(value, 1, MapMode.TrackAfter)
     for (const effect of tr.effects) if (effect.is(markUnfinishedRow)) at = effect.value
     if (at === null) return null
     const line = tr.newDoc.lineAt(at)
-    return line.from === at && isBlankRow(line.text) ? at : null
+    return openingPipe(line) === at && isBlankRow(line.text) ? at : null
   },
   // Undo puts the old text back as a replacement, so every edit records the mark it started from.
   provide: (field) => invertedEffects.of((tr) => {
     const before = tr.startState.field(field, false) ?? null
-    return before !== null && tr.docChanged ? [markUnfinishedRow.of(before)] : []
+    const after = tr.state.field(field, false) ?? null
+    return tr.docChanged && (before !== null || after !== null) ? [markUnfinishedRow.of(before)] : []
   }),
 })
 
 export function isUnfinishedRow(state: EditorState, lineNumber: number): boolean {
-  return state.field(unfinishedRow, false) === state.doc.line(lineNumber).from
+  return state.field(unfinishedRow, false) === openingPipe(state.doc.line(lineNumber))
 }
 
 function tableAt(doc: Text, lineNumber: number): { first: number; rows: Row[] } | null {
@@ -194,10 +196,10 @@ function cellStarts(line: string): number[] {
 
 // The table's new lines as one change. `unfinished` is the index of its unfinished row, or -1.
 function replaceTable(formatted: { from: number; to: number }, lines: string[], unfinished: number) {
-  const before = lines.slice(0, Math.max(unfinished, 0)).reduce((sum, line) => sum + line.length + 1, 0)
+  const from = lines.slice(0, Math.max(unfinished, 0)).reduce((sum, line) => sum + line.length + 1, formatted.from)
   return {
     changes: { from: formatted.from, to: formatted.to, insert: lines.join('\n') },
-    effects: unfinished < 0 ? [] : [markUnfinishedRow.of(formatted.from + before)],
+    effects: unfinished < 0 ? [] : [markUnfinishedRow.of(openingPipe({ from, text: lines[unfinished] }))],
   }
 }
 function unfinishedIndex(state: EditorState, table: { first: number; lines: string[] }): number {
@@ -220,7 +222,7 @@ function moveCell(direction: 1 | -1): Command {
       view.dispatch({
         changes: { from: end, to: here.to, insert: ' |' },
         selection: { anchor: end },
-        effects: isBlankRow(`${text} |`) ? [markUnfinishedRow.of(here.from)] : [],
+        effects: isBlankRow(`${text} |`) ? [markUnfinishedRow.of(openingPipe(here))] : [],
         userEvent: 'input',
       })
     }
