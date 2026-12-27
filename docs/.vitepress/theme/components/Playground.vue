@@ -15,7 +15,7 @@ import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
 import { createDraftStore } from '../../playground-draft.js'
 import { render, parse, format, encodeTree, VERSION } from '../../engine.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
-import { fixEvery, fixOne, lintFindings, type Finding } from '../editor/lint-findings'
+import { countFixable, fixEvery, fixOne, lintFindings, type Finding } from '../editor/lint-findings'
 import { isDiffPre } from '../../diff-fences.js'
 import { keepBlockAttributes } from '../../block-attributes.js'
 // @ts-expect-error - local ESM helper without TS resolution context
@@ -542,7 +542,7 @@ const lintResult = computed<{ findings: Finding[]; error: string | null }>(() =>
   try { return { findings: lintFindings(source.value, lintOptions.value), error: null } }
   catch (error) { return { findings: [], error: error instanceof Error ? error.message : String(error) } }
 })
-const fixableCount = computed(() => lintResult.value.findings.filter(f => f.fixable).length)
+const fixableCount = computed(() => countFixable(source.value, lintOptions.value, lintResult.value.findings))
 const findingsJson = computed(() => lintResult.value.error ?? JSON.stringify(lintResult.value.findings.map(f => f.diagnostic), null, 2))
 const lintNote = ref('')
 function selectFinding(finding: Finding): void {
@@ -1469,7 +1469,7 @@ void mermaidInit
                   <span class="pg-lint-pos">{{ finding.line }}:{{ finding.column }}</span>
                 </button>
                 <button
-                  v-if="finding.fixableAlone"
+                  v-if="finding.fixable"
                   class="pg-btn pg-btn-small"
                   type="button"
                   :aria-label="`Fix ${finding.diagnostic.code} at ${finding.line}:${finding.column}`"

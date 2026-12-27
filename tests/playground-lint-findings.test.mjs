@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { fixEvery, fixOne, lintFindings } from '../docs/.vitepress/theme/editor/lint-findings.ts'
+import { countFixable, fixEvery, fixOne, lintFindings } from '../docs/.vitepress/theme/editor/lint-findings.ts'
 
 const keepCase = { headingIds: 'keep-case' }
 
@@ -22,7 +22,7 @@ test('the heading ID option of the preview decides which fragments exist', () =>
 test('line options of a code fence have a fix, other text after the language has none', () => {
   const source = ['js showLineNumbers', 'qr wifi', 'c# showLineNumbers', 'sh npm run lint --fix', 'js showLineNumbers'].map(opener => '```' + opener + '\nx\n```\n').join('\n')
   const found = lintFindings(source, keepCase).filter(({ diagnostic }) => diagnostic.code === 'fence-title-syntax')
-  assert.deepEqual(found.map(({ fixableAlone }) => fixableAlone), [true, false, false, false, true])
+  assert.deepEqual(found.map(({ fixable }) => fixable), [true, false, false, false, true])
   assert.deepEqual(found.map((finding) => fixOne(source, finding) !== null), [true, false, false, false, true])
 })
 
@@ -36,10 +36,11 @@ test('a fence in a container or below attributes is judged like the engine does'
 
 test('a heading ID is fixed in the mode of the option', () => {
   const source = '{$ver}: Beta\n\n= Alpha {{ $ver }}\n'
-  assert.deepEqual(lintFindings(source, keepCase).map(({ fixableAlone }) => fixableAlone), [true])
+  assert.deepEqual(lintFindings(source, keepCase).map(({ fixable }) => fixable), [true])
   assert.ok(fixEvery(source, keepCase).text.includes('{#Alpha}'))
   const lower = { headingIds: 'lower' }
-  assert.deepEqual(lintFindings(source, lower).map(({ fixable, fixableAlone }) => [fixable, fixableAlone]), [[true, false]])
+  assert.deepEqual(lintFindings(source, lower).map(({ fixable }) => fixable), [false])
+  assert.equal(countFixable(source, lower, lintFindings(source, lower)), 1)
   assert.ok(fixEvery(source, lower).text.includes('{#alpha}'))
 })
 
@@ -48,10 +49,26 @@ test('a heading without a safe ID offers no fix', () => {
     const source = `{$ver}: Beta\n\n${heading}\n`
     for (const headingIds of ['keep-case', 'lower']) {
       const found = lintFindings(source, { headingIds })
-      assert.deepEqual(found.map(({ diagnostic, fixable, fixableAlone }) => [diagnostic.code, fixable, fixableAlone]), [['snippet-in-heading-id', false, false]], source)
+      assert.deepEqual(found.map(({ diagnostic, fixable }) => [diagnostic.code, fixable]), [['snippet-in-heading-id', false]], source)
+      assert.equal(countFixable(source, { headingIds }, found), 0, source)
       assert.equal(fixEvery(source, { headingIds }).text, source)
     }
   }
+})
+
+test('Fix all counts a heading that only the mode of the option can fix', () => {
+  const lower = { headingIds: 'lower' }
+  const source = '{$ver}: Beta\n\n= Alpha {{ $ver }}\n\n= {{ $ver }}\n\n= Other\n\n[Go](#other) **b**\n'
+  assert.equal(countFixable(source, lower, lintFindings(source, lower)), 2)
+  assert.equal(fixEvery(source, lower).remaining, 1)
+})
+
+test('a heading whose ID is free only after another fix has no fix of its own', () => {
+  const source = '{$ver}: Beta\n\n= Alpha {{ $ver }}\n\n= Alpha Beta {{ $ver }}\n'
+  const found = lintFindings(source, keepCase)
+  assert.deepEqual(found.map((finding) => [finding.fixable, fixOne(source, finding) !== null]), [[true, true], [false, false]])
+  assert.equal(countFixable(source, keepCase, found), 2)
+  assert.equal(fixEvery(source, keepCase).remaining, 0)
 })
 
 test('one fix and all fixes rewrite the source', () => {
