@@ -1,31 +1,84 @@
-// The findings the Lint tab lists. Except for fences and heading IDs, a fix is only looked up when it is asked for:
-// fixEdits parses the document again for each finding.
-import { fix, fixEdits, fixableRules, lint } from '../../engine.js'
+// The findings the Lint tab lists. fixEdits parses the document again for each finding, so many findings are answered
+// from one run of fix(), and other rules are only looked up when a fix is asked for.
+import { fix, fixEdits, fixableRules, lint, parse, render } from '../../engine.js'
 import { applyByteEdits, byteToUtf16, lineAndColumn, type ByteEdit } from './offsets.ts'
 
 export type LintOptions = { headingIds: string }
-export type LintDiagnostic = { code: string; severity: string; message: string; range: { startOffset: number; endOffset: number } }
+export type LintDiagnostic = { code: string; severity: string; message: string; path?: string; range: { startOffset: number; endOffset: number } }
 export type Finding = { diagnostic: LintDiagnostic; from: number; to: number; line: number; column: number; fixable: boolean }
 
+const FENCE = 'fence-title-syntax'
 const HEADING = 'snippet-in-heading-id'
-// Only some findings of these rules have a fix, and only the engine knows which. fixableRules leaves out the first.
-const LOOKED_UP = ['fence-title-syntax', HEADING]
-const isFixable = (source: string, diagnostic: LintDiagnostic, from: number, options: LintOptions): boolean => {
-  // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
-  if (diagnostic.code === HEADING && options.headingIds !== 'keep-case') return false
-  // Without its closing run, a heading line that holds nothing else is no heading, and the engine gives no edits.
-  if (diagnostic.code === 'heading-closing-hashes' && /[=#][ \t]+$/.test(source.slice(source.lastIndexOf('\n', from - 1) + 1, from))) return findingEdits(source, diagnostic).length > 0
-  return LOOKED_UP.includes(diagnostic.code) ? findingEdits(source, diagnostic).length > 0 : (fixableRules as readonly string[]).includes(diagnostic.code)
-}
+// Below this many findings, asking for each one is cheaper than fix() with its several passes.
+const BATCH_FROM = 20
 
 export function lintFindings(source: string, options: LintOptions): Finding[] {
   const toUtf16 = byteToUtf16(source)
   const position = lineAndColumn(source)
-  return (lint(source, options) as LintDiagnostic[]).map((diagnostic) => {
+  const diagnostics = lint(source, options) as LintDiagnostic[]
+  const isFixable = fixableTest(source, diagnostics, options)
+  return diagnostics.map((diagnostic) => {
     const from = toUtf16(diagnostic.range.startOffset)
     const to = Math.max(from, toUtf16(diagnostic.range.endOffset))
-    return { diagnostic, from, to, ...position(from), fixable: isFixable(source, diagnostic, from, options) }
+    return { diagnostic, from, to, ...position(from), fixable: isFixable(diagnostic, from) }
   })
+}
+
+/** Tells for each finding whether fixOne changes the text. */
+function fixableTest(source: string, diagnostics: LintDiagnostic[], options: LintOptions): (diagnostic: LintDiagnostic, from: number) => boolean {
+  const lookUp = (diagnostic: LintDiagnostic): boolean => findingEdits(source, diagnostic).length > 0
+  const many = (code: string): LintDiagnostic[] => {
+    const found = diagnostics.filter((diagnostic) => diagnostic.code === code)
+    return found.length < BATCH_FROM ? [] : found
+  }
+  const fences = many(FENCE)
+  const fixedFences = fences.length ? batchFixed(source, FENCE, fences, options).fixed : null
+  // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
+  const headings = options.headingIds === 'keep-case' ? many(HEADING) : []
+  const fixedHeadings = headings.length ? headingsWithOwnFix(source, headings, options, lookUp) : null
+  return (diagnostic, from) => {
+    if (diagnostic.code === FENCE) return fixedFences?.has(diagnostic) || lookUp(diagnostic)
+    if (diagnostic.code === HEADING) return options.headingIds === 'keep-case' && (fixedHeadings?.has(diagnostic) ?? lookUp(diagnostic))
+    // Without its closing run, a heading line that holds nothing else is no heading, and the engine gives no edits.
+    if (diagnostic.code === 'heading-closing-hashes' && /[=#][ \t]+$/.test(source.slice(source.lastIndexOf('\n', from - 1) + 1, from))) return lookUp(diagnostic)
+    return (fixableRules as readonly string[]).includes(diagnostic.code)
+  }
+}
+
+/** The findings of one rule that fix() fixes. A fix keeps the tree path of a fence or heading. */
+function batchFixed(source: string, code: string, found: LintDiagnostic[], options: LintOptions): { output: string; fixed: Set<LintDiagnostic> } {
+  try {
+    const rules = Object.fromEntries(fixableRules.filter((rule) => rule !== code).map((rule) => [rule, 'off' as const]))
+    const output = fix(source, { ...options, rules }).output as string
+    if (output === source) return { output, fixed: new Set() }
+    const left = new Set((lint(output, options) as LintDiagnostic[]).filter((diagnostic) => diagnostic.code === code).map(({ path }) => path))
+    return { output, fixed: new Set(found.filter(({ path }) => path !== undefined && !left.has(path))) }
+  } catch { return { output: source, fixed: new Set() } }
+}
+
+/** fix() runs several passes, so it also fixes headings whose ID only an earlier pass set free; those are looked up. */
+function headingsWithOwnFix(source: string, found: LintDiagnostic[], options: LintOptions, lookUp: (diagnostic: LintDiagnostic) => boolean): Set<LintDiagnostic> {
+  const { output, fixed } = batchFixed(source, HEADING, found, options)
+  if (!fixed.size) return fixed
+  const tree = parse(output, options)
+  const before = renderedIds(source, options)
+  const free = [...fixed].filter(({ path }) => {
+    const id = idAt(tree, path!)
+    return id !== undefined && !before.has(id)
+  })
+  // A link to a missing ID makes fixEdits refuse every heading, so one lookup speaks for all of them.
+  if (free.length && !lookUp(free[0])) return new Set()
+  const own = new Set(free)
+  return new Set([...fixed].filter((diagnostic) => own.has(diagnostic) || lookUp(diagnostic)))
+}
+
+function idAt(tree: unknown, path: string): string | undefined {
+  const node = path.split('/').slice(1).reduce((parent, key) => (parent as Record<string, unknown> | undefined)?.[key], tree)
+  return (node as { attrs?: { id?: string } } | undefined)?.attrs?.id
+}
+
+function renderedIds(source: string, options: LintOptions): Set<string> {
+  return new Set([...render(source, options).matchAll(/ id="([^"]+)"/g)].map((match) => match[1]))
 }
 
 /** How many findings fixEvery fixes: fix() also handles headings that have no fix of their own. */
