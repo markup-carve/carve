@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { history, undo } from '@codemirror/commands'
+import { history, redo, undo } from '@codemirror/commands'
 import { EditorState } from '@codemirror/state'
 import { formatTable, isUnfinishedRow, nextCell, unfinishedRow } from '../docs/.vitepress/theme/editor/carve-tables.ts'
 
@@ -49,6 +49,35 @@ test('undo brings the unfinished row back as unfinished', () => {
   undo(view)
   assert.equal(view.state.doc.toString(), '| a | b |\n|   |   |')
   assert.ok(isUnfinishedRow(view.state, 2))
+})
+
+test('undo and redo of a cell move or a format keep the row unfinished', () => {
+  const view = editor('| a | b¦ |')
+  nextCell(view)
+  nextCell(view)
+  undo(view)
+  assert.ok(isUnfinishedRow(view.state, 2))
+  redo(view)
+  assert.ok(isUnfinishedRow(view.state, 2))
+  view.dispatch({ changes: { from: 2, insert: 'long' } })
+  formatTable(view)
+  undo(view)
+  assert.ok(isUnfinishedRow(view.state, 2))
+})
+
+test('a blank row pasted over the unfinished one belongs to the author', () => {
+  const view = editor('| a | b¦ |')
+  nextCell(view)
+  const { from, to } = view.state.doc.line(2)
+  view.dispatch({ changes: { from, to, insert: '| | |' }, selection: { anchor: from + 4 } })
+  assert.ok(!view.unfinished())
+  nextCell(view)
+  assert.equal(view.state.doc.toString(), '| a | b |\n|   |   |\n|   |   |')
+  while (undo(view));
+  assert.equal(view.state.doc.toString(), '| a | b |')
+  while (redo(view));
+  assert.ok(!isUnfinishedRow(view.state, 2))
+  assert.ok(isUnfinishedRow(view.state, 3))
 })
 
 test('a blank row of the author is a table row', () => {

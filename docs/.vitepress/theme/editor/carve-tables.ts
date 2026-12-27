@@ -87,16 +87,17 @@ const markUnfinishedRow = StateEffect.define<number>({ map: (at, changes) => cha
 export const unfinishedRow = StateField.define<number | null>({
   create: () => null,
   update(value, tr) {
-    let at = value === null ? null : tr.changes.mapPos(value, 1, MapMode.TrackDel)
+    // A replaced row is the author's, unless the edit marks it again.
+    let at = value === null ? null : tr.changes.mapPos(value, 1, MapMode.TrackAfter)
     for (const effect of tr.effects) if (effect.is(markUnfinishedRow)) at = effect.value
     if (at === null) return null
     const line = tr.newDoc.lineAt(at)
     return line.from === at && isBlankRow(line.text) ? at : null
   },
-  // Undoing the edit that filled or dropped the row marks it again.
+  // Undo puts the old text back as a replacement, so every edit records the mark it started from.
   provide: (field) => invertedEffects.of((tr) => {
     const before = tr.startState.field(field, false) ?? null
-    return before !== null && tr.state.field(field, false) === null ? [markUnfinishedRow.of(before)] : []
+    return before !== null && tr.docChanged ? [markUnfinishedRow.of(before)] : []
   }),
 })
 
