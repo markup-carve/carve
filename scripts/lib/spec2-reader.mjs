@@ -10,6 +10,29 @@ import { Ajv2020 } from 'ajv/dist/2020.js'
 
 const load = (spec, name) => JSON.parse(readFileSync(join(spec, 'data', name), 'utf8'))
 
+/**
+ * The cells of a table group whose `rowspan` contradicts the rowspan marks below it (C2-A-093).
+ * Marks join by grid column (C2-B-172), which is the index in the row only while every count has
+ * its marks. A group with an imported count that has none is not judged.
+ */
+function contradictedRowspans (rows) {
+  const found = []
+  for (const [r, row] of rows.entries()) {
+    for (const [c, cell] of row.children.entries()) {
+      if (cell.span) continue
+      const wide = row.children[c + 1]?.span === 'colspan'
+      if ((cell.colspan ?? 1) > 1) {
+        for (let k = 1; k < cell.colspan; k++) if (row.children[c + k]?.span !== 'colspan') return []
+      }
+      let marks = 0
+      while (!wide && rows[r + 1 + marks]?.children[c]?.span === 'rowspan') marks++
+      if (!marks && (cell.rowspan ?? 1) > 1) return []
+      if (marks && cell.rowspan !== undefined && cell.rowspan !== marks + 1) found.push({ r, c, cell, marks })
+    }
+  }
+  return found
+}
+
 export function readerChecks (spec) {
   const schema = load(spec, 'ast-schema.json')
   const NODE_TYPES = new Set(Object.keys(schema.$defs))
@@ -142,13 +165,16 @@ export function readerChecks (spec) {
           || groups.filter(g => g === 'table_head').length > 1 || groups.filter(g => g === 'table_foot').length > 1) {
           add(path, 'C2-A-086', `table groups in the order ${groups.join(', ')}`)
         }
-        // C2-A-093: a rowspan does not reach past the last row of its group.
+        // C2-A-093: a rowspan does not reach past the last row of its group and agrees with the marks below its cell.
         node.children.forEach((group, g) => {
           if (group.type === 'comment') return
-          const rows = group.children.filter(row => row.type === 'table_row')
-          rows.forEach((row, r) => row.children.forEach((cell, c) => {
-            if ((cell.rowspan ?? 1) > rows.length - r) add(`${path}/children/${g}/children/${group.children.indexOf(row)}/children/${c}`, 'C2-A-093', 'a rowspan that reaches past its group')
+          const rows = [...group.children.entries()].filter(([, row]) => row.type === 'table_row')
+          rows.forEach(([at, row], r) => row.children.forEach((cell, c) => {
+            if ((cell.rowspan ?? 1) > rows.length - r) add(`${path}/children/${g}/children/${at}/children/${c}`, 'C2-A-093', 'a rowspan that reaches past its group')
           }))
+          for (const { r, c, cell, marks } of contradictedRowspans(rows.map(([, row]) => row))) {
+            add(`${path}/children/${g}/children/${rows[r][0]}/children/${c}`, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
+          }
         })
       }
       if (type === 'table_row') {
