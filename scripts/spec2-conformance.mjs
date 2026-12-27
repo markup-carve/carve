@@ -432,7 +432,9 @@ const ROOT_CLAUSES = new Set(['C2-A-029', 'C2-A-123', 'C2-A-131'])
 function expectedTreeProblems(entry) {
   if (entry.kind === 'view') return []
   const { children, tree } = entry.expected
-  const checks = { annotations: entry.annotations, registered: entry.options.extensions }
+  // A sidecar the schema refuses is reported with the other inputs of the case.
+  const annotations = entry.annotations && validateAnnotations(entry.annotations) ? entry.annotations : undefined
+  const checks = { annotations, registered: entry.options.extensions }
   const document = { type: 'document', astVersion: '3.0', children }
   // The schema takes an envelope as well, but a decode returns its document (C2-A-013).
   if (tree && tree.type !== 'document') return ['the expected tree is no document (C2-A-013)']

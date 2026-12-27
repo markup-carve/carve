@@ -11,36 +11,26 @@ import { Ajv2020 } from 'ajv/dist/2020.js'
 const load = (spec, name) => JSON.parse(readFileSync(join(spec, 'data', name), 'utf8'))
 
 /**
- * Each cell of a table group with the number of rowspan marks joined to it. Marks join by grid
- * column (C2-B-172), which differs from the index in the row where an imported span has a count
- * and no marks (C2-A-093, C2-W-145).
+ * The cells of a table group whose `rowspan` contradicts the rowspan marks below it (C2-A-093).
+ * Marks join by grid column (C2-B-172), which is the index in the row only while every count has
+ * its marks. A group with an imported count that has none is not judged.
  */
-function rowspanMarks (rows) {
-  const cells = []
-  let above = []
-  rows.forEach((row, r) => {
-    // The cells that cover this row by their count, or that a mark in this row would continue.
-    above = above.filter(span => span.row + Math.max(span.cell.rowspan ?? 1, span.marks + 1) > r || span.row + span.marks === r - 1)
-    const placed = []
-    let column = 0
-    let owed = 0 // columns of a colspan that no mark cell has taken yet
-    row.children.forEach((cell, c) => {
-      if (cell.span === 'colspan' && owed) { owed--; column++; return }
-      column += owed
-      owed = 0
-      const at = () => above.find(span => span.from <= column && column < span.to)
-      const joins = span => cell.span === 'rowspan' && span.to - span.from === 1 && span.row + span.marks === r - 1
-      for (let span = at(); span && !joins(span) && span.row + (span.cell.rowspan ?? 1) > r; span = at()) column = span.to
-      const owner = at()
-      if (owner && joins(owner)) owner.marks++
-      else if (!cell.span) placed.push({ row: r, c, cell, marks: 0, from: column, to: column + (cell.colspan ?? 1) })
-      owed = cell.span ? 0 : (cell.colspan ?? 1) - 1
-      column++
-    })
-    above.push(...placed)
-    cells.push(...placed)
-  })
-  return cells
+function contradictedRowspans (rows) {
+  const found = []
+  for (const [r, row] of rows.entries()) {
+    for (const [c, cell] of row.children.entries()) {
+      if (cell.span) continue
+      const wide = row.children[c + 1]?.span === 'colspan'
+      if ((cell.colspan ?? 1) > 1) {
+        for (let k = 1; k < cell.colspan; k++) if (row.children[c + k]?.span !== 'colspan') return []
+      }
+      let marks = 0
+      while (!wide && rows[r + 1 + marks]?.children[c]?.span === 'rowspan') marks++
+      if (!marks && (cell.rowspan ?? 1) > 1) return []
+      if (marks && cell.rowspan !== undefined && cell.rowspan !== marks + 1) found.push({ r, c, cell, marks })
+    }
+  }
+  return found
 }
 
 export function readerChecks (spec) {
@@ -182,8 +172,8 @@ export function readerChecks (spec) {
           rows.forEach(([at, row], r) => row.children.forEach((cell, c) => {
             if ((cell.rowspan ?? 1) > rows.length - r) add(`${path}/children/${g}/children/${at}/children/${c}`, 'C2-A-093', 'a rowspan that reaches past its group')
           }))
-          for (const { row, c, cell, marks } of rowspanMarks(rows.map(([, row]) => row))) {
-            if (marks && cell.rowspan !== undefined && cell.rowspan !== marks + 1) add(`${path}/children/${g}/children/${rows[row][0]}/children/${c}`, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
+          for (const { r, c, cell, marks } of contradictedRowspans(rows.map(([, row]) => row))) {
+            add(`${path}/children/${g}/children/${rows[r][0]}/children/${c}`, 'C2-A-093', `rowspan ${cell.rowspan} against ${marks} rowspan marks`)
           }
         })
       }
