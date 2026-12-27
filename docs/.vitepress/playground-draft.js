@@ -14,6 +14,8 @@ export function createDraftStore({ storage, dropLink }) {
   return {
     linkOpened(source) { linkSource = source; opened = true },
     linkCopied(source) { linkSource = source },
+    /** The document moved on from its link: store it at once, because a reload would bring the link back. */
+    leavesLink(source) { return linkSource !== null && source !== linkSource },
     read() {
       try {
         const draft = JSON.parse(storage().getItem(DRAFT_KEY) ?? 'null')
@@ -28,7 +30,7 @@ export function createDraftStore({ storage, dropLink }) {
       if (opened && source === linkSource) return
       try { storage().setItem(DRAFT_KEY, JSON.stringify({ v: 1, source, shared })) }
       catch { return /* Storage blocked or full: the link stays the only copy. */ }
-      if (linkSource === null || source === linkSource) return
+      if (!this.leavesLink(source)) return
       linkSource = null
       opened = false
       dropLink()

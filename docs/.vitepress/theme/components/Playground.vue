@@ -110,7 +110,10 @@ function flashShareStatus(state: 'copied' | 'error', message: string): void {
 }
 const draftStore = createDraftStore({
   storage: () => localStorage,
-  dropLink: () => window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`),
+  dropLink: () => {
+    // Only a share fragment: the page may already show the address of another one.
+    if (/^#[sp]=/.test(window.location.hash)) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+  },
 })
 let draftReady = false
 let draftTimer: ReturnType<typeof setTimeout> | undefined
@@ -121,6 +124,7 @@ function writeDraft(): void {
 }
 function saveDraft(): void {
   if (!draftReady) return
+  if (draftStore.leavesLink(source.value)) { writeDraft(); return }
   clearTimeout(draftTimer)
   draftTimer = setTimeout(writeDraft, 400)
 }

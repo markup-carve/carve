@@ -18,6 +18,8 @@ test('opening a share link keeps the saved draft', () => {
   store.write('Link B', true)
   assert.deepEqual(store.read(), { source: 'Draft A', shared: false })
   assert.equal(state.links, 0)
+  assert.ok(!store.leavesLink('Link B'))
+  assert.ok(store.leavesLink('Edited C'))
 })
 
 test('an edit of a shared document becomes the draft and drops the link', () => {
@@ -26,6 +28,7 @@ test('an edit of a shared document becomes the draft and drops the link', () => 
   state.store.write('Edited C', true)
   assert.deepEqual(state.store.read(), { source: 'Edited C', shared: true })
   assert.equal(state.links, 1)
+  assert.ok(!state.store.leavesLink('Edited D'))
   // Undoing back to the shared text is one more edit of the draft.
   state.store.write('Link B', true)
   assert.equal(state.store.read().source, 'Link B')
