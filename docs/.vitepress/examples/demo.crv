@@ -118,7 +118,8 @@ Try the Format button to rewrite this document with the 0.2 writer.
 
 An inline extension names a role inside a sentence: the culprit is :spoiler[the butler].
 A registered handler hides that text; without one it degrades to its content.
-An embed such as a video is a block, so it takes the leaf form on a line of its own:
+An embed such as a video is a block, so it takes the leaf form on a line of its own.
+This playground adds the player; without a handler the line shows the video ID:
 
 ::youtube[dQw4w9WgXcQ]{title="Never gonna give you up"}
 

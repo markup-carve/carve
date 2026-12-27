@@ -19,6 +19,8 @@ import { countFixable, fixEvery, fixOne, lintFindings, type Finding } from '../e
 import { isDiffPre } from '../../diff-fences.js'
 import { keepBlockAttributes } from '../../block-attributes.js'
 // @ts-expect-error - local ESM helper without TS resolution context
+import { wireYoutubeEmbeds } from '../../video-embeds.js'
+// @ts-expect-error - local ESM helper without TS resolution context
 import { ansiToHtml } from '../../ansi-html.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { diffLines, foldDiff } from '../../line-diff.js'
@@ -979,6 +981,7 @@ function resolveImagePaths(): void {
 async function postProcessOutput(): Promise<void> {
   const generation = renderGeneration
   resolveImagePaths()
+  if (outputEl.value) wireYoutubeEmbeds(outputEl.value)
   await renderMermaid()
   await renderCharts()
   wireSpoilers()
@@ -1860,6 +1863,46 @@ textarea:focus {
   max-width: 100%;
   height: auto;
 }
+.carve-playground :deep(.video-embed) {
+  display: block;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #18181b;
+}
+.carve-playground :deep(.video-play) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+.carve-playground :deep(.video-play:hover) { background: #27272a; }
+.carve-playground :deep(.video-play:focus-visible) { outline: 3px solid var(--vp-c-brand-1); outline-offset: -3px; }
+.carve-playground :deep(.video-icon) {
+  width: 0;
+  height: 0;
+  margin-left: .4rem;
+  border: solid transparent;
+  border-width: 1.1rem 0 1.1rem 1.8rem;
+  border-left-color: currentColor;
+}
+.carve-playground :deep(.video-title) { font-weight: 600; }
+.carve-playground :deep(.video-note) { color: #d4d4d8; font-size: .85em; }
+.carve-playground :deep(.video-frame) { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 768px) {
   .pg-grid {
     grid-template-columns: 1fr;
