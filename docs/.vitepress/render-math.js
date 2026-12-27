@@ -1,6 +1,6 @@
 // Render Carve 0.2 math with KaTeX. The 0.2 renderer emits
-// `<span class="math inline">\(…\)</span>` and
-// `<span class="math display">\[…\]</span>` (TeX wrapped in MathJax/KaTeX
+// `<span class="math inline" role="math">\(…\)</span>` and
+// `<span class="math display" role="math">\[…\]</span>` (TeX wrapped in MathJax/KaTeX
 // delimiters); this renders the TeX in place. KaTeX is loaded lazily, only
 // when a page actually contains math. Shared by the Playground (per render)
 // and the site-wide theme pass (any other live-rendered Carve content).
@@ -24,10 +24,16 @@ function clean(text) {
   return out
 }
 
-/** Render every Carve `.math` span under `root` with KaTeX (idempotent). */
+/** An element the engine wrote for math, not an author's own block or span with a `math` class. */
+export function isCarveMath(element) {
+  return element.getAttribute('role') === 'math' && !element.childElementCount
+    && /^\s*(?:\\\([^]*\\\)|\\\[[^]*\\\])\s*$/.test(element.textContent ?? '')
+}
+
+/** Render every math element of Carve output under `root` with KaTeX (idempotent). */
 export async function renderMathIn(root) {
   if (typeof window === 'undefined' || !root) return
-  const spans = [...root.querySelectorAll('.math')].filter((s) => !s.dataset.katex)
+  const spans = [...root.querySelectorAll('.math')].filter((s) => !s.dataset.katex && isCarveMath(s))
   if (!spans.length) return
   const katex = await getKatex()
   for (const span of spans) {

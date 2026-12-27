@@ -742,13 +742,15 @@ async function renderMermaid(): Promise<void> {
 // --- Chart (FencedRender `chart` json preset): render via Chart.js. ---
 // The chart() preset emits a `div.chart` wrapping a
 // `script[type=application/json]` config. Read that config, swap in a
-// <canvas>, and draw it.
+// <canvas>, and draw it. Without the extension, as in this playground, the fence
+// is a plain code block, which stays where its config cannot be drawn.
 let chartSeq = 0
 async function renderCharts(): Promise<void> {
   const root = outputEl.value
   if (typeof window === 'undefined' || !root) return
   const blocks = root.querySelectorAll<HTMLElement>('div.chart')
-  if (!blocks.length) return
+  const fences = root.querySelectorAll<HTMLElement>('pre > code.language-chart')
+  if (!blocks.length && !fences.length) return
   const Chart = (await import('chart.js/auto')).default
   for (const el of Array.from(blocks)) {
     if (el.dataset.chartDone) continue
@@ -769,6 +771,25 @@ async function renderCharts(): Promise<void> {
       new Chart(canvas, config as any)
     } catch {
       // leave the empty canvas on a bad config
+    }
+  }
+  for (const code of Array.from(fences)) {
+    const pre = code.parentElement!
+    const figure = document.createElement('div')
+    figure.className = 'chart'
+    const canvas = document.createElement('canvas')
+    canvas.id = `carve-chart-${chartSeq++}`
+    figure.append(canvas)
+    try {
+      const config = JSON.parse(code.textContent ?? '')
+      // Throws for an unknown type, which the constructor may only notice later.
+      Chart.registry.getController(config.type)
+      keepBlockAttributes(pre, figure)
+      // Chart.js takes its size from the parent, so the canvas has to be in the page.
+      pre.replaceWith(figure)
+      new Chart(canvas, config)
+    } catch {
+      if (figure.isConnected) figure.replaceWith(pre)
     }
   }
 }
