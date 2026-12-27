@@ -1542,6 +1542,10 @@ CC-8990 to CC-9010 pin the ruling on [#8724](https://github.com/markup-carve/car
 
 CC-9210 to CC-9214 pin the ruling on [#8807](https://github.com/markup-carve/carve/issues/8807): a row whose continuation rows would hold more than 10,000 empty fragments writes their breaks as spaces (C2-L-035). carve-js `f8a98328`, carve-php `6978e9ba2` and carve-rs `addf05e4` write every row and differ in CC-9211 to CC-9213. CC-9215, CC-9231 to CC-9233 and CC-9249 pin [#8805](https://github.com/markup-carve/carve/issues/8805): a text that stands behind a lost blank or a lost break keeps its escapes (C2-W-088). The tickets list the engines that still differ.
 
+## Engine gaps for the limit of a supplied colspan
+
+CC-9486 to CC-9492 and CC-9494 pin the ruling on [#8944](https://github.com/markup-carve/carve/issues/8944): the writer writes at most 1,000 columns for a `colspan` that no mark cell gives and reports the lost count (C2-W-145). carve-js `856d955d` has no limit and differs in CC-9487 to CC-9489 and CC-9491, CC-9492 and CC-9494. CC-9493 pins a count of 100,000,000. It is staged in `conformance/writer-limits.json`, since an engine without the limit does not finish it. The ticket lists the engines that still differ.
+
 ## Engine gaps for a div around a lazy line and a bracket before a caret
 
 CC-8913 and CC-8914 pin the nested shapes of [#8666](https://github.com/markup-carve/carve/issues/8666), a div in a list item and in a quote whose lazy line leaves out a quote mark. CC-8915 pins [carve-php#7780](https://github.com/markup-carve/carve-php/issues/7780), a text bracket before the caret of link text. carve-js `6395cb41` and carve-php `3adda712` differ in all three, carve-rs `9c4e1f1e` in CC-8913 and CC-8914. carve-js `2d9014f6` and carve-php `e1e81e06c` ([carve-php#7793](https://github.com/markup-carve/carve-php/pull/7793)) write all three.

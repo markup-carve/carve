@@ -238,7 +238,7 @@ A `table` holds table groups in `children`: at most one `table_head`, then the `
 What the example shows:
 
 - **Cells hold blocks.** A cell written in a pipe table holds one `cell_paragraph` with inline children, which renders without a paragraph element. An imported cell may hold other blocks. Carve source spells only the first form; the writer reports the loss for the second.
-- **Spans keep their mark.** The `<` cell stays in the tree as an empty cell with `span: "colspan"`, and the cell it extends carries the resolved `colspan: 2`. A count derived from a mark is a resolution result; a count without a mark describes an imported span, and a count that contradicts its mark is refused. A `rowspan` never crosses a group.
+- **Spans keep their mark.** The `<` cell stays in the tree as an empty cell with `span: "colspan"`, and the cell it extends carries the resolved `colspan: 2`. A count derived from a mark is a resolution result; a count without a mark describes an imported span, and a count that contradicts its mark is refused. The writer writes a `colspan` without a mark as at most 1,000 columns and reports `field-unspellable` for a count above that. A `rowspan` never crosses a group.
 - **Columns separate authored and resolved alignment.** A `table_column` keeps authored `align` and `valign` from the `aligns` and `valigns` attributes, and `width` from `widths`, beside the results `resolvedAlign` and `resolvedValign`. Here the second column's alignment came from the header cell mark `|={>}`, so only `resolvedAlign` is set. A cell's own mark overrides its column.
 - **Accessibility fields come from imports.** A cell may carry `scope` and `headerIds`; a parse never produces either.
 

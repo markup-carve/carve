@@ -23,6 +23,8 @@ The shared import fixture contract is in [`import/`](import/README.md). Its HTML
 
 `lint-pairs.json` gives every live lint-channel rule of `data/lint-rules.json` one clause case that reports it (`trigger`, with that rule's expected `findings`) and one that does not (`nearMiss`), both run through `lint` with the pair's `options` (C2-W-106). `scripts/lint-pairs.mjs` generates it from `clause-cases/`: a pair without `files` wins, then the lowest trigger id, then the lowest near-miss id. `npm test` fails when it is stale or a rule has no such pair. Engines read this file for their per-rule catalog check.
 
+`writer-limits.json` holds the staged write case CC-9493 of C2-W-145, a supplied `colspan` of 100,000,000, in the form of a clause case. An engine without the limit does not finish it, and the readiness runner writes all cases in one process, so the runner does not load this file. An engine runs it directly once it has the limit. When the readiness baseline of all three engines has the limit, the case moves to `clause-cases/C2-W-145.json`.
+
 `id-prefix.json` holds the staged C2-H-223 HTML cases (IP-001 to IP-011). Each case records the unprefixed output in `before` and the output with `idPrefix` in `expected`. Its `status` is `staged`, so the shared readiness runner does not load it. A port runs these cases directly before adopting them into the shared gate.
 
 `writer-escape-stage-b.json` records the adopted C2-W-088 output decisions. Its `before` and `expected` bytes now match the shared clause cases: CC-2627 has the Stage B bytes ruled on #6579, and CC-2165 keeps the nested bare-construct bytes required by #6772. The readiness runner reads the shared clause cases rather than this reference file. Engine pins move with each Stage B port.
