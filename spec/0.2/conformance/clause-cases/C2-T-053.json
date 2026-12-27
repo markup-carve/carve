@@ -95,6 +95,188 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9460",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-017"
+   ],
+   "why": "C2-T-053: A run leaves it as it was where it has no result for that input, because a failure of status 2 stopped the run at it or before it or because the file has no product of its own.",
+   "summary": "a stopped run leaves an output that is a later input, however its path is spelled",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "z.crv": {
+     "text": "z\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "z.crv",
+    "a.crv",
+    "missing.crv",
+    "./z.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "filesAfter": {
+     "z.crv": {
+      "text": "z\n"
+     }
+    },
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9461",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-017"
+   ],
+   "why": "C2-T-053: A run leaves it as it was where it has no result for that input, because a failure of status 2 stopped the run at it or before it or because the file has no product of its own.",
+   "summary": "a stopped run writes an output that is an input it converted",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "z.crv": {
+     "text": "z\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "z.crv",
+    "a.crv",
+    "z.crv",
+    "missing.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "filesAfter": {
+     "z.crv": {
+      "text": "a\nz\n"
+     }
+    },
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9462",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-017"
+   ],
+   "why": "C2-T-053: A run leaves it as it was where it has no result for that input, because a failure of status 2 stopped the run at it or before it or because the file has no product of its own.",
+   "summary": "a stopped run writes the products so far to an output that is no input",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "z.crv": {
+     "text": "z\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "out.crv",
+    "a.crv",
+    "missing.crv",
+    "z.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "filesAfter": {
+     "out.crv": {
+      "text": "a\n"
+     }
+    },
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9463",
+   "clauses": [
+    "C2-T-053"
+   ],
+   "why": "C2-T-053: A run leaves it as it was where it has no result for that input, because a failure of status 2 stopped the run at it or before it or because the file has no product of its own.",
+   "summary": "an output that is an input refused under strict-losses stays",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "z.crv": {
+     "text": "[x](javascript:x)\n"
+    }
+   },
+   "args": [
+    "render",
+    "--strict-losses",
+    "-o",
+    "z.crv",
+    "a.crv",
+    "z.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "filesAfter": {
+     "z.crv": {
+      "text": "[x](javascript:x)\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9464",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: Where one leads to no file, the two are compared as C2-T-015 compares two report paths.",
+   "summary": "a missing input that is the output is not created",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "z.crv",
+    "a.crv",
+    "./z.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "filesAfter": {
+     "z.crv": null
+    },
+    "stderrCategory": "input-unreadable"
+   },
+   "from": []
   }
  ]
 }
