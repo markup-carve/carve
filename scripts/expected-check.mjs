@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
+import { isMain } from './lib/is-main.mjs'
 import { CASES_DIR, readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -448,4 +449,4 @@ export async function run(argv, { log = console.log, error = console.error } = {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exitCode = await run(process.argv.slice(2))
+if (isMain(import.meta.url)) process.exitCode = await run(process.argv.slice(2))

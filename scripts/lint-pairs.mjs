@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
+import { isMain } from './lib/is-main.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -70,7 +71,7 @@ export function buildLintPairs(catalog = readJson('spec/0.2/data/lint-rules.json
 
 export const serialize = (data) => `${JSON.stringify(data, null, 2)}\n`
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const text = serialize(buildLintPairs())
   if (process.argv.includes('--check')) {
     let current = ''

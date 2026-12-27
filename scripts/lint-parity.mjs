@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { isMain } from './lib/is-main.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -368,4 +369,4 @@ async function main() {
 }
 
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
+if (isMain(import.meta.url)) await main()

@@ -3,6 +3,7 @@
 // inside each case and fixed around them (renderCaseFile), so tools move case texts and never re-serialize them.
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { isMain } from './lib/is-main.mjs'
 
 export const CASES_DIR = 'spec/0.2/conformance/clause-cases'
 const root = resolve(import.meta.dirname, '..')
@@ -92,7 +93,7 @@ export function writeCaseFiles(files, directory = join(root, CASES_DIR)) {
   return changed.map(([name]) => name)
 }
 
-if (process.argv[1] === import.meta.filename) {
+if (isMain(import.meta.url)) {
   if (process.argv[2] !== '--write') {
     console.error('usage: node scripts/clause-cases.mjs --write   moves each case to the file of its lead clause')
     process.exit(64)

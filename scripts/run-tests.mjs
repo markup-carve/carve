@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -47,7 +48,7 @@ export function installProblems(root = repo) {
   return problems
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const problems = installProblems()
   if (problems.length) {
     console.error(`npm test: node_modules does not match package-lock.json:\n${problems.map((p) => `  ${p}`).join('\n')}\nRun \`npm ci\` first.`)

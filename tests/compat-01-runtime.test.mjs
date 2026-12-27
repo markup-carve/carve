@@ -252,6 +252,8 @@ test('the CLI starts from a checkout path containing a space', () => {
   const cli = join(out, 'compat-01-runtime.mjs')
   copyFileSync(fileURLToPath(new URL('../scripts/compat-01-runtime.mjs', import.meta.url)), cli)
   copyFileSync(fileURLToPath(new URL('../scripts/compat-01.mjs', import.meta.url)), join(out, 'compat-01.mjs'))
+  mkdirSync(join(out, 'lib'))
+  copyFileSync(fileURLToPath(new URL('../scripts/lib/is-main.mjs', import.meta.url)), join(out, 'lib/is-main.mjs'))
   const run = spawnSync(process.execPath, [cli], { encoding: 'utf8' })
   assert.notEqual(run.status, 0)
   assert.match(run.stderr, /usage: --old/)

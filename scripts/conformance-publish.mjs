@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -94,7 +95,7 @@ export function publish(summary, { docs = resolve(root, 'docs'), out } = {}) {
   write(page, replaceTable(readFileSync(page, 'utf8'), table(summary)))
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const option = name => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
   const report = option('report')
   const given = option('summary')

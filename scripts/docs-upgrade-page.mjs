@@ -5,6 +5,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { format, lint } from '../docs/.vitepress/engine.js'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -460,7 +461,7 @@ export function withIndex(guideText, index) {
   return `${guideText.slice(0, anchor + 1)}${index}\n\n${guideText.slice(anchor + 1)}`
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const { files, guide, errors } = build()
   if (errors.length) {
     console.error(errors.join('\n'))

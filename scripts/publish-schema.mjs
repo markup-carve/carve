@@ -5,6 +5,7 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = 'https://markup-carve.github.io/carve/'
@@ -25,7 +26,7 @@ export function publish(repo = root) {
   return problems
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const problems = publish()
   for (const problem of problems) console.error(problem)
   if (problems.length) process.exitCode = 1

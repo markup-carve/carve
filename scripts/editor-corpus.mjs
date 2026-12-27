@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { generate } from './editor-corpus-cases.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -287,4 +288,4 @@ async function main() {
   throw new Error('editor-corpus: generate | run --engine=e | check --engine=e | known --engine=e --ticket=<t> | freeze --reports=<js>,<php>,<rs>')
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main()
+if (isMain(import.meta.url)) await main()

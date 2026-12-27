@@ -8,7 +8,7 @@
 //   failures  print every dropped ratchet case and new sweep difference, for the failure log
 // The gates job checks carve out at the commit of the stored main replay, which can predate this script and the
 // .json outputs, so the verdict reads the markdown headings and the failure list falls back to the markdown.
-import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, appendFileSync, existsSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -122,4 +122,6 @@ async function main() {
   } else throw new Error('usage: engine-gates-report.mjs summary | pr-body | failures')
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main()
+// The check of lib/is-main.mjs, repeated because engine-gates.yml checks out only this file.
+const entry = process.argv[1]
+if (entry && existsSync(entry) && realpathSync(entry) === realpathSync(fileURLToPath(import.meta.url))) await main()

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { readClauseCases } from './clause-cases.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -202,7 +202,7 @@ export function runBenchmark(adapter) {
   checkBenchmark(request, JSON.parse(run.stdout))
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const engine = process.argv[2]
   const adapter = process.argv[3]
   const mode = process.argv[4] ?? '--exhaustive'

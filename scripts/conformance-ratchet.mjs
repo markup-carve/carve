@@ -6,7 +6,7 @@
 // the run. New and changed cases (a carve change between the two replays) are exempt and listed.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { classify, statusRank } from './next2-readiness-classify.mjs'
 import { areaOf } from './conformance-publish.mjs'
 
@@ -73,7 +73,7 @@ export function markdown(result) {
   return lines.join('\n') + '\n'
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain(import.meta.url)) {
   const option = name => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
   const [base, head, engine] = [option('base'), option('head'), option('engine')]
   if (!base || !head || !['js', 'php', 'rs'].includes(engine)) throw new Error('usage: conformance-ratchet.mjs --base=<file> --head=<file> --engine=js|php|rs [--markdown=<file>] [--json=<file>]')

@@ -9,7 +9,8 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
+import { isMain } from './lib/is-main.mjs'
 import { LONG } from './lib/fuzz-nightly-gen.mjs'
 
 export const SIZES = [2048, 8192, 32768]
@@ -351,6 +352,6 @@ async function main() {
   if (report.failures.length) process.exitCode = 1
 }
 
-if (fileURLToPath(import.meta.url) === resolve(process.argv[1] ?? '')) {
+if (isMain(import.meta.url)) {
   main().catch(error => { console.error(`perf-gate: ${error.stack ?? error}`); process.exitCode = 2 })
 }
