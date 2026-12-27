@@ -14,6 +14,7 @@ test('inline and display math of the engine is typeset', () => {
 
 test('content of an author with a math class stays as it is', () => {
   assert.deepEqual(mathOf('{.math}\nRead [the guide](/guide) now.\n'), [false])
+  assert.deepEqual(mathOf('`\\(x\\)`{.math .inline}\n'), [false])
   assert.deepEqual(mathOf('[plain words]{.math .inline}\n'), [false])
   assert.deepEqual(mathOf('{.math role=math}\nplain words\n'), [false])
 })

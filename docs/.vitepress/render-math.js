@@ -27,8 +27,8 @@ function clean(text) {
 /** An element the engine wrote for math, not an author's own block or span with a `math` class. */
 export function isCarveMath(element) {
   const { classList, childElementCount } = element
-  // An author may override role="math", so it decides nothing.
-  return (classList.contains('inline') || classList.contains('display')) && !childElementCount
+  // The engine always writes a role, but the author may override its value.
+  return element.hasAttribute('role') && (classList.contains('inline') || classList.contains('display')) && !childElementCount
     && /^\s*(?:\\\([^]*\\\)|\\\[[^]*\\\])\s*$/.test(element.textContent ?? '')
 }
 
