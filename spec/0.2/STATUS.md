@@ -1765,6 +1765,15 @@ Measured on the engine `main` heads carve-js `eabf214f`, carve-php `0f1bab44` an
 | CC-9423 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952), [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8111400201) | differs | pass | differs |
 | CC-9441 | [carve-js#6952](https://github.com/markup-carve/carve-js/issues/6952) | differs | pass | pass |
 
+## Engine gaps for losses in a caption below a comment
+
+Measured on carve-js `2e98da35`, carve-php `e79067cc` and carve-rs `92524f73`.
+
+| Case | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9433 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8117004499) | pass | differs | differs |
+| CC-9434 | [#8903](https://github.com/markup-carve/carve/issues/8903) | differs | differs | differs |
+
 ## Engine gaps for a link in front of a line comment
 
 For [#8883](https://github.com/markup-carve/carve/issues/8883), carve-js `eabf214f` escapes the opener of the link in CC-9439 and CC-9440, so the link is lost. carve-php `0f1bab44` and carve-rs `75d0759b` pass both.
