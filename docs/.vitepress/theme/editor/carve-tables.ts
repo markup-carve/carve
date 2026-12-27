@@ -3,8 +3,9 @@
 // written (`|`, `|=`, `|=>`, `|<^`, a glued `{attrs}`, or `+` on a
 // continuation row) and only the padding around cell text changes. A table
 // whose render would change is left alone.
-import type { EditorState, Text } from '@codemirror/state'
+import { MapMode, StateEffect, StateField, type EditorState, type Text } from '@codemirror/state'
 import type { Command, EditorView } from '@codemirror/view'
+import { invertedEffects } from '@codemirror/commands'
 import { render } from '../../engine.js'
 
 interface Cell {
@@ -15,14 +16,12 @@ interface Row {
   lead: string
   cells: Cell[]
   tail: string
-  separator: boolean
 }
 
 // `|` plus a glued header `=`, alignment and cell attribute block. Alignment
 // counts only before a space or `{` (`|<x` is content), and a data cell's lone
 // `<` before the closing pipe is a column span, as the grammars read it.
 const OPENER = /^\|(?:=(?:(?:[<~>][\^~v]|\?[\^~v]|[<~>])(?=[ \t{]))?|(?:(?:[<~>][\^~v]|\?[\^~v]|[~>]|<(?![ \t]*\|))(?=[ \t{]))?)(?:\{[^}\n]*\})?/
-const SEPARATOR_CELL = /^:?-+:?$/
 
 // Offsets of the unescaped `|` outside code spans.
 function pipes(line: string): number[] {
@@ -65,24 +64,47 @@ function parseRow(line: string): Row | null {
     const opener = continuation && i === 0 ? '+' : OPENER.exec(segment)![0]
     cells.push({ opener, text: segment.slice(opener.length).trim() })
   }
-  const separator = !continuation && cells.every((cell) => cell.opener === '|' && SEPARATOR_CELL.test(cell.text))
-  return { lead, cells, tail: tail.trimEnd(), separator }
+  return { lead, cells, tail: tail.trimEnd() }
 }
 
-/**
- * A row whose cells are all plain and empty (`|   |   |`). Engines read it as
- * text, not a table row (markup-carve/carve#1950), so the editor treats it as
- * a row being filled: hidden from the preview, and Enter or Tab past its last
- * cell drops it and ends the table.
- */
 /** A complete table row (opening and closing pipe). */
 export function isTableRow(line: string): boolean {
   return parseRow(line) !== null
 }
 
-export function isBlankRow(line: string): boolean {
+function isBlankRow(line: string): boolean {
   const row = parseRow(line)
-  return !!row && !row.separator && row.cells.every((cell) => cell.opener === '|' && cell.text === '')
+  return !!row && !row.tail && row.cells.every((cell) => cell.opener === '|' && cell.text === '')
+}
+
+const markUnfinishedRow = StateEffect.define<number | null>({ map: (at, changes) => at === null ? null : changes.mapPos(at) })
+const openingPipe = (line: { from: number; text: string }): number => line.from + line.text.search(/\S|$/)
+
+/**
+ * The opening pipe of the blank row that Tab added and that has no content yet. The preview
+ * hides it, and Enter or Tab past its last cell drops it and ends the table. A blank
+ * row the author wrote is a table row like any other (C2-B-166), so it is never marked.
+ */
+export const unfinishedRow = StateField.define<number | null>({
+  create: () => null,
+  update(value, tr) {
+    // A row whose pipe was replaced is the author's, unless the edit marks it again.
+    let at = value === null ? null : tr.changes.mapPos(value, 1, MapMode.TrackAfter)
+    for (const effect of tr.effects) if (effect.is(markUnfinishedRow)) at = effect.value
+    if (at === null) return null
+    const line = tr.newDoc.lineAt(at)
+    return openingPipe(line) === at && isBlankRow(line.text) ? at : null
+  },
+  // Undo puts the old text back as a replacement, so every edit records the mark it started from.
+  provide: (field) => invertedEffects.of((tr) => {
+    const before = tr.startState.field(field, false) ?? null
+    const after = tr.state.field(field, false) ?? null
+    return tr.docChanged && (before !== null || after !== null) ? [markUnfinishedRow.of(before)] : []
+  }),
+})
+
+export function isUnfinishedRow(state: EditorState, lineNumber: number): boolean {
+  return state.field(unfinishedRow, false) === openingPipe(state.doc.line(lineNumber))
 }
 
 function tableAt(doc: Text, lineNumber: number): { first: number; rows: Row[] } | null {
@@ -105,17 +127,11 @@ function cellString(cell: Cell): string {
 function formatRows(rows: Row[]): string[] {
   const widths: number[] = []
   for (const row of rows) {
-    if (row.separator) continue
     row.cells.forEach((cell, c) => { widths[c] = Math.max(widths[c] ?? 0, cellString(cell).length) })
   }
   return rows.map((row) => {
     const parts = row.cells.map((cell, c) => {
       const width = Math.max(widths[c] ?? 0, 2)
-      if (row.separator) {
-        const left = cell.text.startsWith(':') ? ':' : ''
-        const right = cell.text.length > 1 && cell.text.endsWith(':') ? ':' : ''
-        return '|' + left + '-'.repeat(width - left.length - right.length) + right
-      }
       return cellString(cell).padEnd(width) + ' '
     })
     return row.lead + parts.join('') + '|' + row.tail
@@ -123,7 +139,7 @@ function formatRows(rows: Row[]): string[] {
 }
 
 // Padding only moves whitespace, which HTML text collapses; structure and
-// content must match. A row of only blank cells is text, so it differs here.
+// content must match.
 function renderSame(before: string, after: string): boolean {
   const html = (text: string) => render(text).replace(/\s+/g, ' ')
   try {
@@ -151,7 +167,7 @@ function formattedTable(doc: Text, lineNumber: number): { from: number; to: numb
 // Where each cell's text sits in any row, formatted or not: [start, end) per cell.
 function cellTextSpans(line: string): Array<[number, number]> {
   const row = parseRow(line)
-  if (!row || row.separator) return []
+  if (!row) return []
   const body = line.slice(row.lead.length)
   const at = pipes(body)
   const marks = body.startsWith('+') ? [0, ...at.slice(0, -1)] : at.slice(0, -1)
@@ -163,10 +179,10 @@ function cellTextSpans(line: string): Array<[number, number]> {
   })
 }
 
-// Offset of each cell's text start in a formatted row.
+// Offset after each cell's opener and the space of a formatted row.
 function cellStarts(line: string): number[] {
   const row = parseRow(line)
-  if (!row || row.separator) return []
+  if (!row) return []
   const out: number[] = []
   let at = row.lead.length
   const body = line.slice(at)
@@ -176,6 +192,18 @@ function cellStarts(line: string): number[] {
     out.push(Math.min(start + 1, line.length))
   })
   return out
+}
+
+// The table's new lines as one change. `unfinished` is the index of its unfinished row, or -1.
+function replaceTable(formatted: { from: number; to: number }, lines: string[], unfinished: number) {
+  const from = lines.slice(0, Math.max(unfinished, 0)).reduce((sum, line) => sum + line.length + 1, formatted.from)
+  return {
+    changes: { from: formatted.from, to: formatted.to, insert: lines.join('\n') },
+    effects: unfinished < 0 ? [] : [markUnfinishedRow.of(openingPipe({ from, text: lines[unfinished] }))],
+  }
+}
+function unfinishedIndex(state: EditorState, table: { first: number; lines: string[] }): number {
+  return table.lines.findIndex((_, i) => isUnfinishedRow(state, table.first + i))
 }
 
 // A row being typed under a table: it starts like a row but has no closing pipe yet.
@@ -189,8 +217,14 @@ function moveCell(direction: 1 | -1): Command {
     const here = view.state.doc.lineAt(view.state.selection.main.head)
     // Close the row being typed, so it joins the table before the move.
     if (direction === 1 && openRowUnderTable(view.state.doc, here.number)) {
-      const end = here.from + here.text.replace(/[ \t]+$/, '').length
-      view.dispatch({ changes: { from: end, to: here.to, insert: ' |' }, selection: { anchor: end }, userEvent: 'input' })
+      const text = here.text.replace(/[ \t]+$/, '')
+      const end = here.from + text.length
+      view.dispatch({
+        changes: { from: end, to: here.to, insert: ' |' },
+        selection: { anchor: end },
+        effects: isBlankRow(`${text} |`) ? [markUnfinishedRow.of(openingPipe(here))] : [],
+        userEvent: 'input',
+      })
     }
     return moveWithin(view)
   }
@@ -204,17 +238,18 @@ function moveCell(direction: 1 | -1): Command {
     const column = sel.head - line.from
     let lines = formatted.lines
     // The cell the cursor is in: the last one starting at or before it.
-    const starts = cellStarts(lines[rowIndex])
+    // Read from the line as it stands, since formatting moves the cells.
+    const starts = cellStarts(line.text)
     let cell = 0
     starts.forEach((start, i) => { if (column >= start - 1) cell = i })
-    if (!starts.length) cell = direction === 1 ? -1 : 0
 
+    let unfinished = unfinishedIndex(state, formatted)
     let targetRow = rowIndex
     let targetCell = cell + direction
     // Past the end of a row that is shorter than the table: add the next cell.
     const own = parseRow(lines[rowIndex])!
     const widest = lines.reduce((best, l) => Math.max(best, cellStarts(l).length), 0)
-    if (direction === 1 && !own.separator && targetCell >= own.cells.length && own.cells.length < widest) {
+    if (direction === 1 && targetCell >= own.cells.length && own.cells.length < widest) {
       const rows = lines.map((l) => parseRow(l)!)
       rows[rowIndex] = { ...own, cells: [...own.cells, { opener: '|', text: '' }] }
       lines = formatRows(rows)
@@ -226,24 +261,24 @@ function moveCell(direction: 1 | -1): Command {
       targetRow += direction
       if (targetRow < 0) return true
       if (targetRow >= lines.length) {
-        // Past the last cell of a blank last row: drop it and leave the table.
-        if (isBlankRow(lines[lines.length - 1]) && lines.length > 1) return endTableAt(view, formatted.first + lines.length - 1)
+        // Past the last cell of an unfinished last row: drop it and leave the table.
+        if (unfinished === lines.length - 1 && lines.length > 1) return endTableAt(view, formatted.first + lines.length - 1)
         // Past the last cell: a new empty row with the widest row's column count.
         const lead = /^[ \t]*/.exec(lines[0])![0]
-        lines = formatRows([...lines.map((l) => parseRow(l)!), { lead, cells: Array.from({ length: widest }, () => ({ opener: '|', text: '' })), tail: '', separator: false }])
+        lines = formatRows([...lines.map((l) => parseRow(l)!), { lead, cells: Array.from({ length: widest }, () => ({ opener: '|', text: '' })), tail: '' }])
+        unfinished = lines.length - 1
         targetCell = 0
         break
       }
       targetCell = direction === 1 ? 0 : cellStarts(lines[targetRow]).length - 1
     }
-    const text = lines.join('\n')
     let offset = formatted.from
     for (let i = 0; i < targetRow; i++) offset += lines[i].length + 1
     // At the end of the cell's text, so typing continues it.
     const row = parseRow(lines[targetRow])!
     offset += cellStarts(lines[targetRow])[targetCell] + row.cells[targetCell].text.length
     view.dispatch({
-      changes: { from: formatted.from, to: formatted.to, insert: text },
+      ...replaceTable(formatted, lines, unfinished),
       selection: { anchor: offset },
       scrollIntoView: true,
       userEvent: 'input',
@@ -253,7 +288,7 @@ function moveCell(direction: 1 | -1): Command {
   return move
 }
 
-/** Replace the blank row at `lineNumber` with the blank line that closes the table, cursor below it. */
+/** Replace the unfinished row at `lineNumber` with the blank line that closes the table, cursor below it. */
 export function endTableAt(view: EditorView, lineNumber: number): boolean {
   const line = view.state.doc.line(lineNumber)
   view.dispatch({ changes: { from: line.from, to: line.to, insert: '\n' }, selection: { anchor: line.from + 1 }, scrollIntoView: true, userEvent: 'input' })
@@ -283,7 +318,7 @@ export const formatTable: Command = (view) => {
   if (column >= line.text.trimEnd().length) target = formatted.lines[row].length
   else if (cell >= 0 && after[cell]) target = after[cell][0] + Math.max(0, Math.min(column - before[cell][0], after[cell][1] - after[cell][0]))
   view.dispatch({
-    changes: { from: formatted.from, to: formatted.to, insert: text },
+    ...replaceTable(formatted, formatted.lines, unfinishedIndex(state, formatted)),
     selection: { anchor: offset + target },
     userEvent: 'input',
   })

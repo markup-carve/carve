@@ -25,7 +25,7 @@ import {
   type ContinuationEdit,
 } from '@markup-carve/carve-lsp/browser'
 import { carveCompletion, carveDiagnostics, carveHover, carveLanguageTheme, carveTooltips } from '../editor/carve-language'
-import { endTableAt, formatTable, isBlankRow, isTableRow, nextCell, previousCell } from '../editor/carve-tables'
+import { endTableAt, formatTable, isTableRow, isUnfinishedRow, nextCell, previousCell, unfinishedRow } from '../editor/carve-tables'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { editorTokens, editorTokenRanges, insertMarkerOverride } from '../../shiki-editor-source.js'
@@ -233,9 +233,9 @@ const continueOnEnter: Command = (v) => {
   if (sel.ranges.length !== 1 || !sel.main.empty) return false
   const pos = sel.main.head
   const line = v.state.doc.lineAt(pos)
-  // Enter on the bare `|` a table row's Enter wrote, or on a row of blank cells,
+  // Enter on the bare `|` a table row's Enter wrote, or on the blank row Tab added,
   // ends the table, as an empty list marker ends a list.
-  if ((/^[ \t]*\|[ \t]*$/.test(line.text) || isBlankRow(line.text)) && rowBelowTable(v.state, line.number)) return endTableAt(v, line.number)
+  if ((/^[ \t]*\|[ \t]*$/.test(line.text) || isUnfinishedRow(v.state, line.number)) && rowBelowTable(v.state, line.number)) return endTableAt(v, line.number)
   if (pos !== line.to) return false
   const base = { from: pos, insert: '\n' }
   const text = v.state.doc.sliceString(0, pos) + '\n' + v.state.doc.sliceString(pos)
@@ -300,8 +300,8 @@ function emitPreview(state: EditorState): void {
     const rest = line.text.slice(lead.length)
     if (sel.main.head === line.to && rest && BARE_MARKER.test(rest) && !inCodeBlock(state.doc.toString(), line.number)) {
       preview = state.doc.sliceString(0, line.from + lead.length).replace(/[ \t]+$/, '') + state.doc.sliceString(line.to)
-    } else if ((/^[ \t]*\|[ \t]*$/.test(line.text) || isBlankRow(line.text)) && rowBelowTable(state, line.number)) {
-      // A row being filled under a table renders as stray text until it has content.
+    } else if ((/^[ \t]*\|[ \t]*$/.test(line.text) || isUnfinishedRow(state, line.number)) && rowBelowTable(state, line.number)) {
+      // A row being filled under a table is no part of the document until it has content.
       preview = state.doc.sliceString(0, line.from) + state.doc.sliceString(line.to + 1)
     }
   }
@@ -420,6 +420,7 @@ onMounted(() => {
         wrapping.of(props.wrap ? EditorView.lineWrapping : []),
         EditorView.contentAttributes.of({ spellcheck: 'false', 'aria-label': 'Carve source' }),
         tokenField,
+        unfinishedRow,
         theme,
         carveDiagnostics,
         carveCompletion,
