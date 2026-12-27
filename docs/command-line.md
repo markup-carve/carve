@@ -75,6 +75,8 @@ carve render --profile comment comment.crv
 carve render -o page.html page.crv
 ```
 
+The file may be one of the inputs. If the run has no result for that input, because it stopped earlier or refused the file, the input stays as it was.
+
 ## Rendering controls
 
 Use these flags to control HTML output and heading ids.
