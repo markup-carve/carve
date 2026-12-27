@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T12:14:40.234Z",
+  "generatedAt": "2026-12-27T12:57:36.352Z",
   "engineHeads": {
-    "carve-js": "984ae6b3d52c53b0e463aaf6c7c346d78674833c",
-    "carve-php": "233a5b790c2c8582251c7d8c41a86aa23975790e",
-    "carve-rs": "a38b663c3ac97626ed94288f69e513248d6ca446"
+    "carve-js": "c9e588dc20f46b7de24d6fc46f4a8b030b2d317e",
+    "carve-php": "baed68a41bfd76a151e35e069941ca130a64dff4",
+    "carve-rs": "f2b113b734f538b7dfd543d1d5000c0aaa288c0f"
   },
   "areas": [
     "render",
@@ -66,10 +66,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 281,
+        "pass": 286,
         "fail": 0,
         "unsupported": 0,
-        "total": 281,
+        "total": 286,
         "rate": 100
       },
       "lint": {
@@ -159,10 +159,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 281,
+        "pass": 286,
         "fail": 0,
         "unsupported": 0,
-        "total": 281,
+        "total": 286,
         "rate": 100
       },
       "lint": {
@@ -218,11 +218,11 @@
         "rate": 100
       },
       "export": {
-        "pass": 45,
-        "fail": 7,
+        "pass": 52,
+        "fail": 0,
         "unsupported": 0,
         "total": 52,
-        "rate": 86.54
+        "rate": 100
       },
       "format": {
         "pass": 490,
@@ -246,10 +246,10 @@
         "rate": 100
       },
       "cli": {
-        "pass": 281,
+        "pass": 286,
         "fail": 0,
         "unsupported": 0,
-        "total": 281,
+        "total": 286,
         "rate": 100
       },
       "lint": {
