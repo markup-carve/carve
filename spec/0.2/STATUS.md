@@ -1774,6 +1774,14 @@ Measured on carve-js `2e98da35`, carve-php `e79067cc` and carve-rs `92524f73`.
 | CC-9433 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8117004499) | pass | differs | differs |
 | CC-9434 | [#8903](https://github.com/markup-carve/carve/issues/8903) | differs | differs | differs |
 
+## Engine gaps for a joined cell beside a row span
+
+Measured on carve-js `2e98da35`, carve-php `91baccc` and a carve-rs `main` build of 27 December.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9458, CC-9459 | [#8905](https://github.com/markup-carve/carve/issues/8905) | differs | differs | differs |
+
 ## Engine gaps for a link in front of a line comment
 
 For [#8883](https://github.com/markup-carve/carve/issues/8883), carve-js `eabf214f` escapes the opener of the link in CC-9439 and CC-9440, so the link is lost. carve-php `0f1bab44` and carve-rs `75d0759b` pass both.
