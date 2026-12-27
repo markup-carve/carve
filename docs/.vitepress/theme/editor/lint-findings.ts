@@ -7,15 +7,18 @@ export type LintOptions = { headingIds: string }
 export type LintDiagnostic = { code: string; severity: string; message: string; range: { startOffset: number; endOffset: number } }
 export type Finding = { diagnostic: LintDiagnostic; from: number; to: number; line: number; column: number; fixable: boolean; fixableAlone: boolean }
 
-// fixableRules leaves out fence-title-syntax, which only some fences have a fix for. The
-// fence is tried on its own, because fixEdits parses all it is given.
-function fenceHasFix(source: string, at: number): boolean {
-  const start = source.lastIndexOf('\n', at - 1) + 1
-  const end = source.indexOf('\n', at)
-  const opener = /(`{3,}).*/.exec(source.slice(start, end < 0 ? undefined : end))
-  if (!opener) return false
-  const fence = `${opener[0]}\nx\n${opener[1]}\n`
-  return (lint(fence) as LintDiagnostic[]).some((diagnostic) => diagnostic.code === 'fence-title-syntax' && findingEdits(fence, diagnostic).length > 0)
+// fixableRules leaves out fence-title-syntax, which only some fences have a fix for. The line of the
+// fence is tried on its own, once per spelling, because fixEdits parses all it is given.
+function fenceCheck(source: string): (at: number) => boolean {
+  const known = new Map<string, boolean>()
+  return (at) => {
+    const end = source.indexOf('\n', at)
+    const opener = source.slice(source.lastIndexOf('\n', at - 1) + 1, end < 0 ? undefined : end).trim()
+    if (!known.has(opener)) {
+      known.set(opener, (lint(opener) as LintDiagnostic[]).some((diagnostic) => diagnostic.code === 'fence-title-syntax' && findingEdits(opener, diagnostic).length > 0))
+    }
+    return known.get(opener)!
+  }
 }
 // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
 const isFixableAlone = (diagnostic: LintDiagnostic, options: LintOptions): boolean => diagnostic.code !== 'snippet-in-heading-id' || options.headingIds === 'keep-case'
@@ -23,11 +26,12 @@ const isFixableAlone = (diagnostic: LintDiagnostic, options: LintOptions): boole
 export function lintFindings(source: string, options: LintOptions): Finding[] {
   const toUtf16 = byteToUtf16(source)
   const position = lineAndColumn(source)
+  const fenceHasFix = fenceCheck(source)
   return (lint(source, options) as LintDiagnostic[]).map((diagnostic) => {
     const from = toUtf16(diagnostic.range.startOffset)
     const to = Math.max(from, toUtf16(diagnostic.range.endOffset))
     const { code } = diagnostic
-    const fixable = code === 'fence-title-syntax' ? fenceHasFix(source, from) : (fixableRules as readonly string[]).includes(code)
+    const fixable = code === 'fence-title-syntax' ? fenceHasFix(from) : (fixableRules as readonly string[]).includes(code)
     return { diagnostic, from, to, ...position(from), fixable, fixableAlone: fixable && isFixableAlone(diagnostic, options) }
   })
 }

@@ -27,7 +27,7 @@ test('line options of a code fence have a fix, other text after the language has
 })
 
 test('a fence in a container or below attributes is judged like the engine does', () => {
-  for (const source of ['> ```js showLineNumbers\n> x\n> ```\n', '- ```js {1,3}\n  x\n  ```\n', '{.a}\n```js showLineNumbers\nx\n```\n', '{.line-numbers}\n```js showLineNumbers\nx\n```\n', '```js showLineNumbers\nx']) {
+  for (const source of ['> ```js showLineNumbers\n> x\n> ```\n', '- ```js {1,3}\n  x\n  ```\n', '- [ ] ```js showLineNumbers\n  x\n  ```\n', '- a\n\n  ```js showLineNumbers\n  x\n  ```\n', '1. > ```js {2}\n   > x\n   > ```\n', '::: note\n```js showLineNumbers\nx\n```\n:::\n', '```c# showLineNumbers\nx\n```\n', '{.a}\n```js showLineNumbers\nx\n```\n', '{.line-numbers}\n```js showLineNumbers\nx\n```\n', '```js showLineNumbers\nx']) {
     const found = lintFindings(source, keepCase).filter(({ diagnostic }) => diagnostic.code === 'fence-title-syntax')
     assert.equal(found.length, 1, source)
     assert.equal(found[0].fixable, fixOne(source, found[0]) !== null, source)
