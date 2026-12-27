@@ -1777,3 +1777,7 @@ Measured on carve-js `2e98da35`, carve-php `e79067cc` and carve-rs `92524f73`.
 ## Engine gaps for a link in front of a line comment
 
 For [#8883](https://github.com/markup-carve/carve/issues/8883), carve-js `eabf214f` escapes the opener of the link in CC-9439 and CC-9440, so the link is lost. carve-php `0f1bab44` and carve-rs `75d0759b` pass both.
+
+## Engine gaps for the reports of joined code spans
+
+Clause cases CC-9435 to CC-9438 come from [#8861](https://github.com/markup-carve/carve/issues/8861). carve-js `2e98da35` writes the source of all four, but reports too much in two: the div around the title in CC-9435 and the first of the two joined spans in CC-9438 ([carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8106490224)). carve-php `e79067cc` and carve-rs `92524f73` pass all four.
