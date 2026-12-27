@@ -850,13 +850,38 @@ With `--extensions '["carve.listTable"]'`:
 - `header-rows=N` puts the first N rows in `<thead>`, `footer-rows=M` the last M of the remaining rows in `<tfoot>`, and `header-cols=N` makes the first N cells of each body row `<th scope="row">`. The values are decimal integers above 0; any other value has no effect.
 - `aligns`, `valigns` and `widths` set the columns as on a pipe table. The whole value is checked before any entry applies, so one bad entry voids it, and none of the three is written on `<table>`.
 - A cell's own `align` and `valign` attributes override its column and are written as a `style`. A cell marked `header` becomes `<th scope="row">`.
+- A row whose first cell is marked `header-row` is a header row: each of its cells becomes `<th scope="col">`. Between the head and the foot, such a row starts a new `<tbody>` if a row without the marker comes before it in the current one. The marker applies whatever its value. On any other cell it has no effect, and it is never written to the HTML.
 - A cell that holds nothing but `<` joins the cell on its left; one that holds nothing but `^` joins the cell above. Spans stay within one row group. A mark that has nothing to join (a `<` in the first column, a `^` in the first row of its group) is an ordinary cell holding the character, and a mark written as literal text, such as `` !`<` ``, is never a span.
 
 ### 5.2 Rendering
 
 A cell whose item holds one paragraph holds that paragraph's inlines; any other cell keeps its blocks. A row shorter than the widest row is padded with empty `<td></td>` cells. The `<table>` carries the div's id, its classes other than `list-table`, and its key-value attributes other than the three count keys.
 
-0.1's `{header-row}` marker, which started a new body group with header rows of its own, has no 0.2 counterpart: the 0.2 table has one head, one body and one foot.
+A `header-row` marker divides the body into groups with header rows of their own:
+
+<!-- carve-example {"extensions":["listTable"]} -->
+```crv
+::: list-table
+- - Basic
+  - Free
+- -{header-row} Team plans
+  - Price
+- - Pro
+  - Paid
+:::
+```
+
+```html
+<table>
+  <tbody>
+    <tr><td>Basic</td><td>Free</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="col">Team plans</th><th scope="col">Price</th></tr>
+    <tr><td>Pro</td><td>Paid</td></tr>
+  </tbody>
+</table>
+```
 
 ### 5.3 Degradation
 
