@@ -130,19 +130,28 @@ Keep this separate from the extension. It is pure string logic, the easiest part
 const escape = (value, chars) =>
   [...String(value ?? '')].map((c) => (chars.includes(c) ? '\\' + c : c)).join('')
 
+// Spaces at the end of a network name or a password belong to the value.
+const EXACT = ['ssid', 'password']
+
 // "key: value" lines into an object; the value keeps any later colons.
 function fields(body) {
   const result = {}
-  for (const line of body.split('\n')) {
+  for (const line of body.split(/\r?\n/)) {
     const at = line.indexOf(':')
-    if (at > 0) result[line.slice(0, at).trim()] = line.slice(at + 1).trim()
+    if (at < 1) continue
+    const key = line.slice(0, at).trim()
+    const value = line.slice(at + 1).replace(/^ /, '')
+    result[key] = EXACT.includes(key) ? value : value.trim()
   }
   return result
 }
 
 export function buildQrPayload(type, body) {
   const f = fields(body)
-  const [first = '', last = ''] = (f.name ?? '').split(' ')
+  // The last word of a name is the family name, the words before it the given names.
+  const words = (f.name ?? '').split(/\s+/).filter(Boolean)
+  const last = words.length > 1 ? words.pop() : ''
+  const first = words.join(' ')
 
   switch (type) {
     case 'url':
@@ -195,7 +204,7 @@ import { buildQrPayload } from './qr-payload.mjs'
 console.log(buildQrPayload('url', 'https://example.com\n'))
 console.log(buildQrPayload('wifi', 'ssid: Home;Net\npassword: pa:ss, "x"\nsecurity: wpa\n'))
 console.log(buildQrPayload('sms', 'to: +15550100\nbody: Running late, be there soon\n'))
-console.log(buildQrPayload('mecard', 'name: Jane Doe\ntel: +15550100\n'))
+console.log(buildQrPayload('mecard', 'name: Mary Ann Smith\ntel: +15550100\n'))
 console.log(JSON.stringify(buildQrPayload('vcard', 'name: Jane Doe\norg: ACME, Inc\n')))
 ```
 
@@ -205,7 +214,7 @@ console.log(JSON.stringify(buildQrPayload('vcard', 'name: Jane Doe\norg: ACME, I
 https://example.com
 WIFI:T:WPA;S:Home\;Net;P:pa\:ss\, \"x\";H:false;;
 SMSTO:+15550100:Running late, be there soon
-MECARD:N:Doe,Jane;TEL:+15550100;;
+MECARD:N:Smith,Mary Ann;TEL:+15550100;;
 "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Doe;Jane;;;\r\nFN:Jane Doe\r\nORG:ACME\\, Inc\r\nEND:VCARD"
 ```
 
@@ -556,7 +565,10 @@ somewhere near the river
 // "lat,lon[,zoom]", then optional "style: name" and caption lines -> a checked model, or null.
 export function parseMap(body) {
   const [coords = '', ...rest] = body.trim().split('\n')
-  const [lat, lon, zoom = 12] = coords.split(',').map((s) => Number(s.trim()))
+  const parts = coords.split(',').map((s) => s.trim())
+  // Number('') is 0, so an empty field needs its own check.
+  if (parts.length < 2 || parts.length > 3 || parts.includes('')) return null
+  const [lat, lon, zoom = 12] = parts.map(Number)
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null
   const style = rest.find((line) => line.startsWith('style:'))?.slice(6).trim() || 'light'
   const caption = rest.filter((line) => !line.startsWith('style:')).join(' ').trim()
