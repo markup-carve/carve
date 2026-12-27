@@ -90,11 +90,11 @@ test('writer, escape data and conformance changes need the full replay; other ch
   assert.deepEqual(fullReplayFiles('carve', ['spec/0.2/writer.md', 'spec/0.2/data/escape-contexts.json', 'spec/0.2/conformance/clause-cases/C2-B-001.json', 'tests/sweep-corpus/allow.json', 'docs/conformance.md', 'spec/0.2/html.md', 'spec/0.2/data/limits.json']),
     ['tests/sweep-corpus/allow.json'])
   assert.deepEqual(fullReplayFiles('carve', ['spec/0.2/data/lint-rules.json', 'scripts/next2-readiness-match.mjs', 'scripts/sweep-corpus.mjs']).length, 3)
-  assert.deepEqual(fullReplayFiles('js', ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json', 'src/html.ts', 'src/formatting.ts', 'data/limits.json']),
-    ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json'])
-  assert.deepEqual(fullReplayFiles('php', ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json', 'src/Html/Escape.php', 'tests/WriterTest.php']),
-    ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json'])
-  assert.deepEqual(fullReplayFiles('rs', ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json', 'src/writer_extra.rs', 'src/html/mod.rs']),
-    ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json'])
+  assert.deepEqual(fullReplayFiles('js', ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json', 'src/html.ts', 'src/formatting.ts', 'data/limits.json', 'src/export/markdown.ts', 'src/exports.ts']),
+    ['src/write-blocks.ts', 'src/format.ts', 'spec', 'data/escape-contexts.json', 'src/export/markdown.ts'])
+  assert.deepEqual(fullReplayFiles('php', ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json', 'src/Html/Escape.php', 'tests/WriterTest.php', 'src/Export/MarkdownExporter.php']),
+    ['src/Writer/Blocks.php', 'spec/conformance/writer-escape-tables.json', 'src/Export/MarkdownExporter.php'])
+  assert.deepEqual(fullReplayFiles('rs', ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json', 'src/writer_extra.rs', 'src/html/mod.rs', 'src/export/text.rs', 'src/exporter.rs']),
+    ['src/write.rs', 'src/write/blocks.rs', 'spec-data/writer-repairs.json', 'src/export/text.rs'])
   assert.throws(() => fullReplayFiles('go', []), /--repo must be/)
 })

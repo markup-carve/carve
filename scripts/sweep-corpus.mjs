@@ -56,9 +56,9 @@ export const fullReplayPaths = {
     /^\.github\/workflows\/(sweep-corpus|engine-gates)\.yml$/
   ],
   // carve-js pins the spec as a submodule; its data/ copies are generated from it.
-  js: [/^src\/(write[-.]|format\.ts$)/, /^scripts\/generate-writer-tables\.ts$/, /^spec$/, ...engineSpecData('data/conformance/', 'data/', 'data/trees/')],
-  php: [/^src\/Writer\//, /^src\/Output\/CarveWriter\.php$/, /^src\/Generated\/WriterTables\.php$/, /^scripts\/(WriterTableGenerator|writer-gates)\.php$/, ...engineSpecData('spec/conformance/', 'spec/data/', 'spec/trees/')],
-  rs: [/^src\/write(\/|\.rs$)/, /^src\/api\/(writer|writing)\.rs$/, /^src\/canonical_speller\.rs$/, ...engineSpecData('spec-conformance/', 'spec-data/', 'spec-trees/')]
+  js: [/^src\/(write[-.]|format\.ts$|export\/)/, /^scripts\/generate-writer-tables\.ts$/, /^spec$/, ...engineSpecData('data/conformance/', 'data/', 'data/trees/')],
+  php: [/^src\/(Writer|Export)\//, /^src\/Output\/CarveWriter\.php$/, /^src\/Generated\/WriterTables\.php$/, /^scripts\/(WriterTableGenerator|writer-gates)\.php$/, ...engineSpecData('spec/conformance/', 'spec/data/', 'spec/trees/')],
+  rs: [/^src\/(write(\/|\.rs$)|export\/)/, /^src\/api\/(writer|writing)\.rs$/, /^src\/canonical_speller\.rs$/, ...engineSpecData('spec-conformance/', 'spec-data/', 'spec-trees/')]
 }
 export function fullReplayFiles(repo, files) {
   const paths = fullReplayPaths[repo]
