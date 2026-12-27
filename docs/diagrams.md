@@ -225,7 +225,7 @@ The diagram never disappears silently, and its source stays in the document. See
 
 ## Charts from tables
 
-A `chart` fence holds its own copy of the numbers. The table chart extension reads them from an ordinary table instead, so the table and the chart cannot drift apart. Put `chart=bar`, `chart=line` or `chart=pie` on the table:
+*New in Carve 0.2.4.* A `chart` fence holds its own copy of the numbers. The table chart extension reads them from an ordinary table instead, so the table and the chart cannot drift apart. Put `chart=bar`, `chart=line` or `chart=pie` on the table:
 
 ```crv
 {#sales chart=bar}

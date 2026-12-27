@@ -287,6 +287,7 @@ Failures stay inside the engine:
 | the nodes a transform builds are claimed 32 times in a row, each in the result of the one before | the claimed core node of the source | `extension-transform-failed` |
 | a renderer throws or returns output that fails the check | the fallback, unresolved | `extension-renderer-failed` |
 | no renderer matches the name and version in the selected mode | the fallback | `extension-fallback-rendered` |
+| `carve.tableChart` cannot draw a table | the table | `extension-fallback-rendered`, with the reason (section 14) |
 | a transform returns a node that does not validate | the claimed core node | `extension-fallback-rendered`, with the message `Invalid transform of NAME; the core source node was retained` |
 
 "Unresolved" means that references, footnote references and cross-references inside that fallback render as plain text and its headings get no generated id, because resolution already visited the slots instead.
@@ -1522,7 +1523,7 @@ Carve writes only the marker element; loading the client library is the host's j
 
 ### Charts from tables
 
-`carve.tableChart` draws a chart from a pipe table with the attribute `chart=bar`, `chart=line` or `chart=pie`. The numbers stand in the document once: the first column gives the labels, and each further column is one data series named by its header cell. It is a document transform, so a table without the attribute does not change.
+New in 0.2.4. `carve.tableChart` draws a chart from a pipe table with the attribute `chart=bar`, `chart=line` or `chart=pie`. The numbers stand in the document once: the first column gives the labels, and each further column is one data series named by its header cell. It is a document transform, so a table without the attribute does not change.
 
 ```crv
 {#sales chart=bar}
@@ -1550,7 +1551,7 @@ With `--extensions '["carve.tableChart"]'`:
 </figure>
 ```
 
-The marker element is that of the `chart` fence, so a page that already loads Chart.js for the fence draws it too. The table stays below the chart as the readable form of the data. The figure takes the id, the language, the direction and the caption with its number, so `</#sales>` still works, and the caption names the chart for a screen reader. Without the extension, and in every export, the document holds the plain table.
+The marker element is that of the `chart` fence, so a page that already loads Chart.js for the fence draws it too. The table stays below the chart as the readable form of the data. The figure takes the id, the language, the direction and the caption with its number, so a link such as `[sales](#sales)` still works, and the caption names the chart for a screen reader. Without the extension, and in every export, the document holds the plain table.
 
 A data cell holds a plain number: `1200`, `-3` or `4.5`. `1,200`, `12 %`, an empty cell and any markup are refused, since `1,200` means different values in different countries. A table that cannot be drawn stays a table and gets one `extension-fallback-rendered` warning with the reason. That is also the case for:
 
@@ -1560,7 +1561,7 @@ A data cell holds a plain number: `1200`, `-3` or `4.5`. `1,200`, `12 %`, an emp
 - a second data column in a pie chart;
 - a chart type other than the three.
 
-A table that is a panel of a figure group is never drawn and gives no warning, because its letter belongs to the table. The rows of a table foot, such as a total, are not drawn.
+A table that is a panel of a figure group, whose letter belongs to the table, or that stands inside another chart table is never drawn and gives no warning. The rows of a table foot, such as a total, are not drawn.
 
 | Option | Default | Meaning |
 | --- | --- | --- |

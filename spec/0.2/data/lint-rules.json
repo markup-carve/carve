@@ -888,10 +888,10 @@
       "severity": "warning",
       "channel": "render-loss",
       "status": "new",
-      "messages": ["Rendered the fallback of the extension \"${name}\", which has no matching renderer"],
+      "messages": [{"when": "no renderer matches the node", "text": "Rendered the fallback of the extension \"${name}\", which has no matching renderer"}, {"when": "a table cannot be drawn as a chart", "text": "${name} kept the table without a chart: ${reason}"}],
       "message_origin": "data_file",
-      "reports": "an extension node written through its fallback because no renderer matches it in the selected channel, whether or not its definition is registered (C2-X-035, C2-X-004, C2-H-076)",
-      "clauses": ["C2-H-076", "C2-X-004", "C2-X-035"]
+      "reports": "an extension node written through its fallback because no renderer matches it in the selected channel, whether or not its definition is registered (C2-X-035, C2-X-004, C2-H-076); also a table that `carve.tableChart` cannot draw and writes as the core does, at the cell, row or table that prevents the chart (C2-X-091)",
+      "clauses": ["C2-H-076", "C2-X-004", "C2-X-035", "C2-X-091"]
     },
     {
       "id": "extension-renderer-failed",

@@ -36,7 +36,7 @@ The JavaScript reference engine ships the standard extension factories in `@mark
 | Code groups | `::: code-group` of code blocks | `carve.codeGroup` | `codeGroup()` | The code blocks inside a div |
 | List tables | `::: list-table` of nested lists | `carve.listTable` | `listTable()` | The nested list |
 | Diagrams | fences `mermaid`, `chart`, `d2`, `dot`, `graphviz`, `plantuml`, `puml`, `vega-lite`, `wavedrom`, `abc` | `carve.fencedRender.<language>` | `mermaid()`, `chart()`, ..., `presets()` | The code block |
-| Charts from tables | a pipe table with `{chart=bar}`, `line` or `pie` | `carve.tableChart` | `tableChart()` | The table |
+| Charts from tables (0.2.4) | a pipe table with `{chart=bar}`, `line` or `pie` | `carve.tableChart` | `tableChart()` | The table |
 | Math blocks | fence `math` | `carve.mathBlock` | `mathBlock()` | The code block |
 | SVG images | fences `img`, `image` | `carve.imgFence.img`, `carve.imgFence.image` | `imgFence()` | The code block |
 | Wiki links | `:wiki[Page]`, `:wiki[Page\|Text]` | `carve.wiki` | `wikilinks()` | `Page\|Text` as plain text |

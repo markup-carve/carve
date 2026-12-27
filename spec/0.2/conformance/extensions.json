@@ -4063,7 +4063,10 @@
         }
       },
       "expected": {
-        "html": "<figure id=\"sales\" class=\"chart-figure\">\n  <figcaption>Sales by region</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Sales by region\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"Q1\",\"Q2\"],\"datasets\":[{\"label\":\"North\",\"data\":[120,135]},{\"label\":\"South\",\"data\":[98,104]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">Quarter</th><th scope=\"col\">North</th><th scope=\"col\">South</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Q1</td><td>120</td><td>98</td></tr>\n      <tr><td>Q2</td><td>135</td><td>104</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<figure id=\"sales\" class=\"chart-figure\">\n  <figcaption>Sales by region</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Sales by region\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"Q1\",\"Q2\"],\"datasets\":[{\"label\":\"North\",\"data\":[120,135]},{\"label\":\"South\",\"data\":[98,104]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">Quarter</th><th scope=\"col\">North</th><th scope=\"col\">South</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Q1</td><td>120</td><td>98</td></tr>\n      <tr><td>Q2</td><td>135</td><td>104</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4085,7 +4088,10 @@
         }
       },
       "expected": {
-        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"line\",\"data\":{\"labels\":[\"a\",\"b\"],\"datasets\":[{\"label\":\"v\",\"data\":[-3,4.50]}]}}</script></div>\n  <table chart=\"line\">\n    <thead>\n      <tr><th scope=\"col\">t</th><th scope=\"col\">v</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>a</td><td>-3</td></tr>\n      <tr><td>b</td><td>4.50</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"line\",\"data\":{\"labels\":[\"a\",\"b\"],\"datasets\":[{\"label\":\"v\",\"data\":[-3,4.50]}]}}</script></div>\n  <table chart=\"line\">\n    <thead>\n      <tr><th scope=\"col\">t</th><th scope=\"col\">v</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>a</td><td>-3</td></tr>\n      <tr><td>b</td><td>4.50</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4107,7 +4113,10 @@
         }
       },
       "expected": {
-        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"pie\",\"data\":{\"labels\":[\"A\",\"B\"],\"datasets\":[{\"label\":\"Share\",\"data\":[60,40]}]}}</script></div>\n  <table chart=\"pie\">\n    <thead>\n      <tr><th scope=\"col\">Part</th><th scope=\"col\">Share</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>A</td><td>60</td></tr>\n      <tr><td>B</td><td>40</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"pie\",\"data\":{\"labels\":[\"A\",\"B\"],\"datasets\":[{\"label\":\"Share\",\"data\":[60,40]}]}}</script></div>\n  <table chart=\"pie\">\n    <thead>\n      <tr><th scope=\"col\">Part</th><th scope=\"col\">Share</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>A</td><td>60</td></tr>\n      <tr><td>B</td><td>40</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4129,7 +4138,10 @@
         }
       },
       "expected": {
-        "html": "<p>See <a href=\"#t\">Table 1</a>.</p>\n<figure id=\"t\" class=\"chart-figure\" lang=\"de\">\n  <figcaption>Table 1: Parts <em>here</em></figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Table 1: Parts here\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n  <table class=\"wide\" chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<p>See <a href=\"#t\">Table 1</a>.</p>\n<figure id=\"t\" class=\"chart-figure\" lang=\"de\">\n  <figcaption>Table 1: Parts <em>here</em></figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"Table 1: Parts here\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n  <table class=\"wide\" chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4151,7 +4163,10 @@
         }
       },
       "expected": {
-        "html": "<ul>\n  <li>item\n    <figure class=\"chart-figure\">\n      <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n      <table chart=\"bar\">\n        <thead>\n          <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>x</td><td>1</td></tr>\n        </tbody>\n      </table>\n    </figure>\n  </li>\n</ul>\n<blockquote>\n  <figure class=\"chart-figure\">\n    <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n    <table chart=\"bar\">\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</blockquote>"
+        "html": "<ul>\n  <li>item\n    <figure class=\"chart-figure\">\n      <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n      <table chart=\"bar\">\n        <thead>\n          <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>x</td><td>1</td></tr>\n        </tbody>\n      </table>\n    </figure>\n  </li>\n</ul>\n<blockquote>\n  <figure class=\"chart-figure\">\n    <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[1]}]}}</script></div>\n    <table chart=\"bar\">\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n</blockquote>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4173,7 +4188,10 @@
         }
       },
       "expected": {
-        "html": "<figure class=\"chart-figure\">\n  <figcaption>A “b” &lt;c&gt;</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"A “b” &lt;c&gt;\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"<\\u0021-- \\\\ é\"],\"datasets\":[{\"label\":\"<\\/script> “q”\",\"data\":[1]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">&lt;/script&gt; “q”</th></tr>\n    </thead>\n    <tbody>\n      <tr><td><code>&lt;!--</code> \\ é</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<figure class=\"chart-figure\">\n  <figcaption>A “b” &lt;c&gt;</figcaption>\n  <div class=\"chart\" role=\"img\" aria-label=\"A “b” &lt;c&gt;\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"<\\u0021-- \\\\ é\"],\"datasets\":[{\"label\":\"<\\/script> “q”\",\"data\":[1]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">&lt;/script&gt; “q”</th></tr>\n    </thead>\n    <tbody>\n      <tr><td><code>&lt;!--</code> \\ é</td><td>1</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4370,7 +4388,10 @@
         }
       },
       "expected": {
-        "html": "<p>Text</p>"
+        "html": "<p>Text</p>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4392,7 +4413,10 @@
         }
       },
       "expected": {
-        "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <table id=\"p\" chart=\"bar\">\n      <caption>(a) P</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <table chart=\"bar\">\n      <caption>(b) Q</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>2</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figcaption>Figure 1: G</figcaption>\n</figure>"
+        "html": "<figure class=\"carve-figure-group\">\n  <figure class=\"carve-figure-panel\">\n    <table id=\"p\" chart=\"bar\">\n      <caption>(a) P</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>1</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figure class=\"carve-figure-panel\">\n    <table chart=\"bar\">\n      <caption>(b) Q</caption>\n      <thead>\n        <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>x</td><td>2</td></tr>\n      </tbody>\n    </table>\n  </figure>\n  <figcaption>Figure 1: G</figcaption>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {
@@ -4414,7 +4438,10 @@
         }
       },
       "expected": {
-        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[5]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>5</td></tr>\n    </tbody>\n  </table>\n</figure>"
+        "html": "<figure class=\"chart-figure\">\n  <div class=\"chart\" role=\"img\" aria-label=\"chart\"><script type=\"application/json\">{\"type\":\"bar\",\"data\":{\"labels\":[\"x\"],\"datasets\":[{\"label\":\"b\",\"data\":[5]}]}}</script></div>\n  <table chart=\"bar\">\n    <thead>\n      <tr><th scope=\"col\">a</th><th scope=\"col\">b</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>x</td><td>5</td></tr>\n    </tbody>\n  </table>\n</figure>",
+        "notReported": [
+          "extension-fallback-rendered"
+        ]
       }
     },
     {

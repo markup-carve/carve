@@ -654,7 +654,7 @@ flowchart LR
 ```
 :::
 
-With the table chart extension, `chart=bar`, `line` or `pie` on a table draws a chart from its numbers:
+With the table chart extension of Carve 0.2.4, `chart=bar`, `line` or `pie` on a table draws a chart from its numbers:
 
 ```crv
 {chart=bar}
