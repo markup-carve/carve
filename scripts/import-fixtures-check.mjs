@@ -24,8 +24,8 @@ const clauseCaseKinds = { bbcode: 'bbcode-import' }
 const clauseCaseEntries = new Map(read(join(spec, 'conformance/restore-capabilities.json')).cases.map(entry => [entry.id, entry]))
 const codes = new Set(read(join(spec, 'data/lint-rules.json')).rules.map(row => row.id))
 const options = new Set(read(join(spec, 'data/options.json')).options.map(row => row.name))
-const examples = new Set(read(join(spec, 'conformance/examples.json')).examples
-  .filter(entry => entry.document === 'import-html.md').map(entry => entry.id))
+const examples = new Map(read(join(spec, 'conformance/examples.json')).examples
+  .filter(entry => entry.document === 'import-html.md').map(entry => [entry.id, entry]))
 const clauseText = ['import-html.md', 'html.md', 'ast.md', 'tooling.md', 'writer.md', 'syntax-blocks.md', 'syntax-inline.md']
   .map(file => readFileSync(join(spec, file), 'utf8')).join('\n')
 const clauses = new Set([...clauseText.matchAll(/\bC2-[A-Z]-\d{3}\b/g)].map(match => match[0]))
@@ -69,6 +69,18 @@ function assertClauseCase(entry, format) {
   if (!staged.expected?.fixtures?.includes(entry.id)) fail(`${entry.id}: ${entry.origin.clauseCase} does not name this fixture`)
   if (!entry.clauses.some(clause => staged.clauses.includes(clause))) fail(`${entry.id}: no deciding clause from ${entry.origin.clauseCase}`)
 }
+/** A fixture of an example copies it: the same input, options, expected children and source. */
+export function assertExample(entry) {
+  const example = examples.get(entry.origin.example)
+  if (!example) fail(`${entry.id}: unknown HTML example ${entry.origin.example}`)
+  const pairs = [
+    ['another input', example.html, caseInput(entry)],
+    ['other options', example.options, entry.options],
+    ['other expected children', example.expected.children, entry.expected.tree?.children],
+    ['another expected source', example.expected.carve, entry.expected.carve],
+  ]
+  for (const [what, wanted, actual] of pairs) if (canonical(wanted) !== canonical(actual)) fail(`${entry.id}: ${what} than ${entry.origin.example}`)
+}
 function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
   if (entry.format !== format) fail(`${entry.id}: format differs from its manifest directory`)
   if (ids.has(entry.id)) fail(`duplicate case id ${entry.id}`)
@@ -87,7 +99,7 @@ function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
   if (entry.origin.clauseCase) assertClauseCase(entry, format)
   if (entry.origin.example) {
     if (format !== 'html') fail(`${entry.id}: HTML example origin in format ${format}`)
-    if (!examples.has(entry.origin.example)) fail(`${entry.id}: unknown HTML example ${entry.origin.example}`)
+    assertExample(entry)
     if (coveredExamples.has(entry.origin.example)) fail(`${entry.id}: duplicate example ${entry.origin.example}`)
     coveredExamples.add(entry.origin.example)
   }
@@ -103,7 +115,7 @@ function assertCase(entry, format, group, ids, coveredRows, coveredExamples) {
     else assertBbcodeRow(entry, group, name)
   }
   if (entry.expected.tree && !validateTree(entry.expected.tree)) {
-    fail(`${entry.id}: invalid 2.0 tree: ${JSON.stringify(validateTree.errors?.[0])}`)
+    fail(`${entry.id}: invalid 3.0 tree: ${JSON.stringify(validateTree.errors?.[0])}`)
   }
   const length = Buffer.byteLength(caseInput(entry))
   for (const loss of entry.expected.losses) {
@@ -256,7 +268,7 @@ export function checkImportFixtures() {
     for (const row of rows.keys()) if (!coveredRows.has(`${format}:${row}`)) fail(`missing ${format} rule row ${row}`)
   }
   assertClauseCaseFixtures(ids)
-  for (const example of examples) if (!coveredExamples.has(example)) fail(`missing HTML example ${example}`)
+  for (const example of examples.keys()) if (!coveredExamples.has(example)) fail(`missing HTML example ${example}`)
   assertLocalTests(ids)
   assertRatchet(previousManifest(), manifest, expected)
   return {
