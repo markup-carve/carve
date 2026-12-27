@@ -223,6 +223,22 @@ flowchart LR
 
 The diagram never disappears silently, and its source stays in the document. See [Output without JavaScript](./graceful-degradation) for every output format.
 
+## Charts from tables
+
+A `chart` fence holds its own copy of the numbers. The table chart extension reads them from an ordinary table instead, so the table and the chart cannot drift apart. Put `chart=bar`, `chart=line` or `chart=pie` on the table:
+
+```crv
+{#sales chart=bar}
+|= Quarter |= North |= South |
+| Q1 | 120 | 98 |
+| Q2 | 135 | 104 |
+^ Sales by region
+```
+
+The first column gives the labels. Each further column is one series, named by its header. The chart stands above the table, both share the caption, and a link to the table still works. Without the extension, readers see the table.
+
+Data cells hold plain numbers such as `1200`, `-3` or `4.5`. If the table has anything else in a data cell, a merged cell, or no header row, it stays a table and the renderer reports why. A pie chart takes one data column. See [Charts from tables](./extension-contract#charts-from-tables) for the output and the options.
+
 ## Enabling
 
 Diagram extensions are off by default. Whoever runs the renderer turns on the ones they want.
@@ -233,7 +249,9 @@ On the command line, name each extension in a JSON list:
 carve render --extensions '["carve.fencedRender.mermaid", "carve.fencedRender.chart"]' page.crv > page.html
 ```
 
-The other names follow the same pattern: `carve.fencedRender.d2`, `carve.fencedRender.graphviz`, `carve.fencedRender.plantuml`, `carve.fencedRender.vega-lite` and so on, one for each fence name in the table above.
+Charts from tables have the name `carve.tableChart`.
+
+The other fence names follow the same pattern: `carve.fencedRender.d2`, `carve.fencedRender.graphviz`, `carve.fencedRender.plantuml`, `carve.fencedRender.vega-lite` and so on, one for each fence name in the table above.
 
 In JavaScript, register the extensions and pass them to the render call:
 
