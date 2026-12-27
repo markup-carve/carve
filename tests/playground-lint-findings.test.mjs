@@ -77,3 +77,12 @@ test('one fix and all fixes rewrite the source', () => {
   assert.deepEqual(fixEvery(source, keepCase), { text: 'A *b* and *c*.\n\n[x](#Nope)\n', remaining: 1 })
   assert.equal(fixOne(source, lintFindings(source, keepCase)[2]), null)
 })
+
+test('a heading that holds nothing but its closing run offers no fix', () => {
+  for (const heading of ['{.a}\n= ##\n', '> {.a}\n> = ##\n']) {
+    const found = lintFindings(heading, keepCase)
+    assert.deepEqual(found.map(({ diagnostic, fixable }) => [diagnostic.code, fixable]), [['heading-closing-hashes', false]], heading)
+    assert.equal(countFixable(heading, keepCase, found), 0)
+  }
+  assert.deepEqual(lintFindings('= a ##\n\n= # ##\n', keepCase).map(({ fixable }) => fixable), [true, true])
+})
