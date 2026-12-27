@@ -816,6 +816,53 @@
       },
       "causes": [
         {
+          "id": "djot-empty-heading-in-container",
+          "summary": "An empty heading that a container drops is reported",
+          "cases": [
+            "ticket-carve-8879",
+            "ticket-carve-8879-div"
+          ],
+          "tickets": [
+            "markup-carve/carve#8879"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-authored-class",
+          "summary": "An authored class of a task list or of math stays apart from the built-in class",
+          "cases": [
+            "ticket-carve-rs-6391"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#6391"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
+          "id": "djot-task-heading-line",
+          "summary": "A heading line stays in the list or code block below a task item",
+          "cases": [
+            "ticket-carve-rs-6388",
+            "ticket-carve-rs-6388-heading"
+          ],
+          "tickets": [
+            "markup-carve/carve-rs#6388"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "djot-writer-lint-8355",
           "summary": "Canonical escapes on reported text (carve#8355)",
           "cases": [
