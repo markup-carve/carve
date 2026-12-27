@@ -1767,20 +1767,20 @@ Measured on the engine `main` heads carve-js `eabf214f`, carve-php `0f1bab44` an
 
 ## Engine gaps for losses in a caption below a comment
 
-Measured on carve-js `2e98da35`, carve-php `e79067cc` and carve-rs `92524f73`.
+Measured on the engine `main` heads carve-js `c9e588dc`, carve-php `baed68a4` and carve-rs `f2b113b7`.
 
 | Case | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9433 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8117004499) | pass | differs | differs |
-| CC-9434 | [#8903](https://github.com/markup-carve/carve/issues/8903) | differs | differs | differs |
+| CC-9434 | [#8903](https://github.com/markup-carve/carve/issues/8903) | pass | pass | differs |
 
 ## Engine gaps for a joined cell beside a row span
 
-Measured on carve-js `2e98da35`, carve-php `91baccc` and a carve-rs `main` build of 27 December.
+Measured on the engine `main` heads carve-js `c9e588dc`, carve-php `baed68a4` and carve-rs `f2b113b7`.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9458, CC-9459 | [#8905](https://github.com/markup-carve/carve/issues/8905) | differs | differs | differs |
+| CC-9458, CC-9459 | [#8905](https://github.com/markup-carve/carve/issues/8905) | pass | differs | differs |
 
 ## Engine gaps for a link in front of a line comment
 
@@ -1788,4 +1788,4 @@ For [#8883](https://github.com/markup-carve/carve/issues/8883), carve-js `eabf21
 
 ## Engine gaps for the reports of joined code spans
 
-Clause cases CC-9435 to CC-9438 come from [#8861](https://github.com/markup-carve/carve/issues/8861). carve-js `2e98da35` writes the source of all four, but reports too much in two: the div around the title in CC-9435 and the first of the two joined spans in CC-9438 ([carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8106490224)). carve-php `e79067cc` and carve-rs `92524f73` pass all four.
+Clause cases CC-9435 to CC-9438 come from [#8861](https://github.com/markup-carve/carve/issues/8861). carve-js `c9e588dc` writes the source of all four, but reports too much in two: the div around the title in CC-9435 and the first of the two joined spans in CC-9438 ([carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8106490224)). carve-php `baed68a4` and carve-rs `f2b113b7` pass all four.
