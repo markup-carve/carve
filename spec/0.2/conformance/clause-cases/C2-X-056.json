@@ -86,7 +86,7 @@
     }
    },
    "expected": {
-    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">A</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">B</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A\"><p>a</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"B\"><p>b</p></div></div>"
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\" checked><label for=\"tabs-1-0\">A</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\"><label for=\"tabs-1-1\">B</label><div class=\"tab-panel\" role=\"group\" aria-label=\"A\"><p>a</p></div><div class=\"tab-panel\" k=\"v\" role=\"group\" aria-label=\"B\"><p>b</p></div></div>"
    },
    "from": []
   },
@@ -169,6 +169,29 @@
    },
    "expected": {
     "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"false\" aria-controls=\"tabs-1-0-panel\" tabindex=\"-1\">A</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"true\" aria-controls=\"tabs-1-1-panel\">B</button><button type=\"button\" role=\"tab\" id=\"tabs-1-2\" aria-selected=\"false\" aria-controls=\"tabs-1-2-panel\" tabindex=\"-1\">C</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\" hidden><p>a</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-1-panel\" aria-labelledby=\"tabs-1-1\"><p>b</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-2-panel\" aria-labelledby=\"tabs-1-2\" hidden><p>c</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9432",
+   "clauses": [
+    "C2-X-056",
+    "C2-H-013"
+   ],
+   "why": "C2-X-056: The key compares as an attribute name does (C2-H-013).",
+   "summary": "a selected key in another case marks the tab and is not written",
+   "kind": "render",
+   "input": ":::: tabs\n::: tab \"One\"\nF\n:::\n\n{Selected=x}\n::: tab \"Data: Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": "standard"
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"group\" aria-label=\"Tabs\"><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-0\"><label for=\"tabs-1-0\">One</label><input type=\"radio\" name=\"tabs-1\" id=\"tabs-1-1\" checked><label for=\"tabs-1-1\">Data: Two</label><div class=\"tab-panel\" role=\"group\" aria-label=\"One\"><p>F</p></div><div class=\"tab-panel\" role=\"group\" aria-label=\"Data: Two\"><p>S</p></div></div>"
    },
    "from": []
   }

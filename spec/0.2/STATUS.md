@@ -1731,4 +1731,4 @@ The row of `snippet-in-heading-id` gets its `fix`, and C2-N-097 states what the 
 
 ## The attributes of a single tab
 
-The ruling on [#8878](https://github.com/markup-carve/carve/issues/8878) writes the authored attributes of a tab on its panel (C2-X-047) and keeps a replaced panel id with its group (C2-X-048). carve-js, carve-php and carve-rs drop them up to 0.2.3. Clause cases CC-9425 to CC-9429 state it for the `css`, `aria` and static output.
+The ruling on [#8878](https://github.com/markup-carve/carve/issues/8878) writes the authored attributes of a tab on its panel (C2-X-047) and keeps a replaced panel id with its group (C2-X-048). carve-js, carve-php and carve-rs drop them up to 0.2.3. Clause cases CC-9425 to CC-9432 state it for the `css`, `aria` and static output.

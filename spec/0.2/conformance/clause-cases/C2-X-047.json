@@ -281,9 +281,10 @@
   {
    "id": "CC-9428",
    "clauses": [
-    "C2-X-047"
+    "C2-X-047",
+    "C2-X-044"
    ],
-   "why": "C2-X-047: In `aria` mode the authored id takes the place of the generated panel id, where the panel writes it and in the `aria-controls` of its button; the language, the direction and the other authored attributes follow the generated `aria-labelledby`, and an authored `hidden` takes the place of the generated one.",
+   "why": "C2-X-047: In `aria` mode the panel writes its generated attributes in the order of C2-X-043, the authored classes after `tab-panel`, and then the language, the direction and the other authored attributes before `hidden`. There the authored id takes the place of the generated panel id, on the panel and in the `aria-controls` of its button, unless it is empty or holds ASCII white space C2-X-044: The language and the direction of a tab stand on its panel and on its label, after `for`, or on its button in `aria` mode, after `aria-controls`.",
    "summary": "in aria mode an authored tab id is the panel id its button controls",
    "kind": "render",
    "input": ":::: tabs\n{#one .wide data-k=v}\n::: tab \"One\"\nF\n:::\n\n{:fr}\n{#two hidden=x}\n::: tab \"Two\"\nS\n:::\n::::\n",
@@ -301,6 +302,58 @@
    },
    "expected": {
     "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"one\">One</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"two\" lang=\"fr\" tabindex=\"-1\">Two</button><div class=\"tab-panel wide\" role=\"tabpanel\" id=\"one\" aria-labelledby=\"tabs-1-0\" data-k=\"v\"><p>F</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"two\" aria-labelledby=\"tabs-1-1\" lang=\"fr\" hidden=\"x\"><p>S</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9430",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: an authored `role` takes the place of `role=\"tabpanel\"`, an authored `aria-label` or `aria-labelledby` the place of the generated `aria-labelledby`, and an authored `hidden` the place of the generated one.",
+   "summary": "in aria mode an authored role and name of a tab replace those of its panel",
+   "kind": "render",
+   "input": ":::: tabs\n{role=region aria-label=Mine}\n::: tab \"One\"\nF\n:::\n\n{aria-labelledby=h}\n::: tab \"Two\"\nS\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">One</button><button type=\"button\" role=\"tab\" id=\"tabs-1-1\" aria-selected=\"false\" aria-controls=\"tabs-1-1-panel\" tabindex=\"-1\">Two</button><div class=\"tab-panel\" id=\"tabs-1-0-panel\" role=\"region\" aria-label=\"Mine\"><p>F</p></div><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-1-panel\" aria-labelledby=\"h\" hidden><p>S</p></div></div>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9431",
+   "clauses": [
+    "C2-X-047"
+   ],
+   "why": "C2-X-047: In `aria` mode the panel writes its generated attributes in the order of C2-X-043, the authored classes after `tab-panel`, and then the language, the direction and the other authored attributes before `hidden`. There the authored id takes the place of the generated panel id, on the panel and in the `aria-controls` of its button, unless it is empty or holds ASCII white space",
+   "summary": "in aria mode an authored id that aria-controls cannot name leaves the generated panel id",
+   "kind": "render",
+   "input": ":::: tabs\n{id=\"one two\"}\n::: tab \"One\"\nF\n:::\n::::\n",
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ],
+    "renderers": {
+     "carve.tabs": {
+      "standard": {
+       "mode": "aria"
+      }
+     }
+    }
+   },
+   "expected": {
+    "html": "<div class=\"tabs\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" role=\"tab\" id=\"tabs-1-0\" aria-selected=\"true\" aria-controls=\"tabs-1-0-panel\">One</button><div class=\"tab-panel\" role=\"tabpanel\" id=\"tabs-1-0-panel\" aria-labelledby=\"tabs-1-0\"><p>F</p></div></div>"
    },
    "from": []
   }
