@@ -596,6 +596,166 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9479",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way",
+   "summary": "A lone CR at the end of a heading is reported behind a paragraph that holds only a soft break",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "heading",
+        "level": 2,
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ">\n>\n> == a\r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9480",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way",
+   "summary": "A lone CR at the end of a line inside a wrapper is reported beside a second soft break",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*a\r\n\n*}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9481",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way",
+   "summary": "A lone CR at the end of a heading is reported behind a wrapper of two soft breaks",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 1,
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "a\r"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "= {*\n\n  *}a\r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
