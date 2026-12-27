@@ -10,7 +10,9 @@ import { renderMathIn } from '../../render-math.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { finishShortLines } from '../../shiki-editor-source.js'
 // @ts-expect-error - local ESM helper without TS resolution context
-import { encodeShare, decodeShare } from '../../share-link.js'
+import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { createDraftStore } from '../../playground-draft.js'
 import { render, parse, lint, format, fix, fixEdits, encodeTree, VERSION } from '../../engine.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { applyByteEdits, byteToUtf16, type ByteEdit } from '../editor/offsets'
@@ -107,28 +109,23 @@ function flashShareStatus(state: 'copied' | 'error', message: string): void {
   clearTimeout(shareStatusTimer)
   shareStatusTimer = setTimeout(() => { shareState.value = 'idle'; shareMessage.value = '' }, 2500)
 }
-// The draft keeps the shared flag, so a document that came from a link keeps raw HTML off after a reload.
-const DRAFT_KEY = 'carve-playground-draft'
+const draftStore = createDraftStore({
+  storage: () => localStorage,
+  dropLink: () => {
+    // Only a share fragment: the page may already show the address of another one.
+    if (isShareFragment(window.location.hash)) window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+  },
+})
 let draftReady = false
 let draftTimer: ReturnType<typeof setTimeout> | undefined
-function readDraft(): { source: string; shared: boolean } | null {
-  try {
-    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null')
-    if (!draft || typeof draft !== 'object' || typeof draft.source !== 'string') return null
-    return { source: draft.source, shared: draft.shared !== false }
-  } catch {
-    return null
-  }
-}
 function writeDraft(): void {
   clearTimeout(draftTimer)
   draftTimer = undefined
-  if (!draftReady) return
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v: 1, source: source.value, shared: fromSharedLink.value })) }
-  catch { /* Storage blocked or full: the draft is not kept. */ }
+  if (draftReady) draftStore.write(source.value, fromSharedLink.value)
 }
 function saveDraft(): void {
   if (!draftReady) return
+  if (draftStore.savesNow(source.value)) { writeDraft(); return }
   clearTimeout(draftTimer)
   draftTimer = setTimeout(writeDraft, 400)
 }
@@ -137,10 +134,10 @@ function flushDraft(): void {
   if (draftTimer !== undefined) writeDraft()
 }
 watch([source, fromSharedLink], saveDraft)
-// A share link in the URL wins over the saved draft.
+// A share link in the URL wins over the saved draft, which stays until the shared document is edited.
 async function restoreState(): Promise<void> {
   if (await applyShareLink()) return
-  const draft = readDraft()
+  const draft = draftStore.read()
   if (!draft || draft.source === source.value) return
   fromSharedLink.value = draft.shared
   rawHtmlEnabled.value = false
@@ -151,7 +148,7 @@ async function restoreState(): Promise<void> {
 function resetToDemo(): void {
   clearTimeout(draftTimer)
   draftReady = false
-  try { localStorage.removeItem(DRAFT_KEY) } catch { /* nothing stored */ }
+  draftStore.clear()
   // A reload, not an edit: undo could otherwise bring a shared document back into an untainted session.
   window.location.replace(`${window.location.pathname}${window.location.search}`)
 }
@@ -160,7 +157,9 @@ async function applyShareLink(): Promise<boolean> {
   const state = await decodeShare(window.location.hash)
   if (!state) return false
   fromSharedLink.value = true
-  source.value = state.source
+  // The editor joins lines with \n, and that alone is no edit of the shared document.
+  source.value = state.source.replace(/\r\n?/g, '\n')
+  draftStore.linkOpened(source.value)
   const saved = state.options ?? {}
   profile.value = safeValue(saved.profile, profileValues, 'full')
   headingIds.value = safeValue(saved.headingIds, headingValues, 'keep-case')
@@ -173,12 +172,18 @@ async function applyShareLink(): Promise<boolean> {
   return true
 }
 async function copyShareLink(): Promise<void> {
-  const encoded = await encodeShare({ source: source.value, engine: engine.value, options: options.value, output: output.value })
+  const shared = source.value
+  const encoded = await encodeShare({ source: shared, engine: engine.value, options: options.value, output: output.value })
   if (!encoded) { flashShareStatus('error', 'Too long to share as a link'); return }
   const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${encoded}`
-  window.history.replaceState(null, '', url)
+  // An edit made while the link was encoded: a reload must not open the older text.
+  const current = source.value === shared
+  if (current) {
+    window.history.replaceState(null, '', url)
+    draftStore.linkCopied(shared)
+  }
   try { await navigator.clipboard.writeText(url); flashShareStatus('copied', 'Link copied') }
-  catch { flashShareStatus('copied', 'Link is in the address bar') }
+  catch { flashShareStatus(current ? 'copied' : 'error', current ? 'Link is in the address bar' : 'The document changed, copy again') }
 }
 let formattedText: string | null = null
 async function formatSource(): Promise<void> {
