@@ -75,7 +75,7 @@ two
 
 **U-130** <Badge type="danger" text="report" /> <Badge type="warning" text="silent" /> An unclosed code fence inside a quoted line block keeps the following lazy line as code in 0.1. The sample, `::: |` followed by a tab and `x`, writes four `&nbsp;` before `x` in both versions.
 
-**What to do:** Nothing for this sample: both versions render it alike, so `carve upgrade` writes no record. It reports the shapes that do change, such as the unclosed fence above or trailing no-break spaces on a line; review those by hand.
+**What to do:** Nothing for this sample: both versions render it alike, so `carve upgrade` writes no record. It reports the shapes that do change, such as the unclosed fence above or ordinary spaces at the end of a line, which 0.1 wrote as `&nbsp;`; review those by hand.
 
 :::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite","lint":"0.1 source demonstrates a spelling the 0.2 linter reports"} -->
