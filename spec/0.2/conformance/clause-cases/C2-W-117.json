@@ -9991,6 +9991,156 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9469",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
+   "summary": "the closing fence of a raw block written as text is text, so the paragraph and the code block behind it read back (carve#8919)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "raw_block",
+      "format": "=1",
+      "value": "a\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     },
+     {
+      "type": "code_block",
+      "value": "a\n"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\```==1\na\n\\```\n\nb\n\n```\na\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/format"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9470",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
+   "summary": "a fence and a line comment in the value of a raw block written as text are text (carve#8919)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "raw_block",
+      "format": "1",
+      "value": "```\n%% c\n"
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b"
+       }
+      ]
+     },
+     {
+      "type": "code_block",
+      "value": "a\n"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\`\\`\\`\\`=1\n\\```\n\\%% c\n\\`\\`\\`\\`\n\nb\n\n```\na\n```\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/format"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9471",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
+   "summary": "a footnote stays where it holds a raw block whose format reads back as its first word (carve#8919)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "n"
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "q",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "raw_block",
+        "format": "a b",
+        "value": "x\n"
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "n\n\n[^q]: ```=a b\n  x\n  ```\n\n  b\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/children/0/format"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
