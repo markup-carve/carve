@@ -816,6 +816,22 @@
       },
       "causes": [
         {
+          "id": "djot-empty-heading-in-container",
+          "summary": "An empty heading that a container drops is reported",
+          "cases": [
+            "ticket-carve-8879",
+            "ticket-carve-8879-div"
+          ],
+          "tickets": [
+            "markup-carve/carve#8879"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 0
+          }
+        },
+        {
           "id": "djot-writer-lint-8355",
           "summary": "Canonical escapes on reported text (carve#8355)",
           "cases": [
