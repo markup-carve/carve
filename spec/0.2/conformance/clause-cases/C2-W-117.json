@@ -10143,6 +10143,291 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9473",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of a CR at the end of a line (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\r"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "<===>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> a\r\n>\n> \\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9474",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of a soft break at the end of its paragraph (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[z](u)"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "<===>"
+       },
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\[z](u)\n\n\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9475",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of the spacing of a list of one item (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "loose",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "<===>"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "- \\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/spacing"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9476",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of an empty paragraph (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": []
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "<===>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> \\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9477",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of a heading level above 6 (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "heading",
+      "level": 77,
+      "children": [
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "====== \\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/level"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9478",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of a group label that holds a bracket (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "groupLabel": "a]b",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "<===>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":::\n\\<\\=\\=\\=\\>\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/groupLabel"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
