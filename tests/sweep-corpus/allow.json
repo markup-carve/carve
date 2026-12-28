@@ -1,21 +1,5 @@
 {
-  "js": {
-    "export-ansi/pack/attributes-01.json/attributes-326d7931cabd": "carve#8923",
-    "export-markdown/pack/attributes-01.json/attributes-326d7931cabd": "carve#8923",
-    "export-plain/pack/attributes-01.json/attributes-326d7931cabd": "carve#8923",
-    "format/pack/guards-01.json/guards-204ff6c33b47": "carve#8923",
-    "format/pack/guards-01.json/guards-4a7b1e167c89": "carve#8923",
-    "format/pack/guards-01.json/guards-780fad1838c4": "carve#8923",
-    "format/pack/guards-01.json/guards-7f3160204efd": "carve#8923",
-    "format/pack/guards-01.json/guards-93de5c4712a5": "carve#8923",
-    "format/pack/guards-01.json/guards-e53b08bc818d": "carve#8923",
-    "format/pack/inline-01.json/inline-419601d8ce55": "carve#8923",
-    "format/pack/inline-01.json/inline-695a45823252": "carve#8923",
-    "format/pack/inline-01.json/inline-942c657582d4": "carve#8923",
-    "format/pack/inline-01.json/inline-c53f5239a1dc": "carve#8923",
-    "import/examples.json/html-71/rendered-html": "carve#8923",
-    "import/examples.json/syntax-blocks-139/rendered-html": "carve#8923"
-  },
+  "js": {},
   "php": {
     "export-ansi/pack/attributes-01.json/attributes-326d7931cabd": "carve#8923",
     "export-markdown/pack/attributes-01.json/attributes-326d7931cabd": "carve#8923",
