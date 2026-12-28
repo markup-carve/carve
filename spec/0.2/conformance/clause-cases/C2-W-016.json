@@ -648,7 +648,8 @@
       "path": "/children/0/children/1/children/0/value"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -700,7 +701,8 @@
       "path": "/children/0/children/0/children/2"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   },
@@ -753,7 +755,8 @@
       "path": "/children/0/children/1/value"
      }
     ],
-    "diagnosticsComplete": true
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
    },
    "from": []
   }
