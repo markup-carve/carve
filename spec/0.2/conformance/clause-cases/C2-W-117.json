@@ -12221,6 +12221,297 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9520",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "text that starts with a line feed cuts the attribute line off its paragraph, so the attributes are lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#a}\n\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9521",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a paragraph that holds only an empty strong loses its attributes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "strong",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x\n\n{#a}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/attrs"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9522",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a paragraph that holds only a line comment loses its attributes beside another loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": " x"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " x\n\n{#a}\n%% k\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/attrs"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9523",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the attributes and the language of a caption paragraph are both lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "id": "q"
+         },
+         "lang": "fr",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> y\n^ z\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/lang"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9524",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a caption paragraph loses its attributes behind an empty text",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "id": "a"
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": ""
+          },
+          {
+           "type": "strong",
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> y\n^ *b*\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
