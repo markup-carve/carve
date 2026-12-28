@@ -13072,6 +13072,72 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9530",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link around an image stays a link behind a reference without a definition whose text lost a space",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": " [text][nope]"
+       },
+       {
+        "type": "link",
+        "key": "ref",
+        "namespace": "link",
+        "refForm": "full",
+        "href": "u",
+        "children": [
+         {
+          "type": "image",
+          "key": "ref",
+          "namespace": "link",
+          "refForm": "full",
+          "src": "u",
+          "alt": "i"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "ref",
+      "namespace": "link",
+      "href": "u"
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "two",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " \\[text]\\[nope][![i][ref]][ref]\n\n[ref]: u\n\n[two]: u\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
