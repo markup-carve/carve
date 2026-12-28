@@ -93,7 +93,10 @@ test('many findings are judged like single ones', () => {
   const headings = [0, 1, 2, 3, 4, 5].flatMap((n) => [`= Alpha${n} {{ $ver }}\n`, `= Alpha${n} Beta {{ $ver }}\n`, '= {{ $ver }}\n', `> = Gamma${n} {{ $ver }}\n`])
   const source = `{$ver}: Beta\n\n${[...headings, ...Array(6).fill(fences).flat()].join('\n')}`
   const numbered = '\n= Alpha0 {{ $ver }}-2\n\n= Alpha0 Beta-2 Beta\n'
-  for (const document of [source, source + numbered, `${source}\n[x](#Missing)\n`]) {
+  // Directly below the item text, a fence has a fix of its own, but fix() gives up on it.
+  const tight = `- a\n  ${fences[0].replaceAll('\n', '\n  ').trimEnd()}\n\n`
+  const distinct = Array.from({ length: 42 }, (_, n) => `= Test${n} {{ $ver }}\n`).join('\n')
+  for (const document of [source, source + numbered, `${source}\n[x](#Missing)\n`, tight + source, `{$ver}: Beta\n\n${tight}${distinct}`]) {
     const found = lintFindings(document, keepCase)
     assert.ok(found.length > 40)
     assert.deepEqual(found.map(({ fixable }) => fixable), found.map((finding) => fixOne(document, finding) !== null))

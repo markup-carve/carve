@@ -36,7 +36,7 @@ function fixableTest(source: string, diagnostics: LintDiagnostic[], options: Lin
   const fixedFences = fences.length ? batchFixed(source, FENCE, fences, options).fixed : null
   // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
   const headings = options.headingIds === 'keep-case' ? many(HEADING) : []
-  const fixedHeadings = headings.length ? headingsWithOwnFix(source, headings, options, lookUp) : null
+  const fixedHeadings = headings.length ? headingsWithOwnFix(source, headings, options, lookUp, diagnostics.some(({ code }) => code === FENCE)) : null
   let tree: unknown
   return (diagnostic) => {
     if (diagnostic.code === FENCE) return fixedFences?.has(diagnostic) || lookUp(diagnostic)
@@ -59,8 +59,10 @@ function batchFixed(source: string, code: string, found: LintDiagnostic[], optio
 }
 
 /** fix() runs several passes, so it also fixes headings whose ID only an earlier pass set free; those are looked up. */
-function headingsWithOwnFix(source: string, found: LintDiagnostic[], options: LintOptions, lookUp: (diagnostic: LintDiagnostic) => boolean): Set<LintDiagnostic> {
+function headingsWithOwnFix(source: string, found: LintDiagnostic[], options: LintOptions, lookUp: (diagnostic: LintDiagnostic) => boolean, withFences: boolean): Set<LintDiagnostic> | null {
   const { output, fixed } = batchFixed(source, HEADING, found, options)
+  // fix() always rewrites fences too, and one it cannot rewrite makes it give up the headings.
+  if (withFences && output === source) return null
   if (!fixed.size) return fixed
   const tree = parse(output, options)
   const before = renderedIds(source, options)
