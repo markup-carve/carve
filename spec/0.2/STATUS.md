@@ -1855,3 +1855,12 @@ Measured on the engine `main` heads carve-js `3149790b`, carve-php `1f7f285c` an
 | CC-9516, CC-9517 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | pass | pass |
 | CC-9518 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | differs | differs |
 | CC-9519 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | pass | differs |
+
+## Engine gaps for an extension with a source beside another loss
+
+Measured on the engine `main` heads carve-js `3149790b`, carve-php `1f7f285c` and carve-rs `eec453cb`. In CC-9525 carve-js also reports two extensions that read back (C2-W-124). In CC-9527 a backslash goes into the source of the extension, and the text behind it reads back as a link.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9525 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8142616025) | differs | pass | pass |
+| CC-9527 | [#8952](https://github.com/markup-carve/carve/issues/8952) | differs | pass | differs |
