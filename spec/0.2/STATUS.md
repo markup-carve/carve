@@ -1806,3 +1806,29 @@ Clause cases CC-9435 to CC-9438 come from [#8861](https://github.com/markup-carv
 ## Engine gaps for charts from tables
 
 The extension cases EXT-188 to EXT-206 come from [#8915](https://github.com/markup-carve/carve/issues/8915) and check `carve.tableChart` (C2-X-091). No engine at the baseline heads has the extension.
+
+## Engine gaps for a count that loses more than one mark
+
+Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` and carve-rs `243632ea`. carve-php and carve-rs also report three cells that read back (C2-W-124). carve-rs reports the one count three times, at `span`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9467 | [#8905](https://github.com/markup-carve/carve/issues/8905) | pass | differs | differs |
+
+## Engine gaps for a raw block written as text and a text of nested brackets
+
+Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` and carve-rs `243632ea`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9469 to CC-9471 | [#8919](https://github.com/markup-carve/carve/issues/8919) | pass | pass | differs |
+| CC-9482 to CC-9484 | [#8919](https://github.com/markup-carve/carve/issues/8919), second part | pass | differs | differs |
+
+## Engine gaps for a text or a lone CR beside another loss
+
+Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` and carve-rs `243632ea`. In CC-9473 carve-php writes `\<\=\==>` for `\<\=\=\=\>`. The text reads back and the report is the stated one, but `fmt` drops the CR of the source, so the replay does not accept the other backslashes (C2-W-166). In CC-9479 carve-php also reports the heading, which reads back (C2-W-124).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9473 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
+| CC-9479 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
