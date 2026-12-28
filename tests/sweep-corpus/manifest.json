@@ -27,36 +27,14 @@
     "split": 9
   },
   "allowed": {
-    "js": 15,
-    "php": 58,
-    "rs": 16
+    "js": 0,
+    "php": 43,
+    "rs": 1
   },
   "pending": {
-    "js": [
-      "format/pack/guards-01.json/guards-204ff6c33b47",
-      "format/pack/guards-01.json/guards-4a7b1e167c89",
-      "format/pack/guards-01.json/guards-780fad1838c4",
-      "format/pack/guards-01.json/guards-7f3160204efd",
-      "format/pack/guards-01.json/guards-93de5c4712a5",
-      "format/pack/guards-01.json/guards-e53b08bc818d",
-      "format/pack/inline-01.json/inline-419601d8ce55",
-      "format/pack/inline-01.json/inline-695a45823252",
-      "format/pack/inline-01.json/inline-942c657582d4",
-      "format/pack/inline-01.json/inline-c53f5239a1dc",
-      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
-    ],
-    "php": [
-      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
-    ],
-    "rs": [
-      "export-ansi/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-markdown/pack/attributes-01.json/attributes-326d7931cabd",
-      "export-plain/pack/attributes-01.json/attributes-326d7931cabd"
-    ]
+    "js": [],
+    "php": [],
+    "rs": []
   },
   "sample": 2000,
   "accepted": [
@@ -195,6 +173,10 @@
     {
       "ticket": "carve#8894",
       "cases": 26
+    },
+    {
+      "ticket": "carve#8923",
+      "cases": 15
     }
   ],
   "added": [
