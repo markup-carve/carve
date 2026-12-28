@@ -13204,6 +13204,114 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9534",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link behind a copied citation that holds the same link is kept by a backslash",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "citation_group",
+        "raw": "[@k, \\] [OK](ka)]",
+        "children": [
+         {
+          "type": "citation",
+          "key": "j",
+          "namespace": "citation"
+         }
+        ]
+       },
+       {
+        "type": "link",
+        "href": "ka",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\[@k, \\] [OK](ka)][OK](ka)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9535",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link behind a copied citation is kept by a backslash",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "citation_group",
+        "raw": "[@k]",
+        "children": [
+         {
+          "type": "citation",
+          "key": "j",
+          "namespace": "citation"
+         }
+        ]
+       },
+       {
+        "type": "link",
+        "href": "ka",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\[@k][OK](ka)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
