@@ -1832,6 +1832,8 @@ Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` an
 |---|---|---|---|---|
 | CC-9473 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
 | CC-9479 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
+| CC-9528 | [#8916](https://github.com/markup-carve/carve/issues/8916) | passes with carve-js#7026 | differs | differs |
+| CC-9529 | [#8916](https://github.com/markup-carve/carve/issues/8916) | passes with carve-js#7026 | pass | differs |
 
 ## Engine gaps for links, breaks and attributes beside another loss
 
