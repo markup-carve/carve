@@ -12789,6 +12789,289 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9525",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "an extension that a blank line splits is the lost one, not an extension with a source or an equal name behind it",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "a.b",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "text",
+          "value": "m\n\nn"
+         },
+         {
+          "type": "link",
+          "href": "ka",
+          "children": [
+           {
+            "type": "text",
+            "value": "OK"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "inline_extension",
+        "name": "a.b",
+        "children": [],
+        "version": "1",
+        "fallback": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "[OK](zz)"
+        }
+       },
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "text",
+          "value": "m"
+         },
+         {
+          "type": "link",
+          "href": "kb",
+          "children": [
+           {
+            "type": "text",
+            "value": "OK"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "inline_extension",
+        "name": "a.b",
+        "children": [],
+        "version": "1",
+        "fallback": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "[OK](zz)"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":wiki[m\n\nn[OK](ka)]:wiki[[OK](zz)]:wiki[m[OK](kb)]:wiki[[OK](zz)]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9526",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a lost extension is reported although the source it holds reads back as one of its name",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "a.b",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "inline_extension",
+          "name": "a.b",
+          "children": [],
+          "version": "1",
+          "fallback": [
+           {
+            "type": "text",
+            "value": "q"
+           }
+          ],
+          "source": {
+           "form": "inline",
+           "name": "wiki",
+           "body": "[OK](kaa)"
+          }
+         },
+         {
+          "type": "text",
+          "value": "a\n\nb"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "link",
+        "href": "kaa",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "a\n\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":wiki[:wiki[[OK](kaa)]a\n\nb] [OK](kaa)a\n\nb\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9527",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a copied source takes no escape beside a loss; the equal link in a text behind it does",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "a.b",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\n\nb"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "inline_extension",
+        "name": "a.b",
+        "children": [],
+        "version": "1",
+        "fallback": [
+         {
+          "type": "text",
+          "value": "q"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "wiki",
+         "body": "[OK](ka)"
+        }
+       },
+       {
+        "type": "text",
+        "value": " [OK](ka)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nb :wiki[[OK](ka)] \\[OK](ka)\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
