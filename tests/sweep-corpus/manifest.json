@@ -28,8 +28,8 @@
   },
   "allowed": {
     "js": 0,
-    "php": 58,
-    "rs": 16
+    "php": 43,
+    "rs": 1
   },
   "pending": {
     "js": [],
