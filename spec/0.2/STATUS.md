@@ -1824,14 +1824,6 @@ Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` an
 | CC-9469 to CC-9471 | [#8919](https://github.com/markup-carve/carve/issues/8919) | pass | pass | differs |
 | CC-9482 to CC-9484 | [#8919](https://github.com/markup-carve/carve/issues/8919), second part | pass | differs | differs |
 
-## Engine gaps for the marks of spans in a joined table row
-
-Measured on carve-js `9e42055b`, which leaves out the report of the moved `^` in CC-9514 and of the metadata in CC-9515. carve-php `a1e9a33e` passes both. carve-rs is not measured.
-
-| Cases | Ticket | carve-js | carve-php | carve-rs |
-|---|---|---|---|---|
-| CC-9514, CC-9515 | [carve-js#7020](https://github.com/markup-carve/carve-js/issues/7020) | differs | pass | not measured |
-
 ## Engine gaps for a text or a lone CR beside another loss
 
 Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` and carve-rs `243632ea`. In CC-9473 carve-php writes `\<\=\==>` for `\<\=\=\=\>`. The text reads back and the report is the stated one, but `fmt` drops the CR of the source, so the replay does not accept the other backslashes (C2-W-166). In CC-9479 carve-php also reports the heading, which reads back (C2-W-124).
@@ -1840,3 +1832,16 @@ Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` an
 |---|---|---|---|---|
 | CC-9473 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
 | CC-9479 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
+
+## Engine gaps for links, breaks and attributes beside another loss
+
+Measured on the engine `main` heads carve-js `4ce6e23b`, carve-php `f986984e` and carve-rs `ff376f9f`. In CC-9502 carve-php and carve-rs leave a blank line in front of the text. In CC-9503 carve-rs also loses the attributes of the paragraph through it. In CC-9515 carve-rs reports three cells that read back, and has no report for the lost cell `w` (C2-W-124).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9495 to CC-9498, CC-9500 | [#8945](https://github.com/markup-carve/carve/issues/8945), [#8940](https://github.com/markup-carve/carve/issues/8940), [#8941](https://github.com/markup-carve/carve/issues/8941) | pass | differs | differs |
+| CC-9499 | [#8941](https://github.com/markup-carve/carve/issues/8941) | pass | pass | differs |
+| CC-9502 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8139832703) | pass | differs | differs |
+| CC-9503 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8139832703) | pass | pass | differs |
+| CC-9515 | [#8905](https://github.com/markup-carve/carve/issues/8905), second part | pass | pass | differs |
+| CC-9520 to CC-9524 | [carve-php#7990](https://github.com/markup-carve/carve-php/issues/7990) | pass | differs | pass |
