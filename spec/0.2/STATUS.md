@@ -1832,8 +1832,6 @@ Measured on the engine `main` heads carve-js `3ff1bd09`, carve-php `c3a0f703` an
 |---|---|---|---|---|
 | CC-9473 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
 | CC-9479 | [#8916](https://github.com/markup-carve/carve/issues/8916) | pass | differs | pass |
-| CC-9528 | [#8916](https://github.com/markup-carve/carve/issues/8916) | passes with carve-js#7026 | differs | differs |
-| CC-9529 | [#8916](https://github.com/markup-carve/carve/issues/8916) | passes with carve-js#7026 | pass | differs |
 
 ## Engine gaps for links, breaks and attributes beside another loss
 
@@ -1866,3 +1864,13 @@ Measured on the engine `main` heads carve-js `3149790b`, carve-php `1f7f285c` an
 |---|---|---|---|---|
 | CC-9525 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8142616025) | differs | pass | pass |
 | CC-9527 | [#8952](https://github.com/markup-carve/carve/issues/8952) | differs | pass | differs |
+
+## Engine gaps for a soft break, a reference and a citation beside another loss
+
+Measured on the engine `main` heads carve-js `c4d67106`, carve-php `dc50f526` and carve-rs `246862b8`. In CC-9528 and CC-9529 carve-rs also reports a text that reads back (C2-W-124). In CC-9530 carve-php writes `[text][nope]` without a backslash, so the text reads back as a link node. In CC-9531 carve-js also reports the link and the citation in the group, and carve-rs reports that citation instead of the group.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9528, CC-9529 | [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8144561198) | pass | pass | differs |
+| CC-9530 | [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8154524659) | pass | differs | pass |
+| CC-9531 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8154525578) | differs | pass | differs |
