@@ -11407,6 +11407,47 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9504",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a caret behind a lost space keeps its backslash below the attributes of its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": " ^ c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#a}\n \\^ c\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
