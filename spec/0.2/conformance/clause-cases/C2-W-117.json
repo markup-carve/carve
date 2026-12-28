@@ -13138,6 +13138,72 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9531",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a copied citation group takes no backslash beside a loss; the equal link in the text before it does",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\n\nb [OK](ka) "
+       },
+       {
+        "type": "link",
+        "href": "ka",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "citation_group",
+        "raw": "[@k, [OK](ka)]",
+        "children": [
+         {
+          "type": "citation",
+          "key": "j",
+          "namespace": "citation"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " z"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nb \\[OK](ka) [OK](ka)[@k, [OK](ka)] z\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
