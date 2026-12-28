@@ -1874,3 +1874,11 @@ Measured on the engine `main` heads carve-js `c4d67106`, carve-php `dc50f526` an
 | CC-9528, CC-9529 | [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8144561198) | pass | pass | differs |
 | CC-9530 | [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8154524659) | pass | differs | pass |
 | CC-9531 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8154525578) | differs | pass | differs |
+
+## Engine gaps for a link behind a copied citation
+
+Measured on the engine `main` heads carve-js `fa810bdb`, carve-php `699cca30` and carve-rs `8d5bc0df`. carve-rs writes no backslash in front of the citation, so the link behind it reads back as text. In CC-9534 it does not report that loss, in CC-9535 it reports the link.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9534, CC-9535 | [#8957](https://github.com/markup-carve/carve/issues/8957) | pass | pass | differs |
