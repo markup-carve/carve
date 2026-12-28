@@ -10896,6 +10896,1622 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9495",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link stays a link beside a lost code span and behind a text that ends in a label (carve#8945)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[z][a]"
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[z]\\[a][OK](legit)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9496",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a shortcut reference keeps its text beside a lost code span and behind a text that ends in a label (carve#8945)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[z][a]"
+       },
+       {
+        "type": "link",
+        "key": "OK",
+        "namespace": "link",
+        "refForm": "shortcut",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "OK",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[z]\\[a][OK]\n\n[OK]: u\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9497",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "an image stays an image beside a lost code span and a text with the same target (carve#8940)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[[z](u)"
+       },
+       {
+        "type": "image",
+        "src": "u",
+        "alt": ""
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[\\[z](u)![](u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9498",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a definition stays beside a lost code span and a text with the same target (carve#8940)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "key": "r",
+        "namespace": "link",
+        "refForm": "full",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "![![![![z](u)](u)](u)](u)"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "key": "r",
+      "namespace": "link",
+      "href": "u"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[OK][r]`ab`!\\[!\\[!\\[!\\[z](u)](u)](u)](u)\n\n[r]: u\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9499",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link whose text holds a footnote label and a bracket stays a link beside a lost code span (carve#8941)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "[^q] ]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "q",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "fn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`[\\[^q\\] \\]](legit)\n\n[^q]: fn\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9500",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "such a link stays a link behind a text of nested images too (carve#8941)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "![![![![z](u)](u)](u)](u)"
+       },
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "[^q] ]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "footnote",
+      "key": "q",
+      "namespace": "footnote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "fn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "!\\[!\\[!\\[!\\[z](u)](u)](u)](u)`ab`[\\[^q\\] \\]](legit)\n\n[^q]: fn\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9501",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link without a spelling is reported beside a lost code span (carve-js#7009)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "u v",
+        "children": [
+         {
+          "type": "text",
+          "value": "c"
+         }
+        ]
+       },
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "[c](u v)`ab`\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9502",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes beside the loss of a soft break at the start of its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9503",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a paragraph that starts with a lost soft break keeps its attributes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#a}\n\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9504",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a caret behind a lost space keeps its backslash below the attributes of its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": " ^ c"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#a}\n \\^ c\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9505",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-016"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a CR lost at the end of joined texts is reported behind a paragraph of one CR (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "\r"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[z](u)\r"
+       },
+       {
+        "type": "text",
+        "value": "*b*\r"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "\r\n\n\\[z](u)\r\\*b*\r\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9506",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-016"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a soft break behind a lost CR is reported beside a text with escapes (carve#8916)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\r"
+       },
+       {
+        "type": "soft_break"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "[z](u)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\r\n\n\\[z](u)\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9509",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes behind a lost soft break that splits its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\n\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9510",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes behind a line comment that leaves its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": " c"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%%  c\n\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9511",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes behind two code spans that join",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "<===>"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9512",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the text `<===>` keeps its escapes in a description list without a term",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "definition_list",
+      "children": [
+       {
+        "type": "definition_description",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "value": "<===>"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ": \\<\\=\\=\\=\\>\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9514",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
+   "summary": "a row span mark that a joined cell moves below another cell has a report (carve-js#7020)",
+   "kind": "write",
+   "options": {},
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ],
+            "rowspan": 2
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "href": "a`b",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "href": "a`b",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "carve": "| a | b | c |\n| [x](a`b) | [x](a`b) | ^ |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9515",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent.",
+   "summary": "the metadata of a column span mark behind a joined cell has a report (carve-js#7020)",
+   "kind": "write",
+   "options": {},
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "href": "a`b",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "w"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": [],
+            "metadata": {
+             "title": [
+              {
+               "type": "text",
+               "value": "m"
+              }
+             ]
+            }
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "link",
+                "href": "a`b",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "x"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "y"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "z"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "p"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "q"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "r"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "s"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "t"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "u"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "v"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "carve": "| [x](a`b) | w | < | [x](a`b) | x | y | z |\n| p | q | r | s | t | u | v |\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/1"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/1/children/0/children/0/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/children/2/metadata"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0/children/3/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9520",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "text that starts with a line feed cuts the attribute line off its paragraph, so the attributes are lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "text",
+        "value": "\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{#a}\n\nb\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9521",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a paragraph that holds only an empty strong loses its attributes",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "strong",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x\n\n{#a}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/attrs"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9522",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a paragraph that holds only a line comment loses its attributes beside another loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": " x"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "attrs": {
+       "id": "a"
+      },
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "k"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": " x\n\n{#a}\n%% k\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/1/attrs"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9523",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the attributes and the language of a caption paragraph are both lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "id": "q"
+         },
+         "lang": "fr",
+         "children": [
+          {
+           "type": "text",
+           "value": "z"
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> y\n^ z\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/lang"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9524",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a caption paragraph loses its attributes behind an empty text",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "paragraph",
+         "attrs": {
+          "id": "a"
+         },
+         "children": [
+          {
+           "type": "text",
+           "value": ""
+          },
+          {
+           "type": "strong",
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "y"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> y\n^ *b*\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/attrs"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/caption/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
