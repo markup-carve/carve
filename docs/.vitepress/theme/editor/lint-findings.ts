@@ -9,6 +9,7 @@ export type Finding = { diagnostic: LintDiagnostic; from: number; to: number; li
 
 const FENCE = 'fence-title-syntax'
 const HEADING = 'snippet-in-heading-id'
+const CLOSING = 'heading-closing-hashes'
 // Below this many findings, asking for each one is cheaper than fix() with its several passes.
 const BATCH_FROM = 20
 
@@ -20,12 +21,12 @@ export function lintFindings(source: string, options: LintOptions): Finding[] {
   return diagnostics.map((diagnostic) => {
     const from = toUtf16(diagnostic.range.startOffset)
     const to = Math.max(from, toUtf16(diagnostic.range.endOffset))
-    return { diagnostic, from, to, ...position(from), fixable: isFixable(diagnostic, from) }
+    return { diagnostic, from, to, ...position(from), fixable: isFixable(diagnostic) }
   })
 }
 
 /** Tells for each finding whether fixOne changes the text. */
-function fixableTest(source: string, diagnostics: LintDiagnostic[], options: LintOptions): (diagnostic: LintDiagnostic, from: number) => boolean {
+function fixableTest(source: string, diagnostics: LintDiagnostic[], options: LintOptions): (diagnostic: LintDiagnostic) => boolean {
   const lookUp = (diagnostic: LintDiagnostic): boolean => findingEdits(source, diagnostic).length > 0
   const many = (code: string): LintDiagnostic[] => {
     const found = diagnostics.filter((diagnostic) => diagnostic.code === code)
@@ -36,11 +37,12 @@ function fixableTest(source: string, diagnostics: LintDiagnostic[], options: Lin
   // fixEdits takes no options and writes the heading ID of the default mode; fix() follows the option.
   const headings = options.headingIds === 'keep-case' ? many(HEADING) : []
   const fixedHeadings = headings.length ? headingsWithOwnFix(source, headings, options, lookUp) : null
-  return (diagnostic, from) => {
+  let tree: unknown
+  return (diagnostic) => {
     if (diagnostic.code === FENCE) return fixedFences?.has(diagnostic) || lookUp(diagnostic)
     if (diagnostic.code === HEADING) return options.headingIds === 'keep-case' && (fixedHeadings?.has(diagnostic) ?? lookUp(diagnostic))
     // Without its closing run, a heading line that holds nothing else is no heading, and the engine gives no edits.
-    if (diagnostic.code === 'heading-closing-hashes' && /[=#][ \t]+$/.test(source.slice(source.lastIndexOf('\n', from - 1) + 1, from))) return lookUp(diagnostic)
+    if (diagnostic.code === CLOSING) return hasTextBefore(tree ??= parse(source, options), diagnostic)
     return (fixableRules as readonly string[]).includes(diagnostic.code)
   }
 }
@@ -72,9 +74,19 @@ function headingsWithOwnFix(source: string, found: LintDiagnostic[], options: Li
   return new Set([...fixed].filter((diagnostic) => own.has(diagnostic) || lookUp(diagnostic)))
 }
 
+type TreeNode = { attrs?: { id?: string }; children?: { pos?: { startOffset: number } }[] }
+
+function nodeAt(tree: unknown, path = ''): TreeNode | undefined {
+  return path.split('/').slice(1).reduce((parent, key) => (parent as Record<string, unknown> | undefined)?.[key], tree) as TreeNode | undefined
+}
+
 function idAt(tree: unknown, path: string): string | undefined {
-  const node = path.split('/').slice(1).reduce((parent, key) => (parent as Record<string, unknown> | undefined)?.[key], tree)
-  return (node as { attrs?: { id?: string } } | undefined)?.attrs?.id
+  return nodeAt(tree, path)?.attrs?.id
+}
+
+function hasTextBefore(tree: unknown, { path, range }: LintDiagnostic): boolean {
+  const start = nodeAt(tree, path)?.children?.[0]?.pos?.startOffset
+  return start !== undefined && start < range.startOffset
 }
 
 function renderedIds(source: string, options: LintOptions): Set<string> {

@@ -102,7 +102,7 @@ test('many findings are judged like single ones', () => {
 
 test('many fences or headings do not cost a parse each', () => {
   const time = (run) => Math.min(...[1, 2].map(() => { const start = performance.now(); run(); return performance.now() - start }))
-  for (const block of [() => '```js showLineNumbers\nx\n```\n', (n) => `= Alpha${n} {{ $ver }}\n`]) {
+  for (const block of [() => '```js showLineNumbers\nx\n```\n', (n) => `= Alpha${n} {{ $ver }}\n`, () => '{.a}\n= ##\n']) {
     const source = `{$ver}: Beta\n\n${Array.from({ length: 500 }, (_, n) => block(n)).join('\n')}`
     const batch = time(() => fix(source, keepCase))
     const findings = time(() => lintFindings(source, keepCase))
