@@ -759,6 +759,66 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9528",
+   "clauses": [
+    "C2-W-016",
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-016: A lone CR as the last character of a line is refused the same way",
+   "summary": "A lone CR behind an empty text is reported at the value of its text behind a paragraph that holds only a soft break",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": ""
+         },
+         {
+          "type": "text",
+          "value": "a\r"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ">\n>\n> a\r\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/children/1/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
