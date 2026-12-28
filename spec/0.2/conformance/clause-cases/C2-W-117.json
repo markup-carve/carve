@@ -10896,6 +10896,287 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9516",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a hard break in front of a lost soft break stays beside another loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[z][a]"
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "hard_break"
+       },
+       {
+        "type": "soft_break"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[z]\\[a][OK](legit)x\\\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/6"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9517",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a reference keeps its target beside a loss where another key differs in letter case only",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[z][OK]"
+       },
+       {
+        "type": "link",
+        "href": "one",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ],
+        "key": "ok",
+        "namespace": "link",
+        "refForm": "full"
+       }
+      ]
+     },
+     {
+      "type": "link_reference_definition",
+      "namespace": "link",
+      "key": "ok",
+      "href": "one"
+     },
+     {
+      "type": "link_reference_definition",
+      "namespace": "link",
+      "key": "OK",
+      "href": "two"
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[z]\\[OK][OK][ok]\n\n[ok]: one\n\n[OK]: two\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9518",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "of two equal links the report names the lost one",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "code",
+        "value": "a"
+       },
+       {
+        "type": "code",
+        "value": "b"
+       },
+       {
+        "type": "text",
+        "value": "[z][a]"
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " and "
+       },
+       {
+        "type": "link",
+        "href": "legit",
+        "children": [
+         {
+          "type": "text",
+          "value": "OK"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": "a\n\nb"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "`ab`\\[z][a][OK](legit) and [OK](legit)a\n\nb\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/6/value"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9519",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a link in an inline extension stays a link beside a loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "wiki",
+        "children": [
+         {
+          "type": "code",
+          "value": "a"
+         },
+         {
+          "type": "code",
+          "value": "b"
+         },
+         {
+          "type": "text",
+          "value": "[z][a]"
+         },
+         {
+          "type": "link",
+          "href": "legit",
+          "children": [
+           {
+            "type": "text",
+            "value": "OK"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":wiki[`ab`\\[z\\]\\[a\\][OK](legit)]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
