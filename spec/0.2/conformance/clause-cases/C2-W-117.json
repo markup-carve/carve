@@ -13312,6 +13312,214 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9536",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002",
+    "C2-I-024"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "An arrow lost behind a line comment is reported, and the text in front of the comment reads back",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "superscript",
+        "children": [
+         {
+          "type": "text",
+          "value": "<===>"
+         },
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "smart_punctuation",
+          "kind": "rightwards_double_arrow",
+          "glyph": "⇒",
+          "source": "==>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{^\\<\\=\\=\\=\\> %% x^}*==>*\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/1/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9537",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002",
+    "C2-I-024"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "An arrow lost behind a line comment is reported, and a text on the next line reads back",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "emphasis",
+        "children": [
+         {
+          "type": "comment",
+          "form": "line",
+          "value": "x"
+         }
+        ]
+       },
+       {
+        "type": "superscript",
+        "children": [
+         {
+          "type": "smart_punctuation",
+          "kind": "rightwards_double_arrow",
+          "glyph": "⇒",
+          "source": "==>"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "<===>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{/ %% x/}{^==>\n\\<\\=\\=\\=\\>^}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9538",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-002"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "An arrow behind a text that ends in equals signs is kept beside a loss",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "comment",
+        "form": "line",
+        "value": "x"
+       },
+       {
+        "type": "superscript",
+        "children": [
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "!=="
+         },
+         {
+          "type": "smart_punctuation",
+          "kind": "rightwards_double_arrow",
+          "glyph": "⇒",
+          "source": "==>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "%% x{^\n\\!\\=\\===>^}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

@@ -1882,3 +1882,12 @@ Measured on the engine `main` heads carve-js `fa810bdb`, carve-php `699cca30` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9534, CC-9535 | [#8957](https://github.com/markup-carve/carve/issues/8957) | pass | pass | differs |
+
+## Engine gaps for a text or an arrow beside a loss
+
+Measured with carve-js `aa738ba4`, carve-php `70bd271f` and a local carve-rs 0.2.3 build. In CC-9537 carve-rs writes `\<\===>`, so the text reads back as an arrow without a report. In CC-9538 carve-php writes `!====>`, so the arrow is lost without a report. In CC-9536 carve-rs writes `\<\=\==>`, which reads back as the same text (C2-W-166).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9537 | [#8967](https://github.com/markup-carve/carve/issues/8967) | pass | pass | differs |
+| CC-9538 | [#8967](https://github.com/markup-carve/carve/issues/8967) | pass | differs | pass |
