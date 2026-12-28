@@ -1845,3 +1845,13 @@ Measured on the engine `main` heads carve-js `4ce6e23b`, carve-php `f986984e` an
 | CC-9503 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8139832703) | pass | pass | differs |
 | CC-9515 | [#8905](https://github.com/markup-carve/carve/issues/8905), second part | pass | pass | differs |
 | CC-9520 to CC-9524 | [carve-php#7990](https://github.com/markup-carve/carve-php/issues/7990) | pass | differs | pass |
+
+## Engine gaps for equal links and a link in an extension beside another loss
+
+Measured on the engine `main` heads carve-js `3149790b`, carve-php `1f7f285c` and carve-rs `eec453cb`. In CC-9518 carve-php and carve-rs leave out the backslash in front of `[a]`, so `[a][OK]` reads as one reference and the first link is lost; carve-php reports that loss, carve-rs does not. In CC-9519 carve-rs loses the link the same way, with no report.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9516, CC-9517 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | pass | pass |
+| CC-9518 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | differs | differs |
+| CC-9519 | [#8945](https://github.com/markup-carve/carve/issues/8945) | pass | pass | differs |
