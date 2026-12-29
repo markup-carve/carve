@@ -1917,3 +1917,19 @@ Measured on the engine `main` heads carve-js `396e8f24`, carve-php `7e0696a3` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9550 | [#8971](https://github.com/markup-carve/carve/issues/8971) | pass | pass | differs |
+
+Measured on the engine `main` heads carve-js `796363b7`, carve-php `54989b4c` and carve-rs `d6b09bd4`. All three write the expected source of CC-9551. carve-php leaves the last soft break out of its report, carve-rs that break and the caption. In CC-9560 carve-js writes the line `=` for the heading, and carve-php also reports the table, which reads back (C2-W-124).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9551 | [#8971](https://github.com/markup-carve/carve/issues/8971) | pass | differs | differs |
+| CC-9560 | [carve-js#6847](https://github.com/markup-carve/carve-js/issues/6847#issuecomment-8165846788), [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8183588435) | differs | differs | pass |
+
+## Engine gaps for a text that spells an extension or a comment beside a split text
+
+Measured on the same heads. In CC-9557 to CC-9559 carve-js writes no backslash in front of the comment that the text spells, so it reads back as a comment.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9556 | [#8969](https://github.com/markup-carve/carve/issues/8969) | pass | pass | pass |
+| CC-9557 to CC-9559 | [#8970](https://github.com/markup-carve/carve/issues/8970) | differs | pass | pass |
