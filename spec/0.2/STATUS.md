@@ -1909,3 +1909,11 @@ Measured on the same heads. carve-rs writes the expected source and leaves the l
 |---|---|---|---|---|
 | CC-9545 | [#8966](https://github.com/markup-carve/carve/issues/8966), [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8170937294) | pass | differs | differs |
 | CC-9546 to CC-9549 | [#8966](https://github.com/markup-carve/carve/issues/8966) | pass | pass | differs |
+
+## Engine gaps for losses in a caption below a section
+
+Measured on the engine `main` heads carve-js `396e8f24`, carve-php `7e0696a3` and carve-rs `c48d0367`. carve-rs writes the expected source and leaves the lost id and the last soft break out of its report.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9550 | [#8971](https://github.com/markup-carve/carve/issues/8971) | pass | pass | differs |
