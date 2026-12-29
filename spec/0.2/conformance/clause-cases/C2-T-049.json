@@ -1158,6 +1158,28 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9588",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: A fix is kept only where the fixed source, parsed again, has the construct of its replacement where the finding started",
+   "summary": "A plus line that is code once the marks around it are fixed stays as written (carve#8907)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-plus-bullet\":\"on\"}"
+   ],
+   "stdin": "+ + ```diff\n    + added\n    ```\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- - ```diff\n    + added\n    ```\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }

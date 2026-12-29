@@ -513,6 +513,7 @@
     "html": "<p>^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n^[[^<code>]]</code>\n<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a>`</p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>a ^[b]<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>"
    },
    "from": []
-  }
+  },
+  {"id":"CC-9593","clauses":["C2-I-089","C2-W-097","C2-W-166"],"why":"C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket","summary":"the brackets of an alt text pair in an inline footnote, where `[^` opens no label, so the writer adds no backslash (carve#8980)","kind":"format","input":"^[![[^[b] c] d](u)]\n","options":{},"expected":{"carve":"^[![[^[b] c] d](u)]\n","diagnostics":[],"diagnosticsComplete":true},"from":[]}
  ]
 }

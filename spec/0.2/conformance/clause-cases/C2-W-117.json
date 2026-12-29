@@ -14322,6 +14322,92 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {"id": "CC-9592", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.", "summary": "a lost mention is reported where a copied citation reads back as an equal one", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "citation_group", "raw": "[@bob]", "children": [{"type": "citation", "key": "k", "namespace": "citation"}]}, {"type": "text", "value": " x"}, {"type": "mention", "kind": "user", "target": "bob"}]}, {"type": "paragraph", "children": [{"type": "citation_group", "raw": "[z]: q", "children": [{"type": "citation", "key": "k", "namespace": "citation"}]}]}]}, "options": {}, "expected": {"carve": "[@bob] x@bob\n\n[z]: q\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/2"}]}, "from": []},
+  {
+   "id": "CC-9539",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "an empty text between two soft breaks and the break behind it are reported behind two paragraphs of only a soft break, not the text in front of it",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": ""
+         },
+         {
+          "type": "soft_break"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ">\n>\n>\n>\n> a\n>\n> b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2/children/2"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2/children/3"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }

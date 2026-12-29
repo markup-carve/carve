@@ -315,6 +315,22 @@
     "carve": "::: >\n- x\n:::\n%% k\n^ c\n"
    },
    "from": []
+  },
+  {
+   "id": "CC-9589",
+   "clauses": [
+    "C2-A-082",
+    "C2-B-138"
+   ],
+   "why": "C2-A-082: below a quote a child of the quote's open leaf or of the quote. C2-B-138: The comment of a comment-only line, and a comment that stands alone after a marker or a quote mark, is a child of the open leaf when one is open, and otherwise a comment node of the innermost open container, whatever the line's indent.",
+   "summary": "the lazy line of the list is written at its content column when a comment stands between the closer and the caption (carve#8977)",
+   "kind": "format",
+   "input": "::: >\n- x\n\"v\"} and \"v\"\n:::\n%% k\n^ c\n",
+   "options": {},
+   "expected": {
+    "carve": "::: >\n- x\n  \"v\"} and \"v\"\n:::\n%% k\n^ c\n"
+   },
+   "from": []
   }
  ]
 }
