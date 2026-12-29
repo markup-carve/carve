@@ -374,7 +374,7 @@ with accessibility tools.
 
 ## Lint rule catalog
 
-The following 130 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
+The following 131 lint-channel rows, every row except the two with status `void`, come from the shared rule catalog `spec/0.2/data/lint-rules.json`, which also defines the parse and render-loss codes, the exact messages and the conditions. `on` and `off` are the default settings; `upgrade` marks a [migration notice](#migration-notices), off unless the document declares Carve 0.1 or `--upgrade` is given; `platforms` marks a [platform rule](#platform-autolink-rules), off unless the option `platforms` selects its platform. The catalog is authoritative if a row changes. Each rule has an example in [Rule examples](#rule-examples) below.
 
 | Rule id | Severity | Default |
 | --- | --- | --- |
@@ -467,6 +467,7 @@ The following 130 lint-channel rows, every row except the two with status `void`
 | `markdown-definition-paragraph` | warning | on |
 | `markdown-strikethrough-double-tilde` | warning | on |
 | `markdown-strong-double-star` | warning | on |
+| `markdown-table-separator-row` | warning | on |
 | `non-descriptive-link-text` | warning | off |
 | `ordered-list-kind-split` | warning | on |
 | `ordered-marker-right-aligned` | warning | on |
@@ -1054,7 +1055,7 @@ doc.crv:5:7: warning deprecated-semantic-name-form The 0.1 spelling :kbd[...] is
 
 ### `deprecated-separator-row`
 
-Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports the second row of a table whose first row is not such a row, when every cell of it holds, inside its padding, only a run of one or more hyphens with an optional colon at either end (`-`, `---`, `:--`, `--:`, `:-:`) and has no cell prefix: the separator row 0.1 read as the end of a Markdown head, which 0.2 reads as an ordinary body row; a row of hyphens at any other place, a lone first row, an empty cell and a cell with a header mark or a brace block are not reported; once per row, the range is the row.
+Severity `warning`, a migration notice, off unless the document declares Carve 0.1 or `--upgrade` is given. Reports the second row of a table where it stands in the same row group as the first row, so that no row below a head is reported, and where the first row is not a row of hyphens of any length itself, when every cell of the second row holds, inside its padding, only a run of one or more hyphens with an optional colon at either end (`-`, `---`, `:--`, `--:`, `:-:`) and has no cell prefix, and at least one cell has fewer than three hyphens: the separator row 0.1 read as the end of a Markdown head, which 0.2 reads as an ordinary body row; a row whose every cell holds three or more hyphens is left to `markdown-table-separator-row`, whichever of the two rules is on; a row of hyphens at any other place, a lone first row, an empty cell and a cell with a header mark or a brace block are not reported; once per row, the range is the row.
 
 <!-- carve-sample {"lint":"shows deprecated-separator-row","fmtSkip":true} -->
 ```crv
@@ -1062,7 +1063,7 @@ Severity `warning`, a migration notice, off unless the document declares Carve 0
 carve: 0.1
 ---
 | a |
-|---|
+|--|
 ```
 
 ```txt
@@ -1887,6 +1888,21 @@ $ carve lint doc.crv
 doc.crv:1:1: warning markdown-strong-double-star Markdown `**strong**` is literal text in Carve, asterisks included. Carve strong is a single `*`.
 ```
 
+### `markdown-table-separator-row`
+
+Severity `warning`, on by default. Reports the second row of a table where it stands in the same row group as the first row, so that no row below a head is reported, and where the first row is not a row of hyphens of any length itself, when every cell of the second row holds, inside its padding, only a run of three or more hyphens with an optional colon at either end (`---`, `:---`, `---:`, `:---:`) and has no cell prefix: the separator row of a Markdown table, left in place where Markdown reads the row above it as the head, which 0.2 reads as an ordinary body row; a row whose every cell holds only hyphens, at least one of them fewer than three, is left to `deprecated-separator-row`, whichever of the two rules is on; a row of hyphens at any other place, a lone first row, an empty cell and a cell with a header mark or a brace block are not reported; once per row, the range is the row.
+
+<!-- carve-sample {"fmtSkip":true} -->
+```crv
+| a |
+|---|
+```
+
+```txt
+$ carve lint doc.crv
+doc.crv:2:1: warning markdown-table-separator-row A Markdown table separator row is an ordinary row of dashes in Carve. Mark the header cells with `|=` and delete this row.
+```
+
 ### `non-descriptive-link-text`
 
 Severity `warning`, off by default; turn it on with `--rules`. Reports a link that resolves and holds no image, whose text, with each run of ASCII whitespace folded to one space, the ends trimmed and lower-cased, is `here`, `click here` or `read more`, unless the link carries an `aria-label` key, in any letter case, whose folded value is neither empty nor one of those three; once per link.
@@ -2537,7 +2553,7 @@ These 0.1 rule ids are not reported by 0.2. Where 0.2 reports the same text unde
 | --- | --- |
 | `continuation-marker-refused` | `deprecated-continuation-marker` |
 | `duplicate-heading-id` | `duplicate-id` |
-| `gfm-delimiter-row` | `deprecated-separator-row` |
+| `gfm-delimiter-row` | `markdown-table-separator-row`, or `deprecated-separator-row` where a cell has fewer than three hyphens |
 | `include-block-in-inline` | none |
 | `include-call-limit` | `include-budget` |
 | `include-duplicate-option` | `include-option-invalid` |
@@ -2550,6 +2566,6 @@ These 0.1 rule ids are not reported by 0.2. Where 0.2 reports the same text unde
 | `markdown-italic-underline` | `deprecated-bare-underline` |
 | `ordered-list-split-by-indent` | `uneven-list-indent` |
 | `refused-continuation-marker` | `deprecated-continuation-marker` |
-| `table-separator-near-miss` | `deprecated-separator-row` |
+| `table-separator-near-miss` | `markdown-table-separator-row`, or `deprecated-separator-row` where a cell has fewer than three hyphens |
 
 **Specification (external):** [Diagnostics and lint in the writer chapter](https://github.com/markup-carve/carve/blob/main/spec/0.2/writer.md) (C2-W-103 to C2-W-111, C2-W-156), [the lint command in the tooling chapter](https://github.com/markup-carve/carve/blob/main/spec/0.2/tooling.md) (C2-T-031, C2-T-038 to C2-T-042, C2-T-049 to C2-T-052), [lint control comments](https://github.com/markup-carve/carve/blob/main/spec/0.2/syntax-blocks.md) (C2-B-215, C2-B-216), [linting included files](https://github.com/markup-carve/carve/blob/main/spec/0.2/includes.md) (C2-N-085), [diagnostics in the AST chapter](https://github.com/markup-carve/carve/blob/main/spec/0.2/ast.md#diagnostics), and the rule catalog [`spec/0.2/data/lint-rules.json`](https://github.com/markup-carve/carve/blob/main/spec/0.2/data/lint-rules.json).

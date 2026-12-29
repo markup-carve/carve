@@ -160,7 +160,7 @@ GFM tables use a separator row (`|---|`) to mark the header. Carve marks each he
 ```
 :::
 
-A pasted GFM table does not render as you expect in 0.2: the separator row is an ordinary data row, so the table has no header and a row of dashes. Convert it with `carve import --from gfm`, or replace the first row's pipes with `|=` and delete the separator row.
+A pasted GFM table does not render as you expect in 0.2: the separator row is an ordinary data row, so the table has no header and a row of dashes. `carve lint` reports such a row as `markdown-table-separator-row` when every cell has three or more hyphens. It has no automatic fix. Convert the table with `carve import --from gfm`, or replace the first row's pipes with `|=` and delete the separator row.
 
 Note the space after `|=`. A cell marker is glued to the pipe and ends at a space, so `|=Name |` is a data cell whose text is `=Name`, not a header. Column alignment goes in a brace prefix on the header cell, `|={>} Price |`.
 
@@ -516,7 +516,7 @@ When moving a document from Markdown to Carve:
 - [ ] Run `carve import --from gfm input.md > input.crv` for a first pass, or `--directory` for a folder, and read the review list of the report.
 - [ ] Review all emphasis: `*italic*` becomes `/italic/`, `**bold**` becomes `*bold*`.
 - [ ] Check underscores: `_text_` is not italic in Carve and stays text; underline is `{_text_}`.
-- [ ] Check that GFM separator rows became `|=` header cells. A separator row left in place is a row of dashes.
+- [ ] Check that GFM separator rows became `|=` header cells. A separator row left in place is a row of dashes, and `carve lint` reports it as `markdown-table-separator-row`.
 - [ ] Check strikethrough: the importer writes `~~strike~~` as a deletion, `{-strike-}`. Use `{~strike~}` where a plain strike is meant. Check that `---` breaks became `***`.
 - [ ] Move every heading `{#id}` onto the line above the heading. `carve lint` finds them; left in place they change the heading's anchor.
 - [ ] Review imported raw HTML: block elements become raw `=html` blocks and inline tags without a direct Carve form become raw spans. They render only when the host allows raw HTML. Replace what Carve can spell natively.

@@ -65,7 +65,7 @@ function operationHint(row, call) {
 const DIAGNOSTIC_CODES = new Map([
   ['continuation-marker-refused', 'deprecated-continuation-marker'],
   ['duplicate-heading-id', 'duplicate-id'],
-  ['gfm-delimiter-row', 'deprecated-separator-row'],
+  ['gfm-delimiter-row', 'markdown-table-separator-row'],
   ['include-duplicate-option', 'include-option-invalid'],
   ['include-id-rename', 'duplicate-id'],
   ['include-lines-invalid', 'include-option-invalid'],
@@ -75,7 +75,7 @@ const DIAGNOSTIC_CODES = new Map([
   ['markdown-italic-underline', 'deprecated-bare-underline'],
   ['ordered-list-split-by-indent', 'uneven-list-indent'],
   ['refused-continuation-marker', 'deprecated-continuation-marker'],
-  ['table-separator-near-miss', 'deprecated-separator-row'],
+  ['table-separator-near-miss', 'markdown-table-separator-row'],
 ])
 
 function valueAt(value, path) {

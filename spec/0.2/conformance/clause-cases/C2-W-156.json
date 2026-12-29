@@ -531,7 +531,7 @@
    "why": "C2-W-156: Such a rule is off by default.",
    "summary": "deprecated-separator-row is off by default on a 0.2 document (carve#6499)",
    "kind": "lint",
-   "input": "| a |\n|---|\n",
+   "input": "| a |\n|--|\n",
    "options": {},
    "expected": {
     "notReported": [
@@ -549,7 +549,7 @@
    "why": "C2-W-156: It is on when the document declares a Carve version below 0.2, or when the lint option `upgrade` is true.",
    "summary": "deprecated-separator-row is on in a document that declares Carve 0.1 (carve#6499)",
    "kind": "lint",
-   "input": "---\ncarve: 0.1\n---\n| a |\n|---|\n",
+   "input": "---\ncarve: 0.1\n---\n| a |\n|--|\n",
    "options": {},
    "expected": {
     "diagnostics": [
@@ -1908,6 +1908,107 @@
    ]
   },
   "from": []
- }
+ },
+  {
+   "id": "CC-9561",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-166"
+   ],
+   "why": "C2-W-156: A rule that reports a likely mistake or an ambiguity in the 0.2 document itself is no migration notice and keeps its default, even where Markdown or 0.1 read the text otherwise C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a separator row of three hyphens is reported by default",
+   "kind": "lint",
+   "input": "| a |\n|---|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9562",
+   "clauses": [
+    "C2-W-156",
+    "C2-B-231"
+   ],
+   "why": "C2-W-156: A rule that reports a likely mistake or an ambiguity in the 0.2 document itself is no migration notice and keeps its default, even where Markdown or 0.1 read the text otherwise",
+   "summary": "in a document that declares Carve 0.1, a separator row of three hyphens has one finding",
+   "kind": "lint",
+   "input": "---\ncarve: 0.1\n---\n| a |\n|---|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 5,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9563",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The option `rules` turns such a rule on or off by its id, and its setting wins over the declaration and over `upgrade`.",
+   "summary": "deprecated-separator-row turned on by id does not take over a row of three hyphens from a rule that is off",
+   "kind": "lint",
+   "input": "| a |\n|---|\n",
+   "options": {
+    "rules": {
+     "deprecated-separator-row": "on",
+     "markdown-table-separator-row": "off"
+    }
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9564",
+   "clauses": [
+    "C2-W-156"
+   ],
+   "why": "C2-W-156: The option `rules` turns such a rule on or off by its id, and its setting wins over the declaration and over `upgrade`.",
+   "summary": "markdown-table-separator-row does not take over a shorter row from a notice that is off",
+   "kind": "lint",
+   "input": "| a |\n|--|\n",
+   "options": {
+    "upgrade": true,
+    "rules": {
+     "deprecated-separator-row": "off",
+     "markdown-table-separator-row": "on"
+    }
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  }
  ]
 }

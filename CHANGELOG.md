@@ -12,10 +12,12 @@ Releases before 0.1.6 are archived in
 
 ### Fixes
 
+- The data row of `deprecated-separator-row` no longer reports a row below a head, a colon between hyphens or a no-break space, and it no longer takes exponential time on a wide row of hyphens with one other cell (#8881).
 - The version and tag lint rules use Carve separators, and the writer escape sample no longer expects a superseded spelling (#8462).
 
 ### Improvements
 
+- The new lint rule `markdown-table-separator-row`, on by default, reports the separator row of a pasted Markdown table when every cell has three or more hyphens. `deprecated-separator-row` stays a migration notice for the shorter runs, and the two never report the same row (#8881).
 - The author, CLI and migration guides match Carve 0.2: lazy stanza lines, multiline link definitions, caption ownership, nested continuation markers, and which lint rules are opt-in (#8395).
 - Writer cases specify the escape for a literal mark that a default lint rule reports, the highlight pair behind a comparison sign, and the authored fallback for captions, inline titles, labels, lines and snippets (#8376, #8465, #8402).
 - Round-trip and readiness cases cover divs, visible quote children, writer boundaries, diagnostic locations, caption marks and writer readback (#8414, #8419).
