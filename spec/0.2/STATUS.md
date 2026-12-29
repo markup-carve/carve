@@ -1942,3 +1942,16 @@ The ruling on #8881 adds the lint rule `markdown-table-separator-row`, on by def
 |---|---|---|---|---|
 | CC-717, CC-9561, CC-9562, CC-9563, CC-9564, CC-9565, CC-9569, CC-9571, CC-9574, CC-9575, CC-9576, CC-9577, CC-9579 to CC-9583, CC-9585 to CC-9587 | [#8881](https://github.com/markup-carve/carve/issues/8881) | differs | differs | differs |
 | CC-1818, CC-1819, CC-9566, CC-9567, CC-9568, CC-9570, CC-9572, CC-9573, CC-9578, CC-9584 | [#8881](https://github.com/markup-carve/carve/issues/8881) | pass | pass | pass |
+
+## Engine gaps for a lost break, a lost mention and four fixed fuzz finds
+
+Measured on the engine `main` heads carve-js `437034d1`, carve-php `7f5ecd18` and carve-rs `a094c6f5`. All three write the expected source of CC-9539. carve-php reports the `value` of the empty text and not the text, and carve-rs the first two paragraphs and not their breaks, without a report for the empty text (C2-W-124). In CC-9592 carve-rs has no report for the lost mention (C2-W-117).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9539 | [#8736](https://github.com/markup-carve/carve/issues/8736#issuecomment-8178779049) | pass | differs | differs |
+| CC-9588 | [#8907](https://github.com/markup-carve/carve/issues/8907) | pass | pass | pass |
+| CC-9589 | [#8977](https://github.com/markup-carve/carve/issues/8977) | pass | pass | pass |
+| CC-9590 | [#8979](https://github.com/markup-carve/carve/issues/8979) | pass | pass | pass |
+| CC-9591 | [#8963](https://github.com/markup-carve/carve/issues/8963) | pass | pass | pass |
+| CC-9592 | [#8974](https://github.com/markup-carve/carve/issues/8974) | pass | pass | differs |
