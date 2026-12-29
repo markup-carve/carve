@@ -1882,3 +1882,30 @@ Measured on the engine `main` heads carve-js `fa810bdb`, carve-php `699cca30` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9534, CC-9535 | [#8957](https://github.com/markup-carve/carve/issues/8957) | pass | pass | differs |
+
+## Engine gaps for a text or an arrow beside a loss
+
+Measured on the engine `main` heads carve-js `e0d81d11`, carve-php `32f50529` and carve-rs `ed56bb23`. In CC-9537 carve-rs writes `\<\===>`, so the text reads back as an arrow without a report. In CC-9538 carve-php writes `!====>`, so the arrow is lost without a report. In CC-9536 carve-rs writes `\<\=\==>`, which reads back as the same text (C2-W-166).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9536 | [#8967](https://github.com/markup-carve/carve/issues/8967) | pass | pass | pass |
+| CC-9537 | [#8967](https://github.com/markup-carve/carve/issues/8967) | pass | pass | differs |
+| CC-9538 | [#8967](https://github.com/markup-carve/carve/issues/8967) | pass | differs | pass |
+
+## Engine gaps for a ruby without pairs beside a lone CR
+
+Measured on the same heads.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9541 to CC-9544 | [#8959](https://github.com/markup-carve/carve/issues/8959) | pass | pass | pass |
+
+## Engine gaps for a lost mention near a split text
+
+Measured on the same heads. carve-rs writes the expected source and leaves the lost mention out of its report. In CC-9545 it also leaves out the value of the split strong, and in CC-9547 it reports the text at its node and not at its `value`. In CC-9545 carve-php writes a backslash in front of the first asterisk, which reads back as text without one (C2-W-166).
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9545 | [#8966](https://github.com/markup-carve/carve/issues/8966), [carve-php#7806](https://github.com/markup-carve/carve-php/issues/7806#issuecomment-8170937294) | pass | differs | differs |
+| CC-9546 to CC-9549 | [#8966](https://github.com/markup-carve/carve/issues/8966) | pass | pass | differs |
