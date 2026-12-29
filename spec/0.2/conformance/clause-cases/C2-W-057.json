@@ -2315,7 +2315,7 @@
     "C2-W-057",
     "C2-W-117"
    ],
-   "why": "C2-W-057: An item, a description or a term of a supplied tree that is left with no content is written as its marker and an empty line comment, `- %%`, `2. %%`, `- [x] %%`, `: %%` or `:: %%`.",
+   "why": "C2-W-057: A footnote body is never empty either, because its marker needs content on its line (C2-B-082). C2-W-117: No such loss is silent.",
    "summary": "a paragraph of a ruby without pairs and a lone CR is left out in front of the content of a footnote (carve#8959)",
    "kind": "write",
    "tree": {
@@ -2384,7 +2384,7 @@
     "C2-W-057",
     "C2-W-117"
    ],
-   "why": "C2-W-057: An item, a description or a term of a supplied tree that is left with no content is written as its marker and an empty line comment, `- %%`, `2. %%`, `- [x] %%`, `: %%` or `:: %%`.",
+   "why": "C2-W-057: A footnote body is never empty either, because its marker needs content on its line (C2-B-082). C2-W-117: No such loss is silent.",
    "summary": "the attribute line in front of a lone CR keeps a footnote beside a paragraph of a ruby without pairs (carve#8959)",
    "kind": "write",
    "tree": {
@@ -2457,7 +2457,7 @@
     "C2-W-057",
     "C2-W-117"
    ],
-   "why": "C2-W-057: An item, a description or a term of a supplied tree that is left with no content is written as its marker and an empty line comment, `- %%`, `2. %%`, `- [x] %%`, `: %%` or `:: %%`.",
+   "why": "C2-W-057: A footnote body is never empty either, because its marker needs content on its line (C2-B-082). C2-W-117: No such loss is silent.",
    "summary": "the attributes in front of a lone CR are reported in a section of a footnote (carve#8959)",
    "kind": "write",
    "tree": {
