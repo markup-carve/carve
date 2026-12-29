@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isMain } from '../scripts/compat-01.mjs'
-import { applyStringTransform, classify, emit, makeReplayer, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
+import { applyStringTransform, classify, diagnosticView, emit, makeReplayer, matchRow, replayCalls, replayOptions, topFiles } from '../scripts/compat-01-runtime.mjs'
 
 const hash = (value) => createHash('sha256').update(value).digest('hex').slice(0, 16)
 const call = (operation, input, output) =>
@@ -152,6 +152,16 @@ test('binds a structured diagnostic assertion to its exact public result object'
   })
   assert.equal(result[0].state, 'same')
   assert.equal(result[0].checks[0].route, 'diagnostics')
+})
+
+test('maps the 0.1 separator row codes by the shortest hyphen run of the row', () => {
+  const code = (row, rule) => diagnosticView([{ rule, message: 'm', start: 6, end: 6 + row.length }], `| a |\n${row}\n`, true)[0].code
+  for (const rule of ['gfm-delimiter-row', 'table-separator-near-miss']) {
+    assert.equal(code('|---|:---:|', rule), 'markdown-table-separator-row')
+    assert.equal(code('|---|--:|', rule), 'deprecated-separator-row')
+    assert.equal(code('| - |', rule), 'deprecated-separator-row')
+    assert.equal(code('|---|{t="a|-|b"}', rule), 'markdown-table-separator-row')
+  }
 })
 
 test('replays a proven string normalization at the assertion site', async () => {

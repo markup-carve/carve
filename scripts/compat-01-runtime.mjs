@@ -78,6 +78,18 @@ const DIAGNOSTIC_CODES = new Map([
   ['table-separator-near-miss', 'markdown-table-separator-row'],
 ])
 
+// 0.2 splits the two 0.1 separator row codes by the shortest hyphen run of the row.
+const SEPARATOR_ROW_CODES = new Set(['gfm-delimiter-row', 'table-separator-near-miss'])
+const SHORT_RUN = /^[ \t]*:?--?:?[ \t]*$/
+
+function currentCode(code, source, start) {
+  if (SEPARATOR_ROW_CODES.has(code) && source !== null && Number.isSafeInteger(start)) {
+    const row = source.slice(source.lastIndexOf('\n', start - 1) + 1).split(/\r?\n/, 1)[0]
+    if (row.replace(/\{.*/, '').split('|').some((cell) => SHORT_RUN.test(cell))) return 'deprecated-separator-row'
+  }
+  return DIAGNOSTIC_CODES.get(code) ?? code
+}
+
 function valueAt(value, path) {
   return path.reduce((part, key) => part?.[key], value)
 }
@@ -125,7 +137,7 @@ function structuredRoute(call, path) {
   return null
 }
 
-function diagnosticView(value, source = null, legacyLint = false) {
+export function diagnosticView(value, source = null, legacyLint = false) {
   if (!Array.isArray(value) || value.some((entry) => !entry || typeof entry !== 'object' ||
     typeof (legacyLint ? entry.rule : entry.code) !== 'string' || typeof entry.message !== 'string')) {
     throw new Error('diagnostics have no documented comparable shape')
@@ -135,7 +147,7 @@ function diagnosticView(value, source = null, legacyLint = false) {
     const code = legacyLint ? entry.rule : entry.code
     const range = legacyLint && Number.isSafeInteger(entry.start) && Number.isSafeInteger(entry.end) ?
       { start: offset(entry.start), end: offset(entry.end) } : entry.range ?? null
-    return { code: DIAGNOSTIC_CODES.get(code) ?? code, message: entry.message, range }
+    return { code: currentCode(code, source, entry.start), message: entry.message, range }
   })
 }
 
