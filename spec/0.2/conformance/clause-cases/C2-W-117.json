@@ -14218,6 +14218,105 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9560",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "a lost id in a table caption behind another lost block of a quote is reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "heading",
+        "level": 1,
+        "children": [
+         {
+          "type": "ruby",
+          "pairs": []
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "columns": [
+         {
+          "type": "table_column"
+         }
+        ],
+        "caption": {
+         "type": "caption",
+         "children": [
+          {
+           "type": "paragraph",
+           "attrs": {
+            "id": "x"
+           },
+           "children": [
+            {
+             "type": "text",
+             "value": "b"
+            }
+           ]
+          }
+         ]
+        },
+        "children": [
+         {
+          "type": "table_body",
+          "children": [
+           {
+            "type": "table_row",
+            "children": [
+             {
+              "type": "table_cell",
+              "header": false,
+              "children": [
+               {
+                "type": "cell_paragraph",
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "a"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> =\n>\n> | a |\n> ^ b\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/caption/children/0/attrs"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
