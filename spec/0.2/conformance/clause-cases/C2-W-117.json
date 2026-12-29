@@ -14322,6 +14322,87 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9540",
+   "clauses": [
+    "C2-W-117",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: No such loss is silent.",
+   "summary": "the empty text of each paragraph behind a text with a blank line is reported, not its paragraph",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "p\n\nq"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "soft_break"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": ""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> p\n>\n> q\n>\n>\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
