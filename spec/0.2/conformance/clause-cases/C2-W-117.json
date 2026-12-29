@@ -14212,6 +14212,10 @@
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/caption/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/caption/children/0/children/4"
      }
     ],
     "diagnosticsComplete": true,
