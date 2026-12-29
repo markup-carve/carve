@@ -1933,3 +1933,12 @@ Measured on the same heads. In CC-9557 to CC-9559 carve-js writes no backslash i
 |---|---|---|---|---|
 | CC-9556 | [#8969](https://github.com/markup-carve/carve/issues/8969) | pass | pass | pass |
 | CC-9557 to CC-9559 | [#8970](https://github.com/markup-carve/carve/issues/8970) | differs | pass | pass |
+
+## Engine gaps for the Markdown table separator row
+
+The ruling on #8881 adds the lint rule `markdown-table-separator-row`, on by default, and leaves `deprecated-separator-row` the rows in which at least one cell has fewer than three hyphens. Measured on the engine `main` heads carve-js `796363b`, carve-php `54989b4` and carve-rs `d6b09bd`. No engine has the new rule yet. The data row of `deprecated-separator-row` also follows its catalog row now in CC-9569 (a row below a head), CC-9571 and CC-9581 (a first row of hyphens with a row attribute), CC-9574 (a colon between hyphens) and CC-9579 (a no-break space), which the engines still report, and in CC-9575 and CC-9580 (a row attribute, and a comment line between the two rows). CC-9582, CC-9583, CC-9585 and CC-9587 (a continuation row between the two rows) and CC-9586 (a comment cell) are measured on the baseline heads carve-js `6395cb41`, carve-php `3adda712` and carve-rs `9c4e1f1e`, as is CC-9584.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-717, CC-9561, CC-9562, CC-9563, CC-9564, CC-9565, CC-9569, CC-9571, CC-9574, CC-9575, CC-9576, CC-9577, CC-9579 to CC-9583, CC-9585 to CC-9587 | [#8881](https://github.com/markup-carve/carve/issues/8881) | differs | differs | differs |
+| CC-1818, CC-1819, CC-9566, CC-9567, CC-9568, CC-9570, CC-9572, CC-9573, CC-9578, CC-9584 | [#8881](https://github.com/markup-carve/carve/issues/8881) | pass | pass | pass |

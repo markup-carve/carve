@@ -216,24 +216,24 @@
    "id": "CC-717",
    "clauses": [
     "C2-W-106",
-    "C2-W-110",
     "C2-B-166"
    ],
-   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-W-110: A rule whose id starts with `deprecated-` reports a spelling that 0.2 removed and that now reads as something else. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
-   "summary": "a row whose one cell holds only hyphens is reported",
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a separator row of three hyphens has one finding when the migration notices are on",
    "kind": "lint",
    "input": "| a |\n|---|\n",
    "options": {"upgrade": true},
    "expected": {
     "diagnostics": [
      {
-      "code": "deprecated-separator-row",
+      "code": "markdown-table-separator-row",
       "line": 2,
       "column": 1,
       "channel": "lint",
       "severity": "warning"
      }
-    ]
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -9224,6 +9224,559 @@
       "code": "unclosed-inline-emphasis"
      }
     ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9565",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a separator row may hold every alignment form of three hyphens",
+   "kind": "lint",
+   "input": "| a | b | c | d |\n|---|:---|---:|:---:|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9566",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "one cell of two hyphens keeps a separator row out of the default findings",
+   "kind": "lint",
+   "input": "| a | b |\n|:---|--:|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9567",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "one cell of two hyphens leaves the row to the migration notice alone",
+   "kind": "lint",
+   "input": "| a | b |\n|:---|--:|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "deprecated-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9568",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a row of hyphens below a row of header cells is not reported",
+   "kind": "lint",
+   "input": "|= a |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9569",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a row of hyphens as the second body row below a head is not reported",
+   "kind": "lint",
+   "input": "|= a |\n| b |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9570",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a row of hyphens below a first row of one hyphen is not reported",
+   "kind": "lint",
+   "input": "| - |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9571",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a first row of hyphens with a row attribute is still a row of hyphens",
+   "kind": "lint",
+   "input": "| - |{.x}\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9572",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a row of three hyphens at the first or the third place is not reported",
+   "kind": "lint",
+   "input": "|---|\n| a |\n\nx\n\n| a |\n| b |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9573",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a cell with a header mark is no cell of a separator row",
+   "kind": "lint",
+   "input": "| a |\n|= --- |\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9574",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a colon between hyphens makes no separator row",
+   "kind": "lint",
+   "input": "| a |\n|-:-|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9575",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "attribute lines, a row attribute and a comment line do not hide a separator row",
+   "kind": "lint",
+   "input": "{.x}\n| a |\n%% c\n|---|{.y}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 4,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9576",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a separator row in a block quote is reported at its first pipe",
+   "kind": "lint",
+   "input": "> | a |\n> |---|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 3,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9577",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a first row with a hyphen cell and a code cell is no row of hyphens",
+   "kind": "lint",
+   "input": "| - | `x` |\n|---|---|\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9578",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a brace cell before a row attribute makes a row no separator row",
+   "kind": "lint",
+   "input": "| a | b |\n|---|{+y+} |{.z}\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9579",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a no-break space in a cell is content and no padding",
+   "kind": "lint",
+   "input": "| a |\n| ---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9580",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a pipe in a single-quoted row attribute does not hide a separator row",
+   "kind": "lint",
+   "input": "| a |\n|---|{title='a | b'}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9581",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a first row of hyphens with a quote inside a single-quoted row attribute is still a row of hyphens",
+   "kind": "lint",
+   "input": "| - |{title='5\" a'}\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9582",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "an empty continuation row leaves a first row of hyphens a row of hyphens",
+   "kind": "lint",
+   "input": "| - |\n+ |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9583",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a continuation row with text makes a first row of hyphens an ordinary first row",
+   "kind": "lint",
+   "input": "| - |\n+ x |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9584",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a cell with a cell prefix before a quoted row attribute makes a row no separator row",
+   "kind": "lint",
+   "input": "| a | b |\n|---|{.unit}5' |{title=\"6' 2\\\"\"}\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9585",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a row of hyphens below a head and a continued body row is not reported",
+   "kind": "lint",
+   "input": "|= h |\n| a |\n+ b |\n|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true,
+    "notReported": [
+     "deprecated-separator-row",
+     "markdown-table-separator-row"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9586",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a cell of a first row that holds only a comment is no hyphen cell",
+   "kind": "lint",
+   "input": "| - | %% x |\n|---|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 2,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9587",
+   "clauses": [
+    "C2-W-106",
+    "C2-B-166"
+   ],
+   "why": "C2-W-106: Every code is an entry of one catalog, `data/lint-rules.json`. C2-B-166: A row of hyphens and colons, the separator row of a Markdown table, is an ordinary body row: it marks no head and sets no alignment (C2-A-095).",
+   "summary": "a comment in a continuation row does not hide the text behind it",
+   "kind": "lint",
+   "input": "| - | - |\n+ %% x | text |\n|---|---|\n",
+   "options": {
+    "upgrade": true
+   },
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "markdown-table-separator-row",
+      "line": 3,
+      "column": 1,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   }

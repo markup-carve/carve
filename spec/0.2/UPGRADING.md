@@ -630,13 +630,15 @@ A second ruling of 24 November extends #6499 to every rule whose only job is hel
 | `deprecated-cell-alignment` | a cell that starts with an alignment prefix such as `<`, which is cell text | the alignment of the cell |
 | `deprecated-continuation-marker` | a 0.1 `+` spelling whose 0.2 reading differs; an effective narrow plus gets `plus-attach` only when enabled | a broader list continuation marker |
 | `deprecated-loose-attribute` | the key `loose` on a list, which is a plain attribute | a loose list |
-| `deprecated-separator-row` | a row of hyphens below the first row, which is a body row | the end of a Markdown head |
+| `deprecated-separator-row` | a row of hyphens below the first row, which is a body row, when at least one cell has fewer than three hyphens | the end of a Markdown head |
 | `deprecated-spaced-thematic-break` | `* * *`, `- - -` or `_ _ _`, which are list items or text | a thematic break |
 | `deprecated-substitution-arrow` | `~>` in a braced strike, which is text | a substitution |
 | `deprecated-table-attribute` | `header-rows` on a pipe table, whose head keeps its data cells | a head of header cells |
 | `thematic-break-spelling` | a line of `---` or `___`, which is text | a thematic break |
 
 The `djot-` rules had the default `upgrade` too until the ruling audit of 26 November (#6812): a document that declares `carve: 0.1` turned them on, and `carve fix` rewrote 0.1 text by its Djot reading, `a_b_c` to `a{/b/}c`. They now have the default `off` and only `--rules` turns them on, by id (C2-W-156).
+
+A separator row with three or more hyphens in every cell, as in a pasted Markdown table, is no migration notice: `markdown-table-separator-row` reports it by default, and `deprecated-separator-row` never reports the same row (#8881).
 
 The rules that report a likely mistake or an ambiguity in the 0.2 document itself keep their defaults: `setext-heading-underline`, `frontmatter-shaped-thematic-break` and the `markdown-` rules. `carve fix` keeps these defaults (C2-T-049). It rewrites deprecated spellings for a declared version below 0.2, under `--upgrade`, or when `--rules` names the rule. Djot rewrites require an explicit `--rules` selection.
 

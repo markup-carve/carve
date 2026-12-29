@@ -46,6 +46,30 @@ test('bare-html-tag grows linearly', () => {
   }, run), [])
 })
 
+test('the separator row rules grow linearly', () => {
+  for (const id of ['deprecated-separator-row', 'markdown-table-separator-row']) {
+    const { let: bound, when } = rule(id)
+    const patterns = [...tests(bound), ...tests(when)].map((entry) => entry.counting)
+    assert.ok(patterns.length >= 3, id)
+    const run = (text, counter) => patterns.forEach((pattern) => pattern.exec(text, counter))
+    // A row of hyphens with one other cell was exponential before carve#8881, so that shape stays small enough to fail fast.
+    assert.deepEqual(superlinear({
+      'hyphen cells and one other cell': [(n) => `|${repeat('--|', n)}x|`, 48, 96],
+      'one cell of hyphens and no pipe': [(n) => `|${repeat('-', n)}`, 512, 4096],
+      'spaces and no pipe': [(n) => `|-${repeat(' ', n)}x`, 512, 4096],
+      'spaces behind the row': [(n) => `|-|${repeat(' ', n)}x`, 512, 4096],
+      'classes and no closer': [(n) => `|-|{${repeat('.a ', n)}`, 512, 4096],
+      'glued blocks': [(n) => `|-|${repeat('{.a}', n)}x`, 512, 4096],
+      'an open quoted value': [(n) => `|-|{a="${repeat('\\a', n)}`, 512, 4096],
+      'one long key': [(n) => `|-|{${repeat('a', n)}`, 512, 4096],
+      'one long unquoted value': [(n) => `|-|{a=${repeat('a', n)}`, 512, 4096],
+      'hyphens in a tag': [(n) => `|-|{:${repeat('a-', n)}`, 512, 4096],
+      'an empty continuation row': [(n) => `+${repeat(' |', n)}x`, 512, 4096],
+      'spaces of a continuation row': [(n) => `+${repeat(' ', n)}x`, 512, 4096],
+    }, run), [], id)
+  }
+})
+
 test('empty-reference-definition grows linearly', () => {
   const patterns = tests(rule('empty-reference-definition').when).map((entry) => entry.counting)
   const run = (text, counter) => patterns.forEach((pattern) => pattern.exec(text, counter))

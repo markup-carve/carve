@@ -89,6 +89,7 @@
   "list-marker-without-blank-line": "Add a blank line before the list if a list is intended.",
   "markdown-strikethrough-double-tilde": "Use braced Carve strikethrough.",
   "markdown-strong-double-star": "Use a single star for Carve strong text.",
+  "markdown-table-separator-row": "Mark the header cells with `|=` and delete the separator row.",
   "migration-loss": "Rewrite the source construct in a supported Carve form.",
   "ordered-list-kind-split": "Use one ordered-list marker style across the list.",
   "plus-attach": "Write the attached block at its owning container's content column.",

@@ -744,14 +744,16 @@
     },
     {
       "rule": "deprecated-separator-row",
-      "options": {},
+      "options": {
+        "upgrade": true
+      },
       "trigger": {
-        "case": "CC-1819",
-        "input": "---\ncarve: 0.1\n---\n| a |\n|---|\n",
+        "case": "CC-977",
+        "input": "| a | b |\n|:--|--:|\n",
         "findings": [
           {
             "code": "deprecated-separator-row",
-            "line": 5,
+            "line": 2,
             "column": 1,
             "channel": "lint",
             "severity": "warning"
@@ -759,8 +761,8 @@
         ]
       },
       "nearMiss": {
-        "case": "CC-718",
-        "input": "| a |\n|-a-|\n"
+        "case": "CC-9568",
+        "input": "|= a |\n|---|\n"
       }
     },
     {
@@ -2008,6 +2010,29 @@
       "nearMiss": {
         "case": "CC-798",
         "input": "*b*\n"
+      }
+    },
+    {
+      "rule": "markdown-table-separator-row",
+      "options": {
+        "upgrade": true
+      },
+      "trigger": {
+        "case": "CC-717",
+        "input": "| a |\n|---|\n",
+        "findings": [
+          {
+            "code": "markdown-table-separator-row",
+            "line": 2,
+            "column": 1,
+            "channel": "lint",
+            "severity": "warning"
+          }
+        ]
+      },
+      "nearMiss": {
+        "case": "CC-9568",
+        "input": "|= a |\n|---|\n"
       }
     },
     {
