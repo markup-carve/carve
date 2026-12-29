@@ -13520,6 +13520,314 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9545",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a split strong, a text that reads back, a mention that reads back, a split text and a lost mention",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\n\nb"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       },
+       {
+        "type": "text",
+        "value": " c\n\nd"
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "*a\n\nb* @bob c\n\nd@bob\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/3/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/4"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9546",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "two mentions around a split text: the first one changes its target and the second one is lost",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       },
+       {
+        "type": "text",
+        "value": "a\n\nb"
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "@boba\n\nb@bob\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/target"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9547",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a line break and a text that starts with a line feed make a blank line: the text and the lost mention are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a"
+       },
+       {
+        "type": "soft_break"
+       },
+       {
+        "type": "text",
+        "value": "\nb"
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nb@bob @bob\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/2/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/3"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9548",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a lost mention with a class in front of an equal one that reads back",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "a\n\nb"
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob",
+        "attrs": {
+         "classes": [
+          "x"
+         ]
+        }
+       },
+       {
+        "type": "text",
+        "value": " "
+       },
+       {
+        "type": "mention",
+        "kind": "user",
+        "target": "bob"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "a\n\nb@bob @bob\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/1/attrs"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9549",
+   "clauses": [
+    "C2-W-117"
+   ],
+   "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a text with a line feed ends its line in a line block: the text and the lost mention behind it are reported",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "line_block",
+      "children": [
+       {
+        "type": "line",
+        "children": [
+         {
+          "type": "text",
+          "value": "a\n"
+         },
+         {
+          "type": "text",
+          "value": "b"
+         },
+         {
+          "type": "mention",
+          "kind": "user",
+          "target": "bob"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: |\na\nb@bob\n:::\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/children/0/children/0/children/0/value"
+     },
+     {
+      "code": "structure-unspellable",
+      "path": "/children/0/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
