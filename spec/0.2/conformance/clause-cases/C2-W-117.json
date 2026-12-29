@@ -14322,6 +14322,7 @@
     "diagnosticsOrdered": true
    },
    "from": []
-  }
+  },
+  {"id": "CC-9592", "clauses": ["C2-W-117"], "why": "C2-W-117: the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.", "summary": "a lost mention is reported where a copied citation reads back as an equal one", "kind": "write", "tree": {"type": "document", "astVersion": "3.0", "children": [{"type": "paragraph", "children": [{"type": "citation_group", "raw": "[@bob]", "children": [{"type": "citation", "key": "k", "namespace": "citation"}]}, {"type": "text", "value": " x"}, {"type": "mention", "kind": "user", "target": "bob"}]}, {"type": "paragraph", "children": [{"type": "citation_group", "raw": "[z]: q", "children": [{"type": "citation", "key": "k", "namespace": "citation"}]}]}]}, "options": {}, "expected": {"carve": "[@bob] x@bob\n\n[z]: q\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/2"}]}, "from": []}
  ]
 }
