@@ -14226,10 +14226,11 @@
   {
    "id": "CC-9560",
    "clauses": [
-    "C2-W-117"
+    "C2-W-117",
+    "C2-W-057"
    ],
    "why": "C2-W-117: No such loss is silent.",
-   "summary": "a lost id in a table caption behind another lost block of a quote is reported",
+   "summary": "a lost id in a table caption behind a heading with no content is reported in a quote",
    "kind": "write",
    "tree": {
     "type": "document",
@@ -14306,11 +14307,11 @@
    },
    "options": {},
    "expected": {
-    "carve": "> =\n>\n> | a |\n> ^ b\n",
+    "carve": "> | a |\n> ^ b\n",
     "diagnostics": [
      {
       "code": "structure-unspellable",
-      "path": "/children/0/children/0/children/0"
+      "path": "/children/0/children/0"
      },
      {
       "code": "field-unspellable",
