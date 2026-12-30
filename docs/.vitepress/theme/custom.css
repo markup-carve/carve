@@ -306,6 +306,9 @@
   }
 }
 
+/* VitePress spaces sibling items apart, which cuts a tree's connector line. */
+.vp-doc .carve .tree li + li { margin-top: 0; }
+
 /* Shared constructs come from carve-css; these values follow the docs theme. */
 .carve-render {
   --carve-surface: var(--vp-c-bg);
