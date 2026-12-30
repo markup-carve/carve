@@ -359,6 +359,39 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9609",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: `-` as an input or a report path is a standard stream and is not compared; `--output -` names a file.",
+   "summary": "an output named - is a file, and a report may not lead to it",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "-",
+    "--report-losses",
+    "./-",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "-": null
+    }
+   },
+   "from": []
   }
  ]
 }

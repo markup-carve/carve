@@ -446,7 +446,7 @@
    "clauses": [
     "C2-T-015"
    ],
-   "why": "C2-T-015: `-` is not compared",
+   "why": "C2-T-015: `-` as an input or a report path is a standard stream and is not compared; `--output -` names a file.",
    "summary": "standard input and a report on standard error do not collide",
    "kind": "cli",
    "files": {},
