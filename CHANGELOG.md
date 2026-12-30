@@ -10,21 +10,55 @@ Releases before 0.1.6 are archived in
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-31
+
+Carve 0.2.4 closes quotes behind a colon, caps includes at 1,000 per document, writes line breaks in table cells, and adds an optional chart extension.
+
+### Breaking
+
+- One expansion tests at most 1,000 includes, refused ones counted too. Past the cap an include stays unexpanded and is reported with `include-budget`. A host may lower the cap and may not raise it, so split a document that needs more (#8821).
+
 ### Fixes
 
-- The data row of `deprecated-separator-row` no longer reports a row below a head, a colon between hyphens or a no-break space, and it no longer takes exponential time on a wide row of hyphens with one other cell (#8881).
+- A straight quote behind a colon or an equals sign closes when a space, the end of the content or closing punctuation follows it. `"Note:"` used to end in an opening quote; the upgrade guide lists the changed forms (#8734).
+- A standalone `+` ends a code fence or comment block that opens left of its item's content column. Cases cover which lines, comments, captions and list entries belong to a `+` region (#8472, #8488, #8489, #8497, #8498, #8506, #8520, #8533, #8567, #8589).
+- The spec states how percent signs behind an image opener are read: as alt text where an image forms, and otherwise as a comment. Cases cover images and notes over several lines and behind unclosed openers (#8558, #8593, #8596, #8601, #8610, #8622, #8626, #8651, #8662, #8676, #8688, #8703, #8720, #8725, #8733).
+- A reference's language wins over the language of its link definition. A line that looks like a caption needs a space or a tab in its gap, and the comment rule names its joining characters (#8507, #8583, #8756).
+- An extension written as its fallback keeps its attributes, language and direction on a wrapping `<div>` or `<span>`, also where the renderer drops an attribute. A wiki link with empty text falls back to one empty text (#8495, #8628, #8633, #8673).
+- The panel of a tab carries the authored id, classes and other attributes of its tab (#8752, #8880).
+- A claimed node that its transform keeps stays core, and 32 claims of built nodes in a row count as a failed transform. An extension node without a required slot is refused (#8685, #8869).
+- A line break in a pipe table cell is written as a continuation row, and HTML import keeps a `<br>` in such a cell as a hard break. A row whose breaks would add more than 10,000 empty cells gets spaces, with a report (#8738, #8825).
+- An empty list item, description or term is written as its marker and an empty comment, a blank line in a code span as spaces, and a table cell of soft breaks alone as an empty cell. Each is reported (#8804, #8820, #8845, #8899).
+- A supplied `colspan` without span marks is written as at most 1,000 columns, and the rest is reported (#8946).
+- Where a text needs a repair, one plain fallback escapes its punctuation. Engines may place different backslashes there, but the tree, a second format run and the losses have to agree (#8747, #8761, #8762, #8767, #8779).
+- A line comment has no spelling in a line block, so the writer leaves it out with a report. The spec also states how it writes a break at the end of a title or snippet value and a `div` with hard breaks and a name (#8657, #8665, #8686, #8689).
+- Each footnote of an expanded document takes a label of its own in the Markdown, plain-text and ANSI exports. Markdown export replaces a label that GFM does not read with `note_1`, `note_2` and so on (#8823, #8900).
+- `carve fix` leaves out a fix that would break a reference and rewrites every `+` bullet of a list with uneven markers. A diff marks an unresolved reference as a whole, and `formatWithDiagnostics` lists parse findings in source order (#8603, #8834, #8987).
+- `--output` may name an input. A run that has no result for that file leaves it as it was (#8913).
+- Writer cases cover needless escapes and the backslashes that notes, carets, arrows, pipes and braces in front of other markup need (#8479, #8480, #8482, #8492, #8493, #8494, #8500, #8501, #8503, #8508, #8526, #8534, #8538, #8543, #8545, #8549, #8562, #8571, #8576, #8577, #8588, #8611, #8646, #8677, #8678, #8699, #8704, #8706, #8719, #8726, #8735, #8758).
+- Writer cases pin the report of each lost node, field and text at its own place, also beside another loss, behind a line comment and in joined table cells (#8513, #8528, #8555, #8561, #8590, #8638, #8640, #8654, #8901, #8914, #8943, #8948, #8950, #8955, #8956, #8965, #8968, #8972, #8973, #8976, #8984).
+- Extension cases cover the place of an inline source, its fallback, and copies of snippets, links, captions and index entries in extension slots (#8469, #8529, #8530, #8540, #8597, #8613, #8627, #8639, #8643, #8664, #8680, #8708, #8717, #8729).
+- Lint cases cover comments in reference labels, joined table cells and extra words on a table fence (#8509, #8522, #8531, #8539, #8541, #8546, #8551, #8552, #8553, #8574, #8575, #8584).
+- Bundled cases cover imports, exports, includes, fixes, diffs and list tables: repeated headings, Djot and Markdown losses, captions under a restricted profile and the notes of a refused link (#8765, #8771, #8778, #8796, #8803, #8829, #8842, #8846, #8853, #8865, #8866, #8867, #8876, #8882).
+- Import cases cover a code span before an HTML tag, references around tags, trailing form feeds and a carriage return in a snippet line (#8512, #8623, #8625).
+- The data row of `deprecated-separator-row` no longer reports a row below a head, a colon between hyphens or a no-break space, and it no longer takes exponential time on a wide row of hyphens with one other cell (#8881, #8975).
 - The version and tag lint rules use Carve separators, and the writer escape sample no longer expects a superseded spelling (#8462).
 
 ### Improvements
 
-- The new lint rule `markdown-table-separator-row`, on by default, reports the separator row of a pasted Markdown table when every cell has three or more hyphens. `deprecated-separator-row` stays a migration notice for the shorter runs, and the two never report the same row (#8881).
-- The author, CLI and migration guides match Carve 0.2: lazy stanza lines, multiline link definitions, caption ownership, nested continuation markers, and which lint rules are opt-in (#8395).
+- The optional extension `carve.tableChart` draws a bar, line or pie chart from a pipe table with the attribute `chart` and keeps the table as the accessible data (#8921).
+- The new lint rule `markdown-table-separator-row`, on by default, reports the separator row of a pasted Markdown table when every cell has three or more hyphens. `deprecated-separator-row` stays a migration notice for the shorter runs, and the two never report the same row (#8881, #8975).
+- Word and Google Docs paste reads CSS page breaks as page breaks. The spec states how the clipboard cleanup treats CSS comments and writes the declarations it keeps (#8636, #8660, #8701, #8745).
+- The spec describes the inline SVG option of `img` fences and the fix for a snippet in a heading id. The CLI catalog lists the PHP flags `--option` and `--superscript` (#8470, #8877).
+- The author, CLI, migration and upgrade guides match Carve 0.2 and the engines: lazy stanza lines, multiline link definitions, caption ownership, nested continuation markers, and which lint rules are opt-in. The site serves `llms.txt`, a short summary for language models (#8395, #8870, #8871, #8875, #8890).
+- The playground keeps your draft when you open a share link, draws chart fences, plays YouTube embeds after a click, keeps empty table rows, and opens the Lint tab without a delay on many findings (#8670, #8891, #8892, #8893, #8898, #8902, #8939, #8951).
 - Writer cases specify the escape for a literal mark that a default lint rule reports, the highlight pair behind a comparison sign, and the authored fallback for captions, inline titles, labels, lines and snippets (#8376, #8465, #8402).
 - Round-trip and readiness cases cover divs, visible quote children, writer boundaries, diagnostic locations, caption marks and writer readback (#8414, #8419).
 - Import cases cover literal colon runs in GFM list items (#8345). HTML import cases pin the diagnostic reported when a blank line or a competing line break splits inline code (#8374).
 - Lint repair cases keep stacked fence attributes and a list continuation that starts with a lone dot (#8346). Formatting cases cover the blank line that ends an unclosed item fence before metadata, adjacent delimiters and escaped snippet lines (#8353).
 - Shared writer rules and examples specify how to preserve trailing backslashes in nested small caps, table cell escapes and links when writing a document back to Carve (#8354, #8357, #8371).
 - Snippet examples show how code include captions expand, where to report a refused expansion once and how deeply nested copies render in full (#8358, #8362, #8360).
+- Implementers find the clause cases in one file per lead clause (#8585).
 
 ## [0.2.3] - 2026-12-18
 
