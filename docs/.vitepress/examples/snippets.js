@@ -123,6 +123,27 @@ export const SNIPPETS = [
     ],
   },
   {
+    id: 'trees',
+    label: 'Trees',
+    source: [
+      '::: tree "Markup languages"',
+      '- *Markdown family*',
+      '  - CommonMark',
+      '  - GitHub Flavored Markdown',
+      '- *Djot family*',
+      '  - [Djot](https://djot.net)',
+      '  - [Carve](https://markup-carve.github.io/carve/), files end in `.crv`',
+      ':::',
+      '',
+      '{data-guides=dotted}',
+      '::: tree',
+      '- docs/',
+      '  - index.crv',
+      '- README.md',
+      ':::',
+    ],
+  },
+  {
     id: 'snippets',
     label: 'Snippets',
     source: [

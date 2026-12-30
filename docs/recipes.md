@@ -102,6 +102,73 @@ Per-instance variation comes from an attribute rather than a second class. `data
 ```
 ::::
 
+The tree does not have to list files. A quoted title on the opening line names it.
+
+:::: compare
+```crv
+::: tree "Document formats"
+- Markup
+  - Carve
+  - HTML
+- Data
+  - CSV
+  - JSON
+:::
+```
+
+```html
+<div class="tree">
+  <p class="admonition-title">Document formats</p>
+  <ul>
+    <li>Markup
+      <ul>
+        <li>Carve</li>
+        <li>HTML</li>
+      </ul>
+    </li>
+    <li>Data
+      <ul>
+        <li>CSV</li>
+        <li>JSON</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+```
+::::
+
+Each node takes inline markup, so it can hold a link, emphasis or a code span.
+
+:::: compare
+```crv
+::: tree
+- *src/*
+  - [parser/](https://github.com/markup-carve/carve-js)
+    - `blocks.crv`: block syntax
+    - `inline.crv`: /emphasis/ and links
+- *tests/*
+:::
+```
+
+```html
+<div class="tree">
+  <ul>
+    <li><strong>src/</strong>
+      <ul>
+        <li><a href="https://github.com/markup-carve/carve-js">parser/</a>
+          <ul>
+            <li><code>blocks.crv</code>: block syntax</li>
+            <li><code>inline.crv</code>: <em>emphasis</em> and links</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><strong>tests/</strong></li>
+  </ul>
+</div>
+```
+::::
+
 ## Cards
 
 A list, laid out as panels. It stays a list, which matters: the same source renders as ordinary bullets in the Markdown and plain-text exports.
