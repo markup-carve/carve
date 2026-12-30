@@ -72,6 +72,14 @@ export function releaseGrowsAlike(main, release) {
   return main.far / main.large <= release.far / release.large * GROWTH_RELEASE_RATIO
 }
 
+// The release's median on the largest regular size, or null unless every round
+// measured it on the same output as main.
+export function releaseLargeCount(rounds) {
+  const cells = rounds.map(round => round[SIZES.at(-1)])
+  return cells.every(cell => cell.sameOutput && Number.isFinite(cell.release) && cell.release > 0)
+    ? median(cells.map(cell => cell.release)) : null
+}
+
 export function releaseLimit(policy, engine, operation = OPERATION) {
   const limits = policy?.limits
   const ratio = limits?.ratioByEngineOperation?.[engine]?.[operation] ?? limits?.ratio
@@ -380,10 +388,10 @@ async function main() {
           row.growthConfirm = { size: GROWTH_CONFIRM_SIZE, instructions: far, ratio: far === null ? null : far / large }
           if (growthConfirmed(large, far)) {
             const farRelease = measureFar('release')
-            const releaseLarge = median(rounds.map(round => round[SIZES.at(-1)].release))
-            const releaseStep = farRelease === null ? 'not measured' : (farRelease.instructions / releaseLarge).toFixed(2)
-            row.growthConfirm.release = { instructions: farRelease?.instructions ?? null, ratio: farRelease === null ? null : farRelease.instructions / releaseLarge }
-            const summary = `32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds; 128k/32k ${step}, release ${releaseStep}`
+            const releaseLarge = releaseLargeCount(rounds)
+            const releaseRatio = farRelease === null || releaseLarge === null ? null : farRelease.instructions / releaseLarge
+            row.growthConfirm.release = { instructions: farRelease?.instructions ?? null, ratio: releaseRatio }
+            const summary = `32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds; 128k/32k ${step}, release ${releaseRatio?.toFixed(2) ?? 'not comparable'}`
             if (releaseGrowsAlike({ large, far, output: farMain?.output }, { large: releaseLarge, far: farRelease?.instructions, output: farRelease?.output })) console.log(`${engine} ${family}: ${summary}; the release grows alike`)
             else confirmed.push(`main: ${summary}`)
           } else console.log(`${engine} ${family}: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds, 128k/32k ${step} is within it`)

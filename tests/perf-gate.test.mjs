@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, growthConfirmed, growthTally, median, outputFingerprint, parsePerf, releaseGrowsAlike, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, growthConfirmed, growthTally, median, outputFingerprint, parsePerf, releaseGrowsAlike, releaseLargeCount, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -56,10 +56,18 @@ test('a confirmed growth passes only when the release grows as fast', () => {
   assert.equal(releaseGrowsAlike(grown(100, 1600), grown(100, 576)), false)
   assert.equal(releaseGrowsAlike(grown(100, 640), grown(100, 576)), false)
   assert.equal(releaseGrowsAlike(grown(100, 583), grown(100, 576, 'y')), false)
-  for (const release of [grown(100, null), grown(null, 576), grown(0, 576), grown(100, 576, undefined), null]) {
+  for (const release of [grown(100, null), grown(null, 576), grown(0, 576), { large: 100, far: 576 }, null]) {
     assert.equal(releaseGrowsAlike(grown(100, 583), release), false)
   }
   assert.equal(releaseGrowsAlike(grown(100, null), grown(100, 576)), false)
+})
+
+test('the release count needs every round measured on the same output', () => {
+  const round = (release, sameOutput = true) => ({ 32768: { release, sameOutput } })
+  assert.equal(releaseLargeCount([round(100), round(300), round(200)]), 200)
+  assert.equal(releaseLargeCount([round(null), round(100), round(200)]), null)
+  assert.equal(releaseLargeCount([round(0), round(100), round(200)]), null)
+  assert.equal(releaseLargeCount([round(100), round(100, false), round(200)]), null)
 })
 
 test('an invalid retry is counted apart from a growth failure', () => {
