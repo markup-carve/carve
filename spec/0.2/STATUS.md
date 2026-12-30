@@ -1954,5 +1954,7 @@ Measured on the engine `main` heads carve-js `437034d1`, carve-php `7f5ecd18` an
 | CC-9589 | [#8977](https://github.com/markup-carve/carve/issues/8977) | pass | pass | pass |
 | CC-9590 | [#8979](https://github.com/markup-carve/carve/issues/8979) | pass | pass | pass |
 | CC-9591 | [#8963](https://github.com/markup-carve/carve/issues/8963) | pass | pass | pass |
+| CC-9594 | [#8985](https://github.com/markup-carve/carve/issues/8985) | differs | differs | differs |
+| CC-9595 | [#8985](https://github.com/markup-carve/carve/issues/8985) | differs | differs | differs |
 | CC-9592 | [#8974](https://github.com/markup-carve/carve/issues/8974) | pass | pass | differs |
 | CC-9593 | [#8980](https://github.com/markup-carve/carve/issues/8980) | pass | pass | pass |
