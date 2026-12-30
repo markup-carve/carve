@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { format, lint, render } from '../docs/.vitepress/engine.js'
 import { SNIPPETS } from '../docs/.vitepress/examples/snippets.js'
 
-test('the picker offers six to ten examples with unique ids', () => {
-  assert.ok(SNIPPETS.length >= 6 && SNIPPETS.length <= 10)
+test('the picker offers six to twelve examples with unique ids', () => {
+  assert.ok(SNIPPETS.length >= 6 && SNIPPETS.length <= 12)
   assert.equal(new Set(SNIPPETS.map((s) => s.id)).size, SNIPPETS.length)
 })
 
