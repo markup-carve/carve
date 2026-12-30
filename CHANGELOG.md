@@ -43,6 +43,7 @@ Carve 0.2.4 closes quotes behind a colon, caps includes at 1,000 per document, w
 - Import cases cover a code span before an HTML tag, references around tags, trailing form feeds and a carriage return in a snippet line (#8512, #8623, #8625).
 - The data row of `deprecated-separator-row` no longer reports a row below a head, a colon between hyphens or a no-break space, and it no longer takes exponential time on a wide row of hyphens with one other cell (#8881, #8975).
 - The version and tag lint rules use Carve separators, and the writer escape sample no longer expects a superseded spelling (#8462).
+- A report path that leads to an input, to `--output` or to the other report is refused with status 2, also through a link. Before, the report replaced that file (#9001, #9002).
 
 ### Improvements
 

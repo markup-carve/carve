@@ -252,7 +252,7 @@
     "C2-T-053",
     "C2-T-015"
    ],
-   "why": "C2-T-053: Where one leads to no file, the two are compared as C2-T-015 compares two report paths.",
+   "why": "C2-T-053: Where one leads to no file, the two are compared by their absolute paths, against the working directory and with `.` and `..` segments removed.",
    "summary": "a missing input that is the output is not created",
    "kind": "cli",
    "files": {
@@ -275,6 +275,121 @@
      "z.crv": null
     },
     "stderrCategory": "input-unreadable"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9607",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: a run whose output path resolves to the path of a report flag, as C2-T-015 compares two report paths, is refused",
+   "summary": "an include report over the output is refused however its path is spelled",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "out.html",
+    "--report-includes",
+    "./out.html",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     },
+     "out.html": null
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9608",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: The path may be that of an input, which is read before it is written.",
+   "summary": "an output over the input still works beside a report of its own",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "b.crv",
+    "--report-losses",
+    "r.json",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null,
+    "filesAfter": {
+     "b.crv": {
+      "text": "<p>b</p>\n"
+     },
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "b.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9609",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: `-` as an input or a report path is a standard stream and is not compared; `--output -` names a file.",
+   "summary": "an output named - is a file, and a report may not lead to it",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "-",
+    "--report-losses",
+    "./-",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "-": null
+    }
    },
    "from": []
   }

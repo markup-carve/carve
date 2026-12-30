@@ -129,6 +129,341 @@
     "a.crv"
    ],
    "from": []
+  },
+  {
+   "id": "CC-9597",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "a loss report over the input of render is refused and the input stays",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "b.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9598",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: So is a report path that leads to the file of an input, of `--output` or of the other report flag, every symbolic link resolved, however the paths are spelled.",
+   "summary": "an include report over an input is refused however its path is spelled",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-includes",
+    "./b.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9599",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: So is a report path that leads to the file of an input, of `--output` or of the other report flag, every symbolic link resolved, however the paths are spelled.",
+   "summary": "a report over the second input is refused before the first is converted",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    },
+    "sub/d.crv": {
+     "text": "d\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "sub/../c.crv",
+    "b.crv",
+    "c.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9600",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "a loss report over the input of an import is refused",
+   "kind": "cli",
+   "files": {
+    "a.html": {
+     "text": "<p>a<script>x</script></p>\n"
+    }
+   },
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--report-losses",
+    "a.html",
+    "a.html"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.html": {
+      "text": "<p>a<script>x</script></p>\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9601",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "an import under strict-losses keeps an input that its report names",
+   "kind": "cli",
+   "files": {
+    "a.html": {
+     "text": "<p>a<script>x</script></p>\n"
+    }
+   },
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "--report-losses",
+    "a.html",
+    "a.html"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.html": {
+      "text": "<p>a<script>x</script></p>\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9602",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "an include report over the input of ast is refused",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "ast",
+    "--report-includes",
+    "b.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9603",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "an include report over the input of diagnostics is refused",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "diagnostics",
+    "--report-includes",
+    "b.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9604",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path and the path of an input are refused in the same way.",
+   "summary": "a report path that is a missing input is a usage error and is not created",
+   "kind": "cli",
+   "files": {},
+   "args": [
+    "render",
+    "--report-losses",
+    "missing.crv",
+    "missing.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "missing.crv": null
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9605",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report flag takes a path, or `-` for standard error.",
+   "summary": "a report replaces an older file that is no input",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n"
+    },
+    "r.json": {
+     "text": "old\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "r.json",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>b</p>\n",
+    "stderrCategory": null,
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n"
+     },
+     "r.json": {
+      "json": {
+       "files": [
+        {
+         "file": "b.crv",
+         "diagnostics": [],
+         "suppressed": 0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9606",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: `-` as an input or a report path is a standard stream and is not compared; `--output -` names a file.",
+   "summary": "standard input and a report on standard error do not collide",
+   "kind": "cli",
+   "files": {},
+   "args": [
+    "render",
+    "--report-losses",
+    "-",
+    "-"
+   ],
+   "stdin": "b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<p>b</p>\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
