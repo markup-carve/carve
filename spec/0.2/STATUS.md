@@ -1956,3 +1956,11 @@ Measured on the engine `main` heads carve-js `437034d1`, carve-php `7f5ecd18` an
 | CC-9591 | [#8963](https://github.com/markup-carve/carve/issues/8963) | pass | pass | pass |
 | CC-9592 | [#8974](https://github.com/markup-carve/carve/issues/8974) | pass | pass | differs |
 | CC-9593 | [#8980](https://github.com/markup-carve/carve/issues/8980) | pass | pass | pass |
+
+## Engine gaps for a plus list with uneven markers
+
+Measured on the engine `main` heads carve-js `b4e680af`, carve-php `02449954` and carve-rs `5a295cee`, which hold the fix. On the older readiness baseline heads, carve-js `6395cb41` fixes no mark in either case, and carve-php `3adda712` and carve-rs `9c4e1f1e` pass both.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9594, CC-9595 | [#8985](https://github.com/markup-carve/carve/issues/8985) | pass | pass | pass |

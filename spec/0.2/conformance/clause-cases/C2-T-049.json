@@ -1180,6 +1180,50 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9594",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: A fix is kept only where the fixed source, parsed again, has the construct of its replacement where the finding started",
+   "summary": "A plus bullet one space deeper than the one above it is fixed too (carve#8985)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-plus-bullet\":\"on\"}"
+   ],
+   "stdin": "+ a\n + b\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- a\n - b\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9595",
+   "clauses": [
+    "C2-T-049"
+   ],
+   "why": "C2-T-049: A fix is kept only where the fixed source, parsed again, has the construct of its replacement where the finding started",
+   "summary": "Every plus bullet of a list whose first marker is indented is fixed (carve#8985)",
+   "kind": "cli",
+   "args": [
+    "fix",
+    "--rules",
+    "{\"djot-plus-bullet\":\"on\"}"
+   ],
+   "stdin": " + a\n+ b\n+ c\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": " - a\n- b\n- c\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
