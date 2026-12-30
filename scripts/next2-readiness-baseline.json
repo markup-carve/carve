@@ -1,9 +1,9 @@
 {
   "schema": 2,
   "engineHeads": {
-    "js": "860f929b1f750740f8a009d770b7ed88be1b9d7b",
-    "php": "16373dd826646777f506fa733e0a533bab215e9e",
-    "rs": "40daa1facd7136979e0735c97703b54d07966f4e"
+    "js": "9fb529a4cbf0054c9ac953ecc696db7ac8624e4e",
+    "php": "4cafe7dbb41d5e8be0db107b40ed39994165d198",
+    "rs": "996a698f9419749153effeea663335cfd1cb6141"
   },
   "cases": {
     "clauses/render/CC-001": "9472afcc6dd08244",
@@ -4728,6 +4728,19 @@
     "clauses/format/CC-9593": "da2ac17257a926e1",
     "clauses/cli/CC-9594": "2ec8ba0bfc144f2c",
     "clauses/cli/CC-9595": "913df2ae7b689154",
+    "clauses/cli/CC-9597": "45f2f804876fd926",
+    "clauses/cli/CC-9598": "f90bdef1cd6ead09",
+    "clauses/cli/CC-9599": "e9561069bb4af67a",
+    "clauses/cli/CC-9600": "0f01887b2e2da92a",
+    "clauses/cli/CC-9601": "2f67010638ff9ec4",
+    "clauses/cli/CC-9602": "60715bcd8794191f",
+    "clauses/cli/CC-9603": "d59a97d20e5d1722",
+    "clauses/cli/CC-9604": "9e92b64a20a06b19",
+    "clauses/cli/CC-9605": "c2b8fbad3d0e2811",
+    "clauses/cli/CC-9606": "4357369c52a52d6a",
+    "clauses/cli/CC-9607": "168cd51c70e9077a",
+    "clauses/cli/CC-9608": "f93c52d301c91db7",
+    "clauses/cli/CC-9609": "e84b192e080db84b",
     "clauses/equivalent/EQ-1": "82713bed54b2466e",
     "clauses/equivalent/EQ-2": "d777587c9f93f207",
     "clauses/equivalent/EQ-3": "dbb3960ef69480d0",
@@ -6739,7 +6752,7 @@
   "counts": {
     "js": {
       "clauses": {
-        "pass": 4821,
+        "pass": 4834,
         "fail": 20,
         "unsupported": 0,
         "excluded": 0,
@@ -6783,7 +6796,7 @@
     },
     "php": {
       "clauses": {
-        "pass": 4823,
+        "pass": 4836,
         "fail": 18,
         "unsupported": 0,
         "excluded": 0,
@@ -6820,7 +6833,7 @@
     },
     "rs": {
       "clauses": {
-        "pass": 4828,
+        "pass": 4841,
         "fail": 13,
         "unsupported": 0,
         "excluded": 0,
