@@ -115,6 +115,8 @@ The Rust engine also keeps a shortcut for this, `render --quote-locale LOCALE`. 
 
 For rendering and importing, `--report-losses PATH` writes a loss report. Repeat `--allow-loss CODE` to exclude accepted losses. Each file retains up to `--max-render-losses N` entries (default 100) and counts the rest. Use `--strict-losses` to fail on an unallowed loss and withhold that file's output. With `render --strict`, a reported entry sets status 1 and the command still writes the HTML.
 
+A report needs a file of its own. If the path of `--report-losses` or `--report-includes` leads to an input, to the `--output` file or to the other report, also through a link, the run ends with status 2 (`usage`) and changes no file. Versions up to 0.2.3 write the report over an input.
+
 For [lint](./validation), use `--llms` for a summary by rule or `--json` for a full report. Select rules with `--rules`, enable migration notices with `--upgrade`, choose platform checks with `--platforms` and omit findings for a file with `--ignore FILE`.
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.
