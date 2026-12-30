@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, growthConfirmed, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, growthConfirmed, growthTally, median, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -48,4 +48,16 @@ test('a growth failure stands unless the next step is within the limit', () => {
   assert.equal(growthConfirmed(32768 ** 2, 131072 ** 2), true)
   assert.equal(growthConfirmed(100, null), true)
   assert.equal(growthConfirmed(0, 100), true)
+})
+
+test('an invalid retry is counted apart from a growth failure', () => {
+  const round = (small, medium, large) => Object.fromEntries([[2048, small], [8192, medium], [32768, large]]
+    .map(([size, count]) => [size, { mainAdjusted: count, mainRaw: count }]))
+  assert.deepEqual(growthTally([round(1, 10, 50), round(0, 10, 50), round(1, 0, 50)]), { growthVotes: 1, invalid: 2 })
+  assert.deepEqual(growthTally([round(1, 10, 50), round(1, 10, 50), round(1, 10, 40)]), { growthVotes: 2, invalid: 0 })
+})
+
+test('the order of the rounds does not change the median', () => {
+  assert.equal(median([53, 50, 50]), 50)
+  assert.equal(median([50, 50, 53]), 50)
 })

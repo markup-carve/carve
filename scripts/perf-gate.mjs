@@ -89,6 +89,18 @@ export function roundGrowthCounts(round) {
   return growthCounts(adjusted, raw)
 }
 
+export function median(values) {
+  return [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
+}
+
+export function growthTally(rounds) {
+  const problems = rounds.map(round => verdict(roundGrowthCounts(round)))
+  return {
+    growthVotes: problems.filter(list => list.some(problem => problem.startsWith('32k/8k'))).length,
+    invalid: problems.filter(list => list.includes('invalid instruction count')).length,
+  }
+}
+
 export function releaseVerdict(main, release, limit) {
   if (!Number.isFinite(main) || !Number.isFinite(release) || main <= 0 || release <= 0) return 'invalid instruction count'
   return main > release * limit
@@ -341,12 +353,13 @@ async function main() {
           const votes = rounds.filter(round => round[size].sameOutput && round[size].limit !== null && releaseVerdict(round[size].main, round[size].release, round[size].limit)).length
           if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limits ${rounds.map(round => round[size].limit?.toFixed(2) ?? 'n/a').join('/')}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
-        const growthVotes = rounds.filter(round => verdict(roundGrowthCounts(round)).length > 0).length
+        const { growthVotes, invalid } = growthTally(rounds)
+        if (invalid) confirmed.push(`main: invalid instruction count in ${invalid}/3 rounds`)
         if (growthVotes >= 2) {
-          const large = rounds.at(-1)[SIZES.at(-1)].mainAdjusted
+          const large = median(rounds.map(round => round[SIZES.at(-1)].mainAdjusted))
           const file = join(directory, `${family}-${GROWTH_CONFIRM_SIZE}.crv`)
           writeFileSync(file, sourceOf(make, GROWTH_CONFIRM_SIZE))
-          if (engine === 'js') runs.main.calls[GROWTH_CONFIRM_SIZE] = 1
+          if (engine === 'js') runs.main.calls[GROWTH_CONFIRM_SIZE] = jsCellCalls(large, GROWTH_CONFIRM_SIZE)
           let far = null
           try { far = measureCell(runs.main, { ...files, [GROWTH_CONFIRM_SIZE]: file }, GROWTH_CONFIRM_SIZE, counter, directory).instructions }
           catch (error) { console.error(`${engine} ${family} ${GROWTH_CONFIRM_SIZE}: ${error.message}`) }
