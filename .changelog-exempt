@@ -275,3 +275,4 @@ b01bd0df6: 0.1.14 - reached main without a pull request; the attribute line betw
 8830: 0.2.4 - removes expected engine failures; no clause or case changed.
 8920: 0.2.4 - lets repository scripts run through a symlinked path; no clause or case changed.
 8999: 0.2.4 - records the engine versions of the readiness run; no clause or case changed.
+9000: 0.2.4 - records the final carve-php commit of the readiness run; no clause or case changed.
