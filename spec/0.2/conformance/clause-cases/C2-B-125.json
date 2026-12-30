@@ -45,6 +45,17 @@
   "options": {},
   "expected": {"diagnostics":[{"code":"colon-fence-length-mismatch","line":3,"column":1,"channel":"lint","severity":"warning","messageWhen":"the bare run is shorter than the innermost opener, long enough for no open div, and the anonymous div it opens has no closer of its own"},{"code":"unclosed-container-fence","line":1,"column":1},{"code":"unclosed-container-fence","line":3,"column":1}]},
   "from": []
+ },
+  {
+  "id": "CC-9596",
+  "clauses": ["C2-B-125"],
+  "why": "Catalog colon-fence-length-mismatch: a div that runs to the end of its container, or that a closer of an enclosing container ends, is reported",
+  "summary": "a colon run in a comment block closes no div, so the anonymous div above it is reported with the opens message",
+  "kind": "lint",
+  "input": ":::: a\nbody\n:::\n%%%\n:::\n%%%\n",
+  "options": {},
+  "expected": {"diagnostics":[{"code":"colon-fence-length-mismatch","line":3,"column":1,"channel":"lint","severity":"warning","messageWhen":"the bare run is shorter than the innermost opener, long enough for no open div, and the anonymous div it opens has no closer of its own"},{"code":"unclosed-container-fence","line":1,"column":1},{"code":"unclosed-container-fence","line":3,"column":1}]},
+  "from": []
  }
  ]
 }
