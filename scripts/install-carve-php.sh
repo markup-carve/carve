@@ -14,6 +14,8 @@ mapfile -t packages < <(php -r '
     foreach (["league/commonmark", "php-collective/djot"] as $p) {
         $v = $c["require-dev"][$p] ?? null;
         if ($v === null) { fwrite(STDERR, "composer.json has no require-dev entry for $p\n"); exit(1); }
+        // Older refs allow djot 0.1.38, whose parser signatures their Djot importer cannot extend.
+        if ($p === "php-collective/djot" && in_array($v, ["^0.1.36", "^0.1.37"], true)) { $v = "0.1.37"; }
         echo "$p:$v\n";
     }
 ')
