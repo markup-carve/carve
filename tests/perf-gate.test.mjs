@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, growthConfirmed, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -38,4 +38,14 @@ test('source render sends measured counts and operation to the benchmark gate', 
   assert.equal(limit, 1.27)
   assert.deepEqual(calls, [[policy.limits, 'php', 'render', 10_000_000, 5_000_000, 'instructions']])
   assert.equal(releaseVerdict(13_600_000, 10_000_000, limit), 'main/release = 1.36 > 1.27')
+})
+
+test('a growth failure stands unless the next step is within the limit', () => {
+  const linear = size => 700 * size
+  const mixed = size => 700 * size + size * size / 40
+  assert.equal(growthConfirmed(linear(32768), linear(131072)), false)
+  assert.equal(growthConfirmed(mixed(32768), mixed(131072)), true)
+  assert.equal(growthConfirmed(32768 ** 2, 131072 ** 2), true)
+  assert.equal(growthConfirmed(100, null), true)
+  assert.equal(growthConfirmed(0, 100), true)
 })

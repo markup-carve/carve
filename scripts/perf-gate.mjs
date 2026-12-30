@@ -15,6 +15,9 @@ import { LONG } from './lib/fuzz-nightly-gen.mjs'
 
 export const SIZES = [2048, 8192, 32768]
 export const GROWTH_LIMIT = 4.8
+// One garbage collection more or less in the 8k cell can move 32k/8k over the
+// limit. Superlinear work grows at least as fast in the next step, so that step decides.
+export const GROWTH_CONFIRM_SIZE = 131072
 export const OPERATION = 'render'
 export const JS_COLD_SIGNAL = 50_000_000
 // Two JS runs of ~700M instructions can differ by ~0.5M for reasons other than
@@ -52,6 +55,11 @@ export function verdict(cells) {
   const problems = []
   if (large > medium * GROWTH_LIMIT) problems.push(`32k/8k = ${(large / medium).toFixed(2)} > ${GROWTH_LIMIT}`)
   return problems
+}
+
+// `far` is null when the largest document could not be measured: the failure stands.
+export function growthConfirmed(large, far) {
+  return !(large > 0 && far > 0) || far > large * GROWTH_LIMIT
 }
 
 export function releaseLimit(policy, engine, operation = OPERATION) {
@@ -334,7 +342,19 @@ async function main() {
           if (votes >= 2) confirmed.push(`${size}: release regression in ${votes}/3 rounds; limits ${rounds.map(round => round[size].limit?.toFixed(2) ?? 'n/a').join('/')}; ratios ${rounds.map(round => round[size].ratio?.toFixed(2) ?? 'n/a').join('/')}`)
         }
         const growthVotes = rounds.filter(round => verdict(roundGrowthCounts(round)).length > 0).length
-        if (growthVotes >= 2) confirmed.push(`main: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds`)
+        if (growthVotes >= 2) {
+          const large = rounds.at(-1)[SIZES.at(-1)].mainAdjusted
+          const file = join(directory, `${family}-${GROWTH_CONFIRM_SIZE}.crv`)
+          writeFileSync(file, sourceOf(make, GROWTH_CONFIRM_SIZE))
+          if (engine === 'js') runs.main.calls[GROWTH_CONFIRM_SIZE] = 1
+          let far = null
+          try { far = measureCell(runs.main, { ...files, [GROWTH_CONFIRM_SIZE]: file }, GROWTH_CONFIRM_SIZE, counter, directory).instructions }
+          catch (error) { console.error(`${engine} ${family} ${GROWTH_CONFIRM_SIZE}: ${error.message}`) }
+          const step = far === null ? 'not measured' : (far / large).toFixed(2)
+          row.growthConfirm = { size: GROWTH_CONFIRM_SIZE, instructions: far, ratio: far === null ? null : far / large }
+          if (growthConfirmed(large, far)) confirmed.push(`main: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds; 128k/32k ${step}`)
+          else console.log(`${engine} ${family}: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds, 128k/32k ${step} is within it`)
+        }
         row.failures = confirmed
       }
       if (row.failures.length) report.failures.push({ family, engine, problems: row.failures })
