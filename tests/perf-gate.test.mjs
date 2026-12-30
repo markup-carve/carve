@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
-import { GROWTH_LIMIT, growthConfirmed, growthTally, median, outputFingerprint, parsePerf, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
+import { GROWTH_LIMIT, growthConfirmed, growthTally, median, outputFingerprint, parsePerf, releaseGrowsAlike, releaseLimit, releaseVerdict, sourceRenderLimit, verdict } from '../scripts/perf-gate.mjs'
 
 test('counter parser accepts perf CSV and rejects missing counts', () => {
   assert.equal(parsePerf('123456,,instructions:u,1000,100.00,,\n'), 123456)
@@ -48,6 +48,18 @@ test('a growth failure stands unless the next step is within the limit', () => {
   assert.equal(growthConfirmed(32768 ** 2, 131072 ** 2), true)
   assert.equal(growthConfirmed(100, null), true)
   assert.equal(growthConfirmed(0, 100), true)
+})
+
+test('a confirmed growth passes only when the release grows as fast', () => {
+  const grown = (large, far, output = 'x') => ({ large, far, output })
+  assert.equal(releaseGrowsAlike(grown(100, 583), grown(100, 576)), true)
+  assert.equal(releaseGrowsAlike(grown(100, 1600), grown(100, 576)), false)
+  assert.equal(releaseGrowsAlike(grown(100, 640), grown(100, 576)), false)
+  assert.equal(releaseGrowsAlike(grown(100, 583), grown(100, 576, 'y')), false)
+  for (const release of [grown(100, null), grown(null, 576), grown(0, 576), grown(100, 576, undefined), null]) {
+    assert.equal(releaseGrowsAlike(grown(100, 583), release), false)
+  }
+  assert.equal(releaseGrowsAlike(grown(100, null), grown(100, 576)), false)
 })
 
 test('an invalid retry is counted apart from a growth failure', () => {

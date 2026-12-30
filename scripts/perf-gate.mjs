@@ -62,6 +62,16 @@ export function growthConfirmed(large, far) {
   return !(large > 0 && far > 0) || far > large * GROWTH_LIMIT
 }
 
+// A confirmed growth is no regression when the release grows as fast between the
+// same sizes on the same output. Any missing or invalid count keeps the failure.
+export const GROWTH_RELEASE_RATIO = 1.1
+export function releaseGrowsAlike(main, release) {
+  const counts = [main?.large, main?.far, release?.large, release?.far]
+  if (!counts.every(count => Number.isFinite(count) && count > 0)) return false
+  if (main.output === undefined || main.output !== release.output) return false
+  return main.far / main.large <= release.far / release.large * GROWTH_RELEASE_RATIO
+}
+
 export function releaseLimit(policy, engine, operation = OPERATION) {
   const limits = policy?.limits
   const ratio = limits?.ratioByEngineOperation?.[engine]?.[operation] ?? limits?.ratio
@@ -360,13 +370,23 @@ async function main() {
           const file = join(directory, `${family}-${GROWTH_CONFIRM_SIZE}.crv`)
           writeFileSync(file, sourceOf(make, GROWTH_CONFIRM_SIZE))
           if (engine === 'js') runs.main.calls[GROWTH_CONFIRM_SIZE] = jsCellCalls(large, GROWTH_CONFIRM_SIZE)
-          let far = null
-          try { far = measureCell(runs.main, { ...files, [GROWTH_CONFIRM_SIZE]: file }, GROWTH_CONFIRM_SIZE, counter, directory).instructions }
-          catch (error) { console.error(`${engine} ${family} ${GROWTH_CONFIRM_SIZE}: ${error.message}`) }
+          const measureFar = version => {
+            try { return measureCell(runs[version], { ...files, [GROWTH_CONFIRM_SIZE]: file }, GROWTH_CONFIRM_SIZE, counter, directory) }
+            catch (error) { console.error(`${engine} ${family} ${version} ${GROWTH_CONFIRM_SIZE}: ${error.message}`); return null }
+          }
+          const farMain = measureFar('main')
+          const far = farMain?.instructions ?? null
           const step = far === null ? 'not measured' : (far / large).toFixed(2)
           row.growthConfirm = { size: GROWTH_CONFIRM_SIZE, instructions: far, ratio: far === null ? null : far / large }
-          if (growthConfirmed(large, far)) confirmed.push(`main: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds; 128k/32k ${step}`)
-          else console.log(`${engine} ${family}: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds, 128k/32k ${step} is within it`)
+          if (growthConfirmed(large, far)) {
+            const farRelease = measureFar('release')
+            const releaseLarge = median(rounds.map(round => round[SIZES.at(-1)].release))
+            const releaseStep = farRelease === null ? 'not measured' : (farRelease.instructions / releaseLarge).toFixed(2)
+            row.growthConfirm.release = { instructions: farRelease?.instructions ?? null, ratio: farRelease === null ? null : farRelease.instructions / releaseLarge }
+            const summary = `32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds; 128k/32k ${step}, release ${releaseStep}`
+            if (releaseGrowsAlike({ large, far, output: farMain?.output }, { large: releaseLarge, far: farRelease?.instructions, output: farRelease?.output })) console.log(`${engine} ${family}: ${summary}; the release grows alike`)
+            else confirmed.push(`main: ${summary}`)
+          } else console.log(`${engine} ${family}: 32k/8k exceeded ${GROWTH_LIMIT} in ${growthVotes}/3 rounds, 128k/32k ${step} is within it`)
         }
         row.failures = confirmed
       }
