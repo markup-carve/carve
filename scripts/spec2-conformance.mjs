@@ -351,7 +351,9 @@ function lastValue(args, name) {
   for (let at = 0; at < args.length && args[at] !== '--'; at++) {
     const [, long, given] = /^--([^=]+)(?:=(.*))?$/s.exec(args[at]) ?? []
     const flag = long ?? cli.flags.find(row => row.short === args[at])?.name
-    if (!valued.has(flag) || (given === undefined && args[at + 1] === '--')) continue
+    if (!valued.has(flag)) continue
+    // A flag without its value is a usage error, and no export runs.
+    if (given === undefined && (args[at + 1] ?? '--') === '--') return undefined
     const own = given ?? args[++at]
     if (flag === name) value = own
   }

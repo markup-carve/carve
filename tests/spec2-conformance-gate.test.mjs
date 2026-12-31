@@ -93,6 +93,7 @@ test('a command line names an export-only code by the export that counts', () =>
   assert.deepEqual(run(args => ['render', '--to', 'markdown', '-o', '--to=plain', ...flags(args), ...files(args)]), [])
   assert.equal(run(args => ['render', '--to', 'markdown', '--to', 'plain', ...flags(args), ...files(args)]).length, 1)
   assert.equal(run(args => ['render', ...flags(args), '--', '--to', 'markdown', ...files(args)]).length, 1)
+  assert.equal(run(args => ['render', '--to', 'markdown', ...flags(args), '--to', '--', ...files(args)]).length, 1)
 })
 
 test('a command line passes an engine flag only where every engine offers it', () => {
