@@ -62,6 +62,16 @@ test('an export-only code stands in a case of its export alone, with its severit
   for (const id of ['CC-9613', 'CC-9614', 'CC-2710']) assert.ok(failures.some(line => line.startsWith(`clause case ${id}: expects markdown-`)), id)
 })
 
+test('notReported may name an export-only code in a case of its export alone', () => {
+  const code = 'markdown-abbreviation-dropped'
+  const { failures } = runGate([
+    ['CC-9610', 'C2-T-084.json', entry => { delete entry.expected.diagnostics; delete entry.expected.diagnosticsComplete; entry.expected.notReported = [code] }],
+    ['CC-9612', 'C2-T-084.json', entry => { entry.to = 'plain'; delete entry.expected.diagnostics; delete entry.expected.diagnosticsComplete; entry.expected.notReported = [code] }],
+  ])
+  assert.ok(!failures.some(line => line.startsWith('clause case CC-9610:')), failures.join('\n'))
+  assert.ok(failures.some(line => line.startsWith(`clause case CC-9612: notReported names ${code}`)), failures.join('\n'))
+})
+
 test('the gate accepts a label of a qualified extension name', () => {
   const { status, stderr, failures } = runGate([
     ['CC-310', `${social.clauses[0]}.json`, entry => { entry.options.labels = { 'carve.spoilerBlock': 'Show' } }],

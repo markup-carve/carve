@@ -213,12 +213,13 @@ const textOf = (entry, file) => {
   const source = file === undefined ? entry.input ?? (entry.inputBytes ? Buffer.from(entry.inputBytes.replaceAll(' ', ''), 'hex').toString('utf8') : undefined) : entry.files?.[file]?.text
   return source
 }
+const ruleFor = (entry, code) => ruleOf.get(code) ?? (entry.kind === 'export' ? EXPORT_CODES[entry.to]?.get(code) : undefined)
 function diagnosticProblems(entry) {
   const problems = []
   const listed = entry.expected.diagnostics ?? []
   for (const item of listed) {
     const diagnostic = typeof item === 'string' ? { code: item } : item
-    const rule = ruleOf.get(diagnostic.code) ?? (entry.kind === 'export' ? EXPORT_CODES[entry.to]?.get(diagnostic.code) : undefined)
+    const rule = ruleFor(entry, diagnostic.code)
     if (!rule) { problems.push(`expects ${diagnostic.code}, which data/lint-rules.json does not list`); continue }
     if (['obsolete', 'void'].includes(rule.status)) problems.push(`expects ${diagnostic.code}, which is ${rule.status}`)
     if (diagnostic.messageWhen !== undefined && !rule.messages?.some(message => typeof message === 'object' && message.when === diagnostic.messageWhen)) problems.push(`expects ${diagnostic.code} message condition ${diagnostic.messageWhen}, which the catalog does not list`)
@@ -239,7 +240,7 @@ function diagnosticProblems(entry) {
     }
   }
   for (const code of entry.expected.notReported ?? []) {
-    if (!ruleOf.has(code)) problems.push(`notReported names ${code}, which data/lint-rules.json does not list`)
+    if (!ruleFor(entry, code)) problems.push(`notReported names ${code}, which data/lint-rules.json does not list`)
     if (listed.some(item => (typeof item === 'string' ? item : item.code) === code)) problems.push(`both expects and excludes ${code}`)
   }
   if (entry.expected.diagnosticsComplete !== undefined && !entry.expected.diagnostics) problems.push('states diagnosticsComplete without diagnostics')
