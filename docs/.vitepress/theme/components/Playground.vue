@@ -743,6 +743,11 @@ function destroyCharts(gone: (chart: Chart) => boolean): void {
     return false
   })
 }
+// Chart.js accepts `false` for these three, which its types leave out.
+type Options = NonNullable<ChartConfiguration['options']>
+type Plugins = NonNullable<Options['plugins']>
+type JsonPlugins = Omit<Plugins, 'title' | 'subtitle'> & { title?: Plugins['title'] | false; subtitle?: Plugins['subtitle'] | false }
+type JsonOptions = Omit<Options, 'plugins'> & { plugins?: JsonPlugins | false }
 // Chart.js draws text and grid in fixed grays, which fade on the dark theme. It copies the
 // defaults into a chart that it builds or updates, so they change only for that call: the
 // docs pages share them. Not borderColor, which would turn off the automatic series colors.
@@ -752,7 +757,7 @@ function withThemeColors(ChartJs: typeof Chart, config: ChartConfiguration, appl
   const style = getComputedStyle(document.documentElement)
   const color = style.getPropertyValue('--vp-c-text-2').trim()
   const grid = style.getPropertyValue('--vp-c-divider').trim()
-  const options = { color, ...structuredClone(config.options) }
+  const options: JsonOptions = { color, ...structuredClone(config.options as JsonOptions | undefined) }
   // Chart.js reads these two colors only when it draws, after this call. `false` turns a plugin off.
   if (options.plugins !== false) {
     const { title, subtitle } = options.plugins ?? {}
@@ -765,7 +770,7 @@ function withThemeColors(ChartJs: typeof Chart, config: ChartConfiguration, appl
   try {
     defaults.color = color
     defaults.scale.grid.color = grid
-    apply(options)
+    apply(options as Options)
   } finally {
     defaults.color = before.color
     defaults.scale.grid.color = before.grid
