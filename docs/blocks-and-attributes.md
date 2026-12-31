@@ -1083,7 +1083,7 @@ A brace block alone on the marker line attributes the item's first block, here t
 
 With a space and text behind it, the brace block is part of the text:
 
-<!-- carve-sample {"lint":"shows a space between the marker and the brace block"} -->
+<!-- carve-sample {"lint":"shows a space between the marker and the brace block","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ::: compare
 ```crv
 - {.c} text

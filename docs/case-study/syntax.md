@@ -842,7 +842,7 @@ first row becomes the header and the colons set per-column alignment for the
 whole column (`:--` left, `--:` right, `:-:` center). The separator row is
 dropped.
 
-<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration"} -->
+<!-- carve-sample {"fmtSkip":"historical 0.1 source is shown before migration","lint":"the 0.1 separator row is a body row in 0.2"} -->
 ```crv
 | Name | Age |
 |:-----|----:|
