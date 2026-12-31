@@ -1,0 +1,387 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9622",
+   "clauses": [
+    "C2-W-167"
+   ],
+   "why": "C2-W-167: The writer adds one `field-unspellable` entry at `/extensions`",
+   "summary": "the extension list of a supplied document is reported (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.notes",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "hi\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9623",
+   "clauses": [
+    "C2-W-167"
+   ],
+   "why": "C2-W-167: one entry for the whole list",
+   "summary": "a list of two declarations gives one entry (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.notes",
+      "version": "1",
+      "required": false,
+      "slots": []
+     },
+     {
+      "name": "org.example.tags",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "hi\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9624",
+   "clauses": [
+    "C2-W-167",
+    "C2-W-117"
+   ],
+   "why": "C2-W-167: one entry for the whole list",
+   "summary": "the data of a namespace and its declaration are two losses (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "org.example.notes",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "data": {
+     "org.example.notes": {
+      "a": 1
+     }
+    },
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "hi\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss",
+      "severity": "warning"
+     },
+     {
+      "code": "field-unspellable",
+      "path": "/data/org.example.notes",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9625",
+   "clauses": [
+    "C2-W-167"
+   ],
+   "why": "C2-W-167: `parse` of the written source with the `extensions` of the call gives an equal declaration",
+   "summary": "a parsed tree written with the same extensions keeps its list without a loss (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoiler",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.spoiler",
+        "version": "1",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "spoiler",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ]
+   },
+   "expected": {
+    "carve": ":spoiler[a]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9626",
+   "clauses": [
+    "C2-W-167",
+    "C2-X-023"
+   ],
+   "why": "C2-W-167: a node of that extension is written in its source form by a writer without it",
+   "summary": "a source form written without the extension keeps its declaration without a loss (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoiler",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.spoiler",
+        "version": "1",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "spoiler",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": ":spoiler[a]\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9627",
+   "clauses": [
+    "C2-W-167"
+   ],
+   "why": "C2-W-167: if it holds a declaration that the written source does not give back",
+   "summary": "one unused declaration beside a used one is a loss of the list (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [
+     {
+      "name": "carve.spoiler",
+      "version": "1",
+      "required": false,
+      "slots": []
+     },
+     {
+      "name": "org.example.notes",
+      "version": "1",
+      "required": false,
+      "slots": []
+     }
+    ],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_extension",
+        "name": "carve.spoiler",
+        "version": "1",
+        "children": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "fallback": [
+         {
+          "type": "text",
+          "value": "a"
+         }
+        ],
+        "source": {
+         "form": "inline",
+         "name": "spoiler",
+         "body": "a"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "extensions": [
+     "carve.spoiler"
+    ]
+   },
+   "expected": {
+    "carve": ":spoiler[a]\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9628",
+   "clauses": [
+    "C2-W-167"
+   ],
+   "why": "C2-W-167: An empty list is no loss",
+   "summary": "an empty extension list is not reported (carve#8935)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "extensions": [],
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "hi\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}

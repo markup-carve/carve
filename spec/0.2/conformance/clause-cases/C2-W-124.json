@@ -296,6 +296,11 @@
     "diagnostics": [
      {
       "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
       "path": "/children/0/children/1/data",
       "channel": "render-loss"
      }

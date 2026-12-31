@@ -10,9 +10,11 @@ This document defines what every engine offers a caller: the library calls and t
 
 **C2-T-002** The program is `carve`.
 
-**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`; the loss of C2-T-085 is shared), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), the abbreviation definitions of the Markdown export (C2-T-084), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`; the loss of C2-T-085 is shared), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), the abbreviation definitions and the metadata blocks of the Markdown export (C2-T-084, C2-T-086), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
 
 **C2-T-084** The Markdown export writes no abbreviation definition: Markdown has none, so its line would show as text. A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion. Leaving out a used definition is no loss. A definition that is not used is left out too, and the export adds one entry for it to its record, with the export-only code `markdown-abbreviation-dropped`, the severity `warning`, the channel `render-loss` and the range of the definition, so `strictLosses` fails on it. That holds for a definition no text uses, for a repeated definition whose expansion another one replaces, and for one whose uses all stand past the budget of C2-I-098. The blocks around a definition are written as if it were not there. The plain-text and ANSI exports are engine behavior here (C2-T-003).
+
+**C2-T-086** The Markdown export writes one metadata block: a leading frontmatter, the first child of the document (C2-A-049), which becomes the frontmatter of the file. Any other metadata block has no place in the file. It describes a part of the document, so the export leaves it out and never moves it to the top, also where the document has no leading frontmatter. That holds for every metadata block of an expanded include too, since none of them is metadata of the top-level document (C2-N-021). For each block it leaves out, the export adds one entry to its record, with the export-only code `markdown-metadata-dropped`, the severity `warning`, the channel `render-loss` and the range of the block, which starts at its attribute lines where it has any (C2-A-148), so `strictLosses` fails on it. The attributes of the block add no entry of their own. The blocks around it are written as if it were not there. The plain-text and ANSI exports are engine behavior here (C2-T-003).
 
 **C2-T-004** `data/cli.json` holds the commands, flags, failure categories, calls and entry fields of this document. A row is normative together with the clauses it cites; where a row and its clause disagree, the clause wins. The texts `help` and `help_for` of a row are informative: they are the words that `--help` prints.
 
@@ -212,7 +214,7 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 | Field | Value | Present | Clauses |
 |---|---|---|---|
-| `code` | a code of `data/lint-rules.json`, an engine code in the `import-assessment` channel, or an export-only code in the `render-loss` channel of a Markdown, plain-text or ANSI export | always | C2-T-003, C2-T-084, C2-W-106 |
+| `code` | a code of `data/lint-rules.json`, an engine code in the `import-assessment` channel, or an export-only code in the `render-loss` channel of a Markdown, plain-text or ANSI export | always | C2-T-003, C2-T-084, C2-T-086, C2-W-106 |
 | `severity` | `hint`, `warning`, `error` or `info` | always | C2-W-105 |
 | `channel` | `parse`, `render-loss`, `lint` or `import-assessment` | always | C2-W-104 |
 | `message` | text | always | C2-A-173 |
@@ -455,13 +457,13 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 
 | Section | Clauses |
 | --- | ---: |
-| Scope | 5 |
+| Scope | 6 |
 | Library | 33 |
 | Commands | 6 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 21 |
 | Exit codes | 4 |
-| **Total** | **85** |
+| **Total** | **86** |
 
-This document holds 85 clauses, none of them an exception. Ids run to C2-T-085.
+This document holds 86 clauses, none of them an exception. Ids run to C2-T-086.

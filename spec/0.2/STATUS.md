@@ -6,6 +6,10 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 30 December 2026, maintainer, [carve#9001](https://github.com/markup-carve/carve/issues/9001).** A report path that leads to the file of an input, of `--output` or of the other report flag ends the run with the category `usage` before any input is read (C2-T-015, C2-T-053, CC-9597 to CC-9609). Links are resolved, also those whose target does not exist yet. Devices and pipes are not compared by file, and neither is a report path or an `--output` path that names an open stream. `--output` may still name an input. The cases cannot hold links, so the engines test links themselves. A report path that names an included file is not decided.
 
+**Ruling of 27 December 2026, maintainer, [carve#8935](https://github.com/markup-carve/carve/issues/8935).** The writer reports the extension list of a supplied document with one `field-unspellable` at `/extensions` (C2-W-167, CC-9622 to CC-9628). A list whose declarations the written source gives back is no loss, so a tree that an engine parsed itself is written with the same extensions as before. Existing cases that state a complete record and lose a declaration now list the entry too (C2-W-117).
+
+**Maintainer ruling, [carve#8932](https://github.com/markup-carve/carve/issues/8932).** The Markdown export leaves out every metadata block that is not the leading frontmatter of the document and reports each one as `markdown-metadata-dropped` (C2-T-086, CC-9615 to CC-9621). A later block never moves to the top, because it describes a part of the document.
+
 **Ruling of 27 December 2026, maintainer, [carve#8934](https://github.com/markup-carve/carve/issues/8934).** The Markdown export leaves out every abbreviation definition (C2-T-084, CC-9610 to CC-9614). One that an `<abbr>` carries is no loss, and one that is not used is reported. Markdown that is read back into Carve no longer holds the definition.
 
 **Ruling of 27 December 2026, maintainer, [carve#8915](https://github.com/markup-carve/carve/issues/8915).** An optional standard extension, `carve.tableChart`, draws a chart from a pipe table with the attribute `chart` (C2-X-091). It is off by default and needs no new syntax. A table that it cannot draw stays a table and gets a report, and no value is guessed.
@@ -2002,3 +2006,39 @@ The ruling on [#8934](https://github.com/markup-carve/carve/issues/8934) leaves 
 |---|---|---|---|---|
 | ticket-carve-9004, ticket-carve-9004-empty, ticket-carve-9004-quote, ticket-carve-9004-rows, ticket-carve-9004-strict | [#9004](https://github.com/markup-carve/carve/issues/9004) | differs | differs | differs |
 | ticket-carve-9004-escaped | [#9004](https://github.com/markup-carve/carve/issues/9004) | pass | pass | pass |
+
+## Engine gaps for metadata blocks in the Markdown export
+
+The ruling on [#8932](https://github.com/markup-carve/carve/issues/8932) reports every metadata block that the Markdown export leaves out (C2-T-086). Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. All three leave a later block out without a report, and move the first one to the top where the document has no frontmatter.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9615 to CC-9618, CC-9620, CC-9621 | [#8932](https://github.com/markup-carve/carve/issues/8932) | differs | differs | differs |
+| CC-9619 | [#8932](https://github.com/markup-carve/carve/issues/8932) | pass | pass | pass |
+
+## Engine gaps for the extension list of a supplied document
+
+[#8935](https://github.com/markup-carve/carve/issues/8935) reports a list `extensions` that the written source does not give back (C2-W-167). Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. All three write the expected source and never report the list.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9622 to CC-9624, CC-9627 | [#8935](https://github.com/markup-carve/carve/issues/8935) | differs | differs | differs |
+| CC-9625, CC-9626, CC-9628 | [#8935](https://github.com/markup-carve/carve/issues/8935) | pass | pass | pass |
+| CC-8368, CC-8376, CC-8419, CC-8561 to CC-8563, CC-8566, CC-8568, CC-8604, CC-8638, CC-8639, CC-8656, CC-8659, CC-8700, CC-8701, CC-8725 to CC-8727, CC-8780, CC-8782, CC-8854, CC-8856, CC-9275, CC-9292, CC-9320 to CC-9326, CC-9331, CC-9339, CC-9342, CC-9437, which now list the entry | [#8935](https://github.com/markup-carve/carve/issues/8935) | differs | differs | differs |
+
+## Engine gaps for a caret image in an inline footnote
+
+Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. An earlier carve-rs escaped the brackets of the alt text.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9629 | [#8910](https://github.com/markup-carve/carve/issues/8910) | pass | pass | pass |
+
+## Engine gaps for the columns of a quoted list on a marker line
+
+[#8986](https://github.com/markup-carve/carve/issues/8986): where a list starts behind a quote mark on the marker line of a list item, its first item has the columns of C2-B-003 too. Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. All three count `markerColumn` and `contentColumn` of the first item from the start of the line and those of the next items from behind the quote mark. So `uneven-list-indent` reports the aligned lists of CC-9632 to CC-9635. The rule in `data/lint-model.json` does not change.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9630 to CC-9635 | [#8986](https://github.com/markup-carve/carve/issues/8986) | differs | differs | differs |
+| CC-9636 to CC-9639 | [#8986](https://github.com/markup-carve/carve/issues/8986) | pass | pass | pass |

@@ -208,7 +208,10 @@ for (const entry of built['examples.json'].examples) for (const name of badOptio
 // lies in the text it is counted in: the file it names, or the input. Lines end at a line feed (C2-A-141).
 const ruleOf = new Map(rules.map(rule => [rule.id, rule]))
 // The export-only codes that a clause names, by export. They stay outside the catalog (C2-W-106), so no other kind of case may expect one.
-const EXPORT_CODES = { markdown: new Map([['markdown-abbreviation-dropped', { channel: 'render-loss', severity: 'warning' }]]) } // C2-T-084
+const EXPORT_CODES = { markdown: new Map([
+  ['markdown-abbreviation-dropped', { channel: 'render-loss', severity: 'warning' }], // C2-T-084
+  ['markdown-metadata-dropped', { channel: 'render-loss', severity: 'warning' }], // C2-T-086
+]) }
 const textOf = (entry, file) => {
   const source = file === undefined ? entry.input ?? (entry.inputBytes ? Buffer.from(entry.inputBytes.replaceAll(' ', ''), 'hex').toString('utf8') : undefined) : entry.files?.[file]?.text
   return source
@@ -339,6 +342,23 @@ function layoutProblems(entry) {
 // A command line case runs a command of data/cli.json with flags that command lists, unless it expects the usage
 // failure; a failure category has its status; only a command line case states what a command line writes.
 const cli = readJson(join(spec, 'data/cli.json'))
+// An engine flag that every engine offers, such as `--to` of `render`, runs the same in each of them (C2-T-003).
+const sharedEngineFlags = cli.engine_flags.filter(row => ['carve-js', 'carve-php', 'carve-rs'].every(engine => row.engines.includes(engine)))
+// The value that counts of the flag `name`: the last one in front of `--` (C2-T-008, C2-T-009). The value of another flag is none.
+function lastValue(args, name) {
+  const valued = new Set([...cli.flags, ...cli.engine_flags].filter(row => row.kind !== 'switch').map(row => row.name))
+  let value
+  for (let at = 0; at < args.length && args[at] !== '--'; at++) {
+    const [, long, given] = /^--([^=]+)(?:=(.*))?$/s.exec(args[at]) ?? []
+    const flag = long ?? cli.flags.find(row => row.short === args[at])?.name
+    if (!valued.has(flag)) continue
+    // A flag without its value is a usage error, and no export runs.
+    if (given === undefined && (args[at + 1] ?? '--') === '--') return undefined
+    const own = given ?? args[++at]
+    if (flag === name) value = own
+  }
+  return value
+}
 const CLI_FIELDS = ['status', 'stdout', 'stdoutJson', 'stdoutDiagnostics', 'stderrCategory', 'stderrDiagnostics', 'filesAfter']
 function commandProblems(entry) {
   const problems = []
@@ -364,14 +384,16 @@ function commandProblems(entry) {
       if (arg === '--') break
       if (!arg.startsWith('-') || arg === '-') continue
       const name = cli.flags.find(row => row.short === arg)?.name ?? arg.replace(/^--(no-)?/, '').split('=')[0]
-      const flag = cli.flags.find(row => row.name === name)
+      const flag = cli.flags.find(row => row.name === name) ?? sharedEngineFlags.find(row => row.name === name)
       const flagsOf = cli.commands.find(row => row.name === command)?.flags_of ?? command
       if (!flag || !flag.commands.includes(flagsOf)) problems.push(`passes ${arg}, which data/cli.json does not list for ${command}`)
     }
   }
+  const to = command === 'render' ? lastValue(entry.args, 'to') : undefined
+  const exportCodes = command === 'render' ? EXPORT_CODES[to] : undefined
   for (const list of [entry.expected.stdoutDiagnostics ?? [], entry.expected.stderrDiagnostics ?? []]) {
     for (const item of list) if (typeof item === 'object' && item.channel) problems.push(`states the channel of the line of ${item.code}, which a diagnostic line does not carry (C2-T-019)`)
-    for (const item of list) if (!codes.has(typeof item === 'string' ? item : item.code)) problems.push(`expects the line of ${typeof item === 'string' ? item : item.code}, which data/lint-rules.json does not list`)
+    for (const item of list) if (!codes.has(typeof item === 'string' ? item : item.code) && !exportCodes?.has(typeof item === 'string' ? item : item.code)) problems.push(`expects the line of ${typeof item === 'string' ? item : item.code}, which data/lint-rules.json does not list`)
   }
   return problems
 }

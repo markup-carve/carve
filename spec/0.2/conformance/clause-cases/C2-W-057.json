@@ -2048,6 +2048,11 @@
     "carve": "- %%\n- z\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
       "channel": "render-loss"
