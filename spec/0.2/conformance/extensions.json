@@ -4520,6 +4520,143 @@
           "extension-fallback-rendered"
         ]
       }
+    },
+    {
+      "id": "EXT-207",
+      "extension": "carve.headingNumbers",
+      "summary": "a heading of an included file takes its number and its entry in the table of contents (carve#8925)",
+      "clauses": [
+        "C2-X-077",
+        "C2-N-048"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Book\n\n{{ part.crv }}\n\n== Next\n",
+      "files": {
+        "part.crv": {
+          "text": "== Included\n\nx\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.headingNumbers",
+          "carve.toc"
+        ],
+        "renderers": {
+          "carve.toc": "standard"
+        }
+      },
+      "expected": {
+        "html": "<nav class=\"toc\" aria-label=\"Table of contents\">\n  <ul>\n    <li><a href=\"#Book\">Book</a>\n      <ul>\n        <li><a href=\"#Included\">Included</a></li>\n        <li><a href=\"#Next\">Next</a></li>\n      </ul>\n    </li>\n  </ul>\n</nav>\n<section id=\"Book\">\n  <h1><span class=\"section-number\">1</span> Book</h1>\n  <section id=\"Included\">\n    <h2><span class=\"section-number\">1.1</span> Included</h2>\n    <p>x</p>\n  </section>\n  <section id=\"Next\">\n    <h2><span class=\"section-number\">1.2</span> Next</h2>\n  </section>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-208",
+      "extension": "carve.tocPlacement",
+      "summary": "a placed table of contents lists the headings of a nested include (carve#8925)",
+      "clauses": [
+        "C2-X-077"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Book\n\n::: toc\n:::\n\n{{ a.crv }}\n\n== Next\n",
+      "files": {
+        "a.crv": {
+          "text": "== Included\n\n{{ b.crv }}\n"
+        },
+        "b.crv": {
+          "text": "=== Deep\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.tocPlacement"
+        ],
+        "renderers": {
+          "carve.tocPlacement": "standard"
+        }
+      },
+      "expected": {
+        "html": "<section id=\"Book\">\n  <h1>Book</h1>\n  <nav class=\"toc\" aria-label=\"Table of contents\">\n    <ul>\n      <li><a href=\"#Book\">Book</a>\n        <ul>\n          <li><a href=\"#Included\">Included</a>\n            <ul>\n              <li><a href=\"#Deep\">Deep</a></li>\n            </ul>\n          </li>\n          <li><a href=\"#Next\">Next</a></li>\n        </ul>\n      </li>\n    </ul>\n  </nav>\n  <section id=\"Included\">\n    <h2>Included</h2>\n    <section id=\"Deep\">\n      <h3>Deep</h3>\n    </section>\n  </section>\n  <section id=\"Next\">\n    <h2>Next</h2>\n  </section>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-209",
+      "extension": "carve.headingNumbers",
+      "summary": "the number counts the level that the shift of the include gives (carve#8925)",
+      "clauses": [
+        "C2-X-077",
+        "C2-N-048"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Book\n\n{{ part.crv @shift:1 }}\n\n== Next\n",
+      "files": {
+        "part.crv": {
+          "text": "= Included\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.headingNumbers"
+        ]
+      },
+      "expected": {
+        "html": "<section id=\"Book\">\n  <h1><span class=\"section-number\">1</span> Book</h1>\n  <section id=\"Included\">\n    <h2><span class=\"section-number\">1.1</span> Included</h2>\n  </section>\n  <section id=\"Next\">\n    <h2><span class=\"section-number\">1.2</span> Next</h2>\n  </section>\n</section>"
+      }
+    },
+    {
+      "id": "EXT-210",
+      "extension": "carve.headingNumbers",
+      "summary": "sections off: a heading of an included file is numbered (carve#8925)",
+      "clauses": [
+        "C2-X-077"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Book\n\n{{ part.crv }}\n\n== Next\n",
+      "files": {
+        "part.crv": {
+          "text": "== Included\n\nx\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.headingNumbers"
+        ],
+        "sections": false
+      },
+      "expected": {
+        "html": "<h1 id=\"Book\"><span class=\"section-number\">1</span> Book</h1>\n<h2 id=\"Included\"><span class=\"section-number\">1.1</span> Included</h2>\n<p>x</p>\n<h2 id=\"Next\"><span class=\"section-number\">1.2</span> Next</h2>"
+      }
+    },
+    {
+      "id": "EXT-211",
+      "extension": "carve.headingNumbers",
+      "summary": "a heading that an include in a quote brings in takes no number and no entry (carve#8925)",
+      "clauses": [
+        "C2-X-077"
+      ],
+      "expectedFrom": "0.2",
+      "kind": "render",
+      "input": "= Book\n\n> {{ part.crv }}\n\n== Next\n",
+      "files": {
+        "part.crv": {
+          "text": "== Included\n\nx\n"
+        }
+      },
+      "options": {
+        "extensions": [
+          "carve.headingNumbers",
+          "carve.toc"
+        ],
+        "renderers": {
+          "carve.toc": "standard"
+        }
+      },
+      "expected": {
+        "html": "<nav class=\"toc\" aria-label=\"Table of contents\">\n  <ul>\n    <li><a href=\"#Book\">Book</a>\n      <ul>\n        <li><a href=\"#Next\">Next</a></li>\n      </ul>\n    </li>\n  </ul>\n</nav>\n<section id=\"Book\">\n  <h1><span class=\"section-number\">1</span> Book</h1>\n  <blockquote>\n    <h2 id=\"Included\">Included</h2>\n    <p>x</p>\n  </blockquote>\n  <section id=\"Next\">\n    <h2><span class=\"section-number\">1.1</span> Next</h2>\n  </section>\n</section>"
+      }
     }
   ]
 }

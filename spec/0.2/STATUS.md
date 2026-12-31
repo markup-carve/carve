@@ -1974,3 +1974,12 @@ Measured on the engine `main` heads carve-js `860f929b`, carve-php `4babfbc9` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9596 | [carve-php#8037](https://github.com/markup-carve/carve-php/issues/8037), [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8213886177) | pass | pass | differs |
+
+## Engine gaps for the headings of an included file
+
+[#8925](https://github.com/markup-carve/carve/issues/8925) makes `carve.headingNumbers`, `carve.toc` and `carve.tocPlacement` count the headings that an include at document level brings in (C2-X-077). Measured on the engine `main` heads carve-js `b4a577c8`, carve-php `f9cad27c` and carve-rs `ae09208a`. All three skip those headings, so the next heading of the including file takes the number.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| EXT-207 to EXT-210 | [#8925](https://github.com/markup-carve/carve/issues/8925) | differs | differs | differs |
+| EXT-211 | [#8925](https://github.com/markup-carve/carve/issues/8925) | pass | pass | pass |

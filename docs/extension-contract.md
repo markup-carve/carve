@@ -1087,7 +1087,7 @@ With `--extensions '["carve.toc"]'` the table moves to the top and the directive
 
 Registering both renders two tables. Which to choose is a question of who decides placement: the document (`tocPlacement`) or the site (`toc`).
 
-Both list only headings that are direct children of the document, the ones core wraps in a `<section>`. A heading inside a block quote, a div, a list or a footnote gets no entry; 0.1 listed headings inside divs and admonitions too. Entries link to the final heading ids and copy the heading's inline content, not a flattened string.
+Both list only headings that are direct children of the document, the ones core wraps in a `<section>`. The headings of a file that is included at document level count as such children. A heading inside a block quote, a div, a list or a footnote gets no entry; 0.1 listed headings inside divs and admonitions too. Entries link to the final heading ids and copy the heading's inline content, not a flattened string.
 
 The `<nav>` is a landmark, so it carries a name: the `tocNav` label by default, or a quoted title, which renders as its first child and names it through `aria-labelledby`.
 
@@ -1189,7 +1189,7 @@ With `--extensions '["carve.headingNumbers"]'`:
 
 ### 9.1 Numbering
 
-- Only headings that are direct children of the document are numbered, as for the table of contents. A heading in a quote, a div, a list or a footnote gets no number.
+- Only headings that are direct children of the document are numbered, as for the table of contents. The headings of a file that is included at document level count as such children, also through nested includes. A heading in a quote, a div, a list or a footnote gets no number.
 - Numbers have no gaps: a level-4 heading directly below the level-2 heading `1.1` is `1.1.1`, not `1.1.0.1`.
 - A heading with the class `unnumbered` gets no number and does not advance the counter, so the next heading continues from the state before it. In the example, `Sub` under the unnumbered `Changelog` is `1.1`.
 - `minLevel` sets the top numbered level. A document whose first-level heading is its title uses `headingNumbers({ minLevel: 2 })`.
