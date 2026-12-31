@@ -1993,3 +1993,12 @@ The ruling on [#8934](https://github.com/markup-carve/carve/issues/8934) leaves 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9610 to CC-9614 | [#8934](https://github.com/markup-carve/carve/issues/8934) | differs | differs | differs |
+
+## Engine gaps for excess cells of a GFM table row
+
+[#9004](https://github.com/markup-carve/carve/issues/9004) gives each GFM table row with more cells than its header one loss (C2-T-085). Measured on the engine `main` heads carve-js `b4a577c8`, carve-php `f9cad27c` and carve-rs `ae09208a`. All three write the expected source and report nothing, so `--strict-losses` does not fail. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`.
+
+| Fixtures | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| ticket-carve-9004, ticket-carve-9004-empty, ticket-carve-9004-quote, ticket-carve-9004-rows, ticket-carve-9004-strict | [#9004](https://github.com/markup-carve/carve/issues/9004) | differs | differs | differs |
+| ticket-carve-9004-escaped | [#9004](https://github.com/markup-carve/carve/issues/9004) | pass | pass | pass |
