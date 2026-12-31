@@ -1,0 +1,230 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9615",
+   "clauses": [
+    "C2-T-086"
+   ],
+   "why": "C2-T-086: so the export leaves it out",
+   "summary": "the Markdown export leaves out and reports a metadata block behind the frontmatter (carve#8932)",
+   "kind": "export",
+   "input": "---\nx: 1\n---\n\nText.\n\n---yaml\na: b\n---\n\nMore.\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "---\nx: 1\n---\n\nText.\n\nMore.\n",
+    "diagnostics": [
+     {
+      "code": "markdown-metadata-dropped",
+      "line": 7,
+      "column": 1,
+      "endLine": 9,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9616",
+   "clauses": [
+    "C2-T-086"
+   ],
+   "why": "C2-T-086: and never moves it to the top, also where the document has no leading frontmatter.",
+   "summary": "a later metadata block does not become the frontmatter of the Markdown file (carve#8932)",
+   "kind": "export",
+   "input": "Text.\n\n---yaml\na: b\n---\n\nMore.\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "Text.\n\nMore.\n",
+    "diagnostics": [
+     {
+      "code": "markdown-metadata-dropped",
+      "line": 3,
+      "column": 1,
+      "endLine": 5,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9617",
+   "clauses": [
+    "C2-T-086"
+   ],
+   "why": "C2-T-086: For each block it leaves out, the export adds one entry to its record",
+   "summary": "two later metadata blocks give two entries in source order (carve#8932)",
+   "kind": "export",
+   "input": "Text.\n\n---yaml\na: b\n---\n\nMore.\n\n---toml\nc = 1\n---\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "Text.\n\nMore.\n",
+    "diagnostics": [
+     {
+      "code": "markdown-metadata-dropped",
+      "line": 3,
+      "column": 1,
+      "endLine": 5,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     },
+     {
+      "code": "markdown-metadata-dropped",
+      "line": 9,
+      "column": 1,
+      "endLine": 11,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9618",
+   "clauses": [
+    "C2-T-086",
+    "C2-T-026"
+   ],
+   "why": "C2-T-086: so `strictLosses` fails on it.",
+   "summary": "--strict-losses fails a Markdown export that loses a metadata block (carve#8932)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "---\nx: 1\n---\n\nText.\n\n---yaml\na: b\n---\n\nMore.\n"
+    }
+   },
+   "args": [
+    "render",
+    "--to",
+    "markdown",
+    "--strict-losses",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss",
+    "stderrDiagnostics": [
+     {
+      "file": "a.crv",
+      "line": 7,
+      "column": 1,
+      "severity": "error",
+      "code": "markdown-metadata-dropped"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9619",
+   "clauses": [
+    "C2-T-086"
+   ],
+   "why": "C2-T-086: The Markdown export writes one metadata block: a leading frontmatter",
+   "summary": "frontmatter alone is no loss of the Markdown export (carve#8932)",
+   "kind": "export",
+   "input": "---\nx: 1\n---\n\nText.\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "---\nx: 1\n---\n\nText.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9620",
+   "clauses": [
+    "C2-T-086"
+   ],
+   "why": "C2-T-086: The attributes of the block add no entry of their own.",
+   "summary": "a later metadata block with an attribute line gives one entry, which starts at that line (carve#8932)",
+   "kind": "export",
+   "input": "Text.\n\n{#ch1}\n---yaml\na: b\n---\n\nMore.\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "Text.\n\nMore.\n",
+    "diagnostics": [
+     {
+      "code": "markdown-metadata-dropped",
+      "line": 3,
+      "column": 1,
+      "endLine": 6,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9621",
+   "clauses": [
+    "C2-T-086",
+    "C2-N-021"
+   ],
+   "why": "C2-T-086: That holds for every metadata block of an expanded include too, since none of them is metadata of the top-level document",
+   "summary": "the metadata blocks of an included file are left out and reported, the leading one too (carve#8932)",
+   "kind": "export",
+   "input": "Top.\n\n{{ c.crv }}\n",
+   "files": {
+    "c.crv": {
+     "text": "---\nt: c\n---\n\nChapter.\n\n---yaml\nz: 1\n---\n"
+    }
+   },
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "Top.\n\nChapter.\n",
+    "diagnostics": [
+     {
+      "code": "markdown-metadata-dropped",
+      "file": "c.crv",
+      "line": 1,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     },
+     {
+      "code": "markdown-metadata-dropped",
+      "file": "c.crv",
+      "line": 7,
+      "column": 1,
+      "endLine": 9,
+      "endColumn": 4,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  }
+ ]
+}

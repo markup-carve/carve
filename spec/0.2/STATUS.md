@@ -6,6 +6,8 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 30 December 2026, maintainer, [carve#9001](https://github.com/markup-carve/carve/issues/9001).** A report path that leads to the file of an input, of `--output` or of the other report flag ends the run with the category `usage` before any input is read (C2-T-015, C2-T-053, CC-9597 to CC-9609). Links are resolved, also those whose target does not exist yet. Devices and pipes are not compared by file, and neither is a report path or an `--output` path that names an open stream. `--output` may still name an input. The cases cannot hold links, so the engines test links themselves. A report path that names an included file is not decided.
 
+**Maintainer ruling, [carve#8932](https://github.com/markup-carve/carve/issues/8932).** The Markdown export leaves out every metadata block that is not the leading frontmatter of the document and reports each one as `markdown-metadata-dropped` (C2-T-086, CC-9615 to CC-9621). A later block never moves to the top, because it describes a part of the document.
+
 **Ruling of 27 December 2026, maintainer, [carve#8934](https://github.com/markup-carve/carve/issues/8934).** The Markdown export leaves out every abbreviation definition (C2-T-084, CC-9610 to CC-9614). One that an `<abbr>` carries is no loss, and one that is not used is reported. Markdown that is read back into Carve no longer holds the definition.
 
 **Ruling of 27 December 2026, maintainer, [carve#8915](https://github.com/markup-carve/carve/issues/8915).** An optional standard extension, `carve.tableChart`, draws a chart from a pipe table with the attribute `chart` (C2-X-091). It is off by default and needs no new syntax. A table that it cannot draw stays a table and gets a report, and no value is guessed.
@@ -2002,3 +2004,12 @@ The ruling on [#8934](https://github.com/markup-carve/carve/issues/8934) leaves 
 |---|---|---|---|---|
 | ticket-carve-9004, ticket-carve-9004-empty, ticket-carve-9004-quote, ticket-carve-9004-rows, ticket-carve-9004-strict | [#9004](https://github.com/markup-carve/carve/issues/9004) | differs | differs | differs |
 | ticket-carve-9004-escaped | [#9004](https://github.com/markup-carve/carve/issues/9004) | pass | pass | pass |
+
+## Engine gaps for metadata blocks in the Markdown export
+
+The ruling on [#8932](https://github.com/markup-carve/carve/issues/8932) reports every metadata block that the Markdown export leaves out (C2-T-086). Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. All three leave a later block out without a report, and move the first one to the top where the document has no frontmatter.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9615 to CC-9618, CC-9620, CC-9621 | [#8932](https://github.com/markup-carve/carve/issues/8932) | differs | differs | differs |
+| CC-9619 | [#8932](https://github.com/markup-carve/carve/issues/8932) | pass | pass | pass |

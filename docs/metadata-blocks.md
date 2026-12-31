@@ -177,6 +177,10 @@ Body.
 
 When an [include](./include-files) takes an included file from line 1, that file's leading frontmatter comes along as the first block of the included part, and later typed metadata blocks follow in their order. None of them renders anything, and none of them becomes metadata of the including document. A selection that starts after line 1 cannot open leading frontmatter, but it can contain typed metadata blocks.
 
+## Markdown export
+
+The [Markdown export](./format-bridges#markdown-plain-text-and-ansi-export) keeps the frontmatter of the document. A later block has no place in a Markdown file, so the export leaves it out and reports it as `markdown-metadata-dropped`. The engines up to 0.2.5 do not report it yet.
+
 ## How fmt writes it
 
 `carve fmt` writes leading YAML frontmatter without attributes with the bare `---` opener, also when the source wrote `---yaml`. Every other block gets its format glued to the opener: `---yaml`, `---toml`, `---json`, so `--- toml` becomes `---toml`. Attribute lines go directly above the opener. The data is written exactly as it was, blank lines included. An unclosed block gets its missing `---` closer at the end of the file, which keeps the parse the same.
