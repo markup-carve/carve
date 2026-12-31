@@ -167,6 +167,14 @@ b
 
 **C2-W-117** The table of C2-A-175 is not the whole list. For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. No such loss is silent. A `text` node and a `non_breaking_space` node are no hosts of an attribute block (C2-I-036), so the writer writes their content, leaves out `attrs`, `lang` and `dir`, and reports `field-unspellable` at each of those fields that is present, in this order. The loss adds no entry for the text value, a sibling or the paragraph. A decorative image is no such loss (C2-W-011). Among these are: a frontmatter value that holds a line of three hyphens, and a frontmatter format that does not have the shape of a format name (C2-B-164); `spacing: "loose"` on a list of one item; a caption with more than one block; a class that holds a space, a tab or a line break; an attribute value that holds a line feed (C2-W-050); a definition key that holds a closing bracket with no backslash before it, or that folds to nothing; an abbreviation definition whose key is not one or more ASCII letters and digits, or whose expansion is empty, ends with a space or a tab, or holds a line break (C2-B-084, C2-W-055); a line comment whose value holds a line break or ends with a space or a tab (C2-W-059); a `non_breaking_space` node at the end of a table cell (C2-I-002); a code span, a literal-text span or a math span whose value starts with a space and a backtick or ends with a backtick and a space (C2-W-077); a paragraph, a list or a description list with no children; a `figure_group` anywhere inside another `figure_group`, which reads back as a div (C2-B-127); `directive.tocTarget`; an `autolink` whose `text` is no email address or whose `href` is not `mailto:` followed by that `text`; an `abbreviation` with no definition of its key in the document; a mention with a `label` or a kind other than `user`; a mention or a tag directly followed by text that starts with a character of the Unicode letter, number or mark class outside ASCII, which no backslash keeps apart (C2-I-092); and `metadata`, `metadata.fields` included (C2-W-011).
 
+**C2-W-167** Carve source has no place for the list `extensions` of a document. The list is a lost field of C2-W-117 if it holds a declaration that the written source does not give back. The writer adds one `field-unspellable` entry at `/extensions`, one entry for the whole list, beside the entries of the nodes and `data` it cannot write. The source gives a declaration back in two cases. In the first, `parse` of the written source with the `extensions` of the call gives an equal declaration. So a tree that an engine parsed itself is written without this loss when the call takes the same `extensions` as the parse. In the second, a node of that extension is written in its source form by a writer without it (C2-X-023). That form reports no loss, since a reader with the extension claims it again and declares it. A declaration of a data namespace that the writer ignores is no loss either: `carve.source`, `carve.style` and `carve.annotation` (C2-A-193) and `carve.range` (C2-A-214). An empty list is no loss.
+
+This tree declares an extension that no node uses. The writer gives `hi` and one entry, `field-unspellable` at `/extensions`:
+
+```json
+{"type":"document","astVersion":"3.0","extensions":[{"name":"org.example.notes","version":"1","required":false,"slots":[]}],"children":[{"type":"paragraph","children":[{"type":"text","value":"hi"}]}]}
+```
+
 **C2-W-124** Where a field that cannot be spelled makes its whole node read back as another type, as a frontmatter `format` that is no format name does, the report is `structure-unspellable` at that node. A loss is reported at the node that did not read back, not at a wrapper around it. A soft break inside a `line` of a line block is written as a line ending, which starts a new line of the block, so the break is that node: the writer reports `structure-unspellable` at it, also where it stands inside small caps, and the text behind it carries no report.
 
 **C2-W-012** Where blocks are written into a slot that holds only inline content, such as a caption, a title, a cell or a term, the writer puts a separator between the content of two former blocks, so that no word and no delimiter run is joined across the boundary.
@@ -1767,7 +1775,7 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | Section | Clauses | Exceptions | Examples generated | Examples unverified |
 |---|---|---|---|---|
 | The writer and its two gates | 13 | 2 | 0 | 6 |
-| What the writer cannot spell | 11 | 0 | 0 | 2 |
+| What the writer cannot spell | 12 | 0 | 0 | 2 |
 | Layout | 23 | 3 | 0 | 4 |
 | Canonical forms: blocks | 25 | 0 | 0 | 22 |
 | Canonical forms: tables | 13 | 0 | 2 | 2 |
@@ -1777,6 +1785,6 @@ Totals over the 82 clauses: 28 ported, 8 simplified, 6 removed, 40 out of scope.
 | `carve fmt` | 3 | 0 | 3 | 2 |
 | Diagnostics and lint | 27 | 0 | 0 | 3 |
 | Plus attachment | 3 | 0 | 0 | 0 |
-| **Total** | **157** | **6** | **7** | **45** |
+| **Total** | **158** | **6** | **7** | **45** |
 
-The document has 157 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.
+The document has 158 clauses, 6 of them marked with the word "Exception", and 52 examples, 7 generated and 45 unverified. The clause count includes the exceptions. Clauses added after the first draft carry the next free number and stand at the end of their section, so the ids are not in document order everywhere. Freeze candidate 5 deleted Exception C2-W-019, C2-W-042, C2-W-043, C2-W-054, C2-W-072, C2-W-121 and Exception C2-W-132, whose general rules give the same result; their ids are not reused. The reduction of 17 November 2026 deleted C2-W-126, whose rule other clauses state or give; its id is not reused.

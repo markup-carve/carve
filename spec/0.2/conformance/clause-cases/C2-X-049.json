@@ -205,6 +205,11 @@
     "carve": "x\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
       "channel": "render-loss"
@@ -275,6 +280,11 @@
    "expected": {
     "carve": "b\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
@@ -347,6 +357,11 @@
     "carve": "`c`\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
       "channel": "render-loss"
@@ -418,6 +433,11 @@
    "expected": {
     "carve": "Aa\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",

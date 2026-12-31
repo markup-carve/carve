@@ -1371,6 +1371,11 @@
     "diagnostics": [
      {
       "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
       "path": "/children/0/data",
       "channel": "render-loss"
      },
@@ -1543,6 +1548,11 @@
     "carve": "`c`\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
       "channel": "render-loss"
@@ -1600,6 +1610,11 @@
    "expected": {
     "carve": "b\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
@@ -1808,12 +1823,16 @@
     "diagnostics": [
      {
       "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
+      "code": "field-unspellable",
       "path": "/data/x.y",
       "channel": "render-loss"
      }
     ],
-    "diagnosticsComplete": true,
-    "diagnosticsOrdered": true
+    "diagnosticsComplete": true
    },
    "from": []
   },
@@ -5574,6 +5593,11 @@
     "carve": "- b\n- z\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0",
       "channel": "render-loss"
@@ -6210,6 +6234,11 @@
     "carve": "- %%\n- z\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
       "channel": "render-loss"
@@ -6418,6 +6447,11 @@
     "carve": "a  b\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
       "channel": "render-loss"
@@ -6496,6 +6530,11 @@
     "carve": "a\n\nb\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/1",
       "channel": "render-loss"
@@ -6572,6 +6611,11 @@
    "expected": {
     "carve": "a  b\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
@@ -6896,6 +6940,11 @@
    "expected": {
     "carve": "a[^n]\n\n[^n]:\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/1",
@@ -12985,6 +13034,10 @@
    "expected": {
     "carve": ":wiki[:wiki[[OK](kaa)]a\n\nb] [OK](kaa)a\n\nb\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0"
