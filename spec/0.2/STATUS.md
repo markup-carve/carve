@@ -2033,3 +2033,12 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9629 | [#8910](https://github.com/markup-carve/carve/issues/8910) | pass | pass | pass |
+
+## Engine gaps for the columns of a quoted list on a marker line
+
+[#8986](https://github.com/markup-carve/carve/issues/8986): where a list starts behind a quote mark on the marker line of a list item, its first item has the columns of C2-B-003 too. Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` and carve-rs `aa58497e`. All three count `markerColumn` and `contentColumn` of the first item from the start of the line and those of the next items from behind the quote mark. So `uneven-list-indent` reports the aligned lists of CC-9632 to CC-9635. The rule in `data/lint-model.json` does not change.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9630 to CC-9635 | [#8986](https://github.com/markup-carve/carve/issues/8986) | differs | differs | differs |
+| CC-9636 to CC-9639 | [#8986](https://github.com/markup-carve/carve/issues/8986) | pass | pass | pass |

@@ -32,6 +32,227 @@
   ]
  },
  "from": []
-}
+},
+  {
+   "id": "CC-9630",
+   "clauses": [
+    "C2-B-003",
+    "C2-L-009"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "the columns of a quoted list start behind the quote mark on the marker line of a list item too (carve#8986)",
+   "kind": "layout",
+   "input": "- > - a\n  > - b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0/children/0/children/0",
+       "startOffset": 4,
+       "endOffset": 7,
+       "markerRaw": "-",
+       "markerColumn": 0,
+       "contentColumn": 2
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0/children/1",
+       "startOffset": 12,
+       "endOffset": 15,
+       "markerRaw": "-",
+       "markerColumn": 0,
+       "contentColumn": 2
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9631",
+   "clauses": [
+    "C2-B-003",
+    "C2-L-009"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "an extra space behind the quote mark on the marker line of a list item moves the marker by one column (carve#8986)",
+   "kind": "layout",
+   "input": "- >  - a\n  > - b\n",
+   "options": {},
+   "expected": {
+    "layout": {
+     "nodes": [
+      {
+       "path": "/children/0/children/0/children/0/children/0/children/0",
+       "startOffset": 5,
+       "endOffset": 8,
+       "markerRaw": "-",
+       "markerColumn": 1,
+       "contentColumn": 3
+      },
+      {
+       "path": "/children/0/children/0/children/0/children/0/children/1",
+       "startOffset": 13,
+       "endOffset": 16,
+       "markerRaw": "-",
+       "markerColumn": 0,
+       "contentColumn": 2
+      }
+     ]
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9632",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned bullets of a quoted list that starts on the marker line of a bullet item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- > - ok\n  > - ok2\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9633",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned numbers of a quoted list that starts on the marker line of a bullet item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- > 1. a\n  > 2. b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9634",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned bullets of a quoted list that starts on the marker line of an ordered item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "1. > - a\n   > - b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9635",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned bullets in two quotes on the marker line of a list item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- > > - a\n  > > - b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9636",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned bullets of a nested list on the marker line of a list item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- - a\n  - b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9637",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "bullets behind the text of a quote in a list item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- > x\n  > - a\n  > - b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9638",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes",
+   "summary": "aligned bullets of a quote on a later line of a list item are not reported (carve#8986)",
+   "kind": "lint",
+   "input": "- x\n\n  > - a\n  > - b\n",
+   "options": {},
+   "expected": {
+    "notReported": [
+     "uneven-list-indent"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9639",
+   "clauses": [
+    "C2-B-003",
+    "C2-B-054"
+   ],
+   "why": "C2-B-003: Columns count code points from 0, starting after the quote marks of the open quotes C2-B-054: with no paragraph open, a marker left of every open list continues the list above it ... and `uneven-list-indent` reports it",
+   "summary": "uneven bullets of a quoted list that starts on the marker line of a list item are reported (carve#8986)",
+   "kind": "lint",
+   "input": "- >  - a\n  > - b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "uneven-list-indent",
+      "line": 2,
+      "column": 5,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }
