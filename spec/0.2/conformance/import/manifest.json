@@ -12,14 +12,75 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-9018",
+          "ticket-carve-9018-code",
+          "ticket-carve-9018-code-span",
+          "ticket-carve-9018-end",
+          "ticket-carve-9018-line-feed-after",
+          "ticket-carve-9018-line-feed-before",
+          "ticket-carve-9018-nested",
+          "ticket-carve-9018-two",
+          "ticket-carve-9018-two-end",
+          "test-html-8484e8b355",
+          "test-html-a3482dcc8f"
+        ],
         "php": [
           "ticket-carve-7681",
-          "ticket-carve-7683"
+          "ticket-carve-7683",
+          "ticket-carve-9018",
+          "ticket-carve-9018-code",
+          "ticket-carve-9018-code-span",
+          "ticket-carve-9018-end",
+          "ticket-carve-9018-line-feed-after",
+          "ticket-carve-9018-line-feed-before",
+          "ticket-carve-9018-nested",
+          "ticket-carve-9018-two",
+          "ticket-carve-9018-two-end",
+          "test-html-8484e8b355",
+          "test-html-a3482dcc8f"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-9018",
+          "ticket-carve-9018-code",
+          "ticket-carve-9018-code-span",
+          "ticket-carve-9018-end",
+          "ticket-carve-9018-line-feed-after",
+          "ticket-carve-9018-line-feed-before",
+          "ticket-carve-9018-nested",
+          "ticket-carve-9018-two",
+          "ticket-carve-9018-two-end",
+          "test-html-8484e8b355",
+          "test-html-a3482dcc8f"
+        ]
       },
       "causes": [
+        {
+          "id": "html-code-line-break",
+          "summary": "A <br> is a line feed in <pre> and a space in a code span (C2-M-030, C2-M-022)",
+          "cases": [
+            "ticket-carve-9018",
+            "ticket-carve-9018-code",
+            "ticket-carve-9018-code-span",
+            "ticket-carve-9018-end",
+            "ticket-carve-9018-line-feed-after",
+            "ticket-carve-9018-line-feed-before",
+            "ticket-carve-9018-nested",
+            "ticket-carve-9018-two",
+            "ticket-carve-9018-two-end",
+            "ticket-carve-9018-last",
+            "test-html-8484e8b355",
+            "test-html-a3482dcc8f"
+          ],
+          "tickets": [
+            "markup-carve/carve#9018"
+          ],
+          "fails": {
+            "js": 11,
+            "php": 11,
+            "rs": 11
+          }
+        },
         {
           "id": "html-meta-charset-stop",
           "summary": "Input behind a meta element that names an encoding",
@@ -40,7 +101,6 @@
           "summary": "HTML table cells: a <br> is a hard break and gets a continuation row (C2-M-038, C2-L-035)",
           "cases": [
             "example-17",
-            "test-html-8484e8b355",
             "test-html-a0453a2faf",
             "test-html-e530b3a080",
             "test-html-e84c849526-joined"

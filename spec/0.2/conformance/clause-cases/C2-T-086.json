@@ -225,6 +225,26 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9640",
+   "clauses": [
+    "C2-T-086",
+    "C2-A-049",
+    "C2-B-232"
+   ],
+   "why": "C2-T-086: a leading frontmatter, the first child of the document (C2-A-049), which becomes the frontmatter of the file.",
+   "summary": "a typed metadata block below a blank line, as the first block of the file, is the leading frontmatter: the Markdown export writes it and reports nothing",
+   "kind": "export",
+   "input": "\n---yaml\na: b\n---\n\nText.\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "---\na: b\n---\n\nText.\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
