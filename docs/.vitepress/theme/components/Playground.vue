@@ -743,22 +743,39 @@ function destroyCharts(gone: (chart: Chart) => boolean): void {
     return false
   })
 }
-// Chart.js draws text and grid in fixed grays, which fade on the dark theme.
-// Not defaults.borderColor: a changed one turns off its automatic series colors.
-function drawChart(ChartJs: typeof Chart, canvas: HTMLCanvasElement, config: ChartConfiguration): void {
+// Chart.js draws text and grid in fixed grays, which fade on the dark theme. It copies the
+// defaults into a chart that it builds or updates, so they change only for that call: the
+// docs pages share them. Not borderColor, which would turn off the automatic series colors.
+function withThemeColors(ChartJs: typeof Chart, config: ChartConfiguration, apply: (options: ChartConfiguration['options']) => void): void {
+  const { defaults } = ChartJs
+  const before = { color: defaults.color, grid: defaults.scale.grid.color }
   const style = getComputedStyle(document.documentElement)
-  ChartJs.defaults.color = style.getPropertyValue('--vp-c-text-2').trim()
-  ChartJs.defaults.scale.grid.color = style.getPropertyValue('--vp-c-divider').trim()
-  // Chart.js writes the resolved colors into the config it gets, so it gets a copy.
-  drawnCharts.push({ chart: new ChartJs(canvas, structuredClone(config)), config })
+  const color = style.getPropertyValue('--vp-c-text-2').trim()
+  defaults.color = color
+  defaults.scale.grid.color = style.getPropertyValue('--vp-c-divider').trim()
+  try {
+    apply({ color, ...structuredClone(config.options) })
+  } finally {
+    defaults.color = before.color
+    defaults.scale.grid.color = before.grid
+  }
+}
+function drawChart(ChartJs: typeof Chart, canvas: HTMLCanvasElement, config: ChartConfiguration): void {
+  withThemeColors(ChartJs, config, (options) => {
+    drawnCharts.push({ chart: new ChartJs(canvas, { ...config, options }), config })
+  })
 }
 const { isDark } = useData()
 watch(isDark, async () => {
   if (!drawnCharts.length) return
   const { default: ChartJs } = await import('chart.js/auto')
-  const redraw = drawnCharts.map(({ chart, config }) => ({ canvas: chart.canvas, config }))
-  destroyCharts(() => true)
-  for (const { canvas, config } of redraw) if (canvas?.isConnected) drawChart(ChartJs, canvas, config)
+  // Updated, not drawn anew, so a series hidden through the legend stays hidden.
+  for (const { chart, config } of drawnCharts) {
+    withThemeColors(ChartJs, config, (options) => {
+      chart.options = options!
+      chart.update('none')
+    })
+  }
 }, { flush: 'post' })
 function newCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
@@ -784,7 +801,7 @@ async function renderCharts(): Promise<void> {
   }
   for (const el of Array.from(blocks)) {
     if (el.dataset.chartDone || !el.isConnected) continue
-    const script = el.querySelector('script[type="application/json"]')
+    const script = el.querySelector(':scope > script[type="application/json"]')
     if (!script) continue
     let config: ChartConfiguration
     try {
