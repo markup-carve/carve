@@ -53,8 +53,8 @@
             "markup-carve/carve#9018"
           ],
           "fails": {
-            "js": 11,
-            "php": 11,
+            "js": 0,
+            "php": 0,
             "rs": 11
           }
         },
@@ -2287,8 +2287,8 @@
             "markup-carve/carve#9004"
           ],
           "fails": {
-            "js": 5,
-            "php": 5,
+            "js": 0,
+            "php": 0,
             "rs": 5
           }
         },
