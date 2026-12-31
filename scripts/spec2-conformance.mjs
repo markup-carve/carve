@@ -344,6 +344,18 @@ function layoutProblems(entry) {
 const cli = readJson(join(spec, 'data/cli.json'))
 // An engine flag that every engine offers, such as `--to` of `render`, runs the same in each of them (C2-T-003).
 const sharedEngineFlags = cli.engine_flags.filter(row => ['carve-js', 'carve-php', 'carve-rs'].every(engine => row.engines.includes(engine)))
+// The value that counts of the flag `name`: the last one in front of `--` (C2-T-008, C2-T-009). The value of another flag is none.
+function lastValue(args, name) {
+  const valued = new Set([...cli.flags, ...cli.engine_flags].filter(row => row.kind !== 'switch').map(row => row.name))
+  let value
+  for (let at = 0; at < args.length && args[at] !== '--'; at++) {
+    const [, flag, given] = /^--([^=]+)(?:=(.*))?$/s.exec(args[at]) ?? []
+    if (!valued.has(flag)) continue
+    const own = given ?? args[++at]
+    if (flag === name) value = own
+  }
+  return value
+}
 const CLI_FIELDS = ['status', 'stdout', 'stdoutJson', 'stdoutDiagnostics', 'stderrCategory', 'stderrDiagnostics', 'filesAfter']
 function commandProblems(entry) {
   const problems = []
@@ -374,10 +386,7 @@ function commandProblems(entry) {
       if (!flag || !flag.commands.includes(flagsOf)) problems.push(`passes ${arg}, which data/cli.json does not list for ${command}`)
     }
   }
-  // The last `--to` in front of `--` counts (C2-T-008, C2-T-009).
-  const flagsEnd = entry.args.includes('--') ? entry.args.indexOf('--') : entry.args.length
-  let to
-  entry.args.slice(0, flagsEnd).forEach((arg, at, args) => { to = arg === '--to' ? args[at + 1] : arg.startsWith('--to=') ? arg.slice(5) : to })
+  const to = command === 'render' ? lastValue(entry.args, 'to') : undefined
   const exportCodes = command === 'render' ? EXPORT_CODES[to] : undefined
   for (const list of [entry.expected.stdoutDiagnostics ?? [], entry.expected.stderrDiagnostics ?? []]) {
     for (const item of list) if (typeof item === 'object' && item.channel) problems.push(`states the channel of the line of ${item.code}, which a diagnostic line does not carry (C2-T-019)`)

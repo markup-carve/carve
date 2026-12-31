@@ -89,6 +89,7 @@ test('a command line names an export-only code by the export that counts', () =>
   const flags = args => args.filter(arg => !arg.endsWith('.crv') && !['render', '--to', 'markdown'].includes(arg))
   assert.deepEqual(run(args => ['render', '--to=markdown', ...flags(args), ...files(args)]), [])
   assert.deepEqual(run(args => ['--to', 'markdown', ...flags(args), ...files(args)]), [])
+  assert.deepEqual(run(args => ['render', '--to', 'markdown', '--output', '--to=plain', ...flags(args), ...files(args)]), [])
   assert.equal(run(args => ['render', '--to', 'markdown', '--to', 'plain', ...flags(args), ...files(args)]).length, 1)
   assert.equal(run(args => ['render', ...flags(args), '--', '--to', 'markdown', ...files(args)]).length, 1)
 })

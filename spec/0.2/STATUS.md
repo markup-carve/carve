@@ -2024,7 +2024,7 @@ The ruling on [#8932](https://github.com/markup-carve/carve/issues/8932) reports
 |---|---|---|---|---|
 | CC-9622 to CC-9624, CC-9627 | [#8935](https://github.com/markup-carve/carve/issues/8935) | differs | differs | differs |
 | CC-9625, CC-9626, CC-9628 | [#8935](https://github.com/markup-carve/carve/issues/8935) | pass | pass | pass |
-| CC-8368, CC-8376, CC-8419, CC-8561 to CC-8563, CC-8566, CC-8568, CC-8604, CC-8638, CC-8639, CC-8656, CC-8659, CC-8700, CC-8701, CC-8725 to CC-8727, CC-8780, CC-8782, CC-8854, CC-8856, CC-9275, CC-9292, CC-9320 to CC-9326, CC-9331, CC-9339, CC-9342, CC-9437, CC-9526, which now list the entry | [#8935](https://github.com/markup-carve/carve/issues/8935) | differs | differs | differs |
+| CC-8368, CC-8376, CC-8419, CC-8561 to CC-8563, CC-8566, CC-8568, CC-8604, CC-8638, CC-8639, CC-8656, CC-8659, CC-8700, CC-8701, CC-8725 to CC-8727, CC-8780, CC-8782, CC-8854, CC-8856, CC-9275, CC-9292, CC-9320 to CC-9326, CC-9331, CC-9339, CC-9342, CC-9437, which now list the entry | [#8935](https://github.com/markup-carve/carve/issues/8935) | differs | differs | differs |
 
 ## Engine gaps for a caret image in an inline footnote
 
