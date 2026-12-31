@@ -751,13 +751,20 @@ function withThemeColors(ChartJs: typeof Chart, config: ChartConfiguration, appl
   const before = { color: defaults.color, grid: defaults.scale.grid.color }
   const style = getComputedStyle(document.documentElement)
   const color = style.getPropertyValue('--vp-c-text-2').trim()
-  defaults.color = color
-  defaults.scale.grid.color = style.getPropertyValue('--vp-c-divider').trim()
+  const grid = style.getPropertyValue('--vp-c-divider').trim()
   const options = { color, ...structuredClone(config.options) }
-  // Chart.js reads these two colors only when it draws, after this call.
-  const { title, subtitle } = options.plugins ?? {}
-  options.plugins = { ...options.plugins, title: { color, ...title }, subtitle: { color, ...subtitle } }
+  // Chart.js reads these two colors only when it draws, after this call. `false` turns a plugin off.
+  if (options.plugins !== false) {
+    const { title, subtitle } = options.plugins ?? {}
+    options.plugins = {
+      ...options.plugins,
+      title: title === false ? title : { color, ...title },
+      subtitle: subtitle === false ? subtitle : { color, ...subtitle },
+    }
+  }
   try {
+    defaults.color = color
+    defaults.scale.grid.color = grid
     apply(options)
   } finally {
     defaults.color = before.color
