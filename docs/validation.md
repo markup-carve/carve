@@ -227,6 +227,7 @@ commas. No id means every rule.
 This document reports nothing. Without its four comments it reports a
 heading-level skip, an empty link destination and a bare HTML tag:
 
+<!-- carve-sample {"fmtSkip":"fmt escapes the tag that the comment keeps quiet"} -->
 ```crv
 = One
 
@@ -532,7 +533,7 @@ doc.crv:1:1: warning a11y/image-alt image has empty alternative text and is not 
 
 Severity `warning`, on by default. Reports the first HTML tag shape on a line of a paragraph, a heading or a pipe table row: `<`, an optional `/`, an ASCII letter, then ASCII letters, digits, `_`, `:` and `-`, optionally whitespace and characters other than `<` and `>`, an optional `/`, and `>`; once per line.
 
-<!-- carve-sample {"lint":"shows bare-html-tag"} -->
+<!-- carve-sample {"lint":"shows bare-html-tag","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ```crv
 a <b>c</b>
 ```
@@ -573,7 +574,7 @@ doc.crv:1:1: warning blank-reference-label This label holds only spaces, tabs or
 
 Severity `warning`, on by default. Reports a paragraph whose first text, after leading spaces and tabs, starts with a run of three or more colons, a run of three or more tildes (a refused code fence candidate under C2-B-108), or with `{.` or `{#`, a div opener or an attribute line that did not open, as `:::[x]` with the label glued to the run, once per paragraph on its first line; and, by the row's change, a paragraph line that, after leading spaces and tabs, starts with `{` followed by `.`, `#`, `_` or an ASCII letter and is no valid attribute line, as `{a=}`, once per line; a colon line that `fence-title-syntax` reports and a line that a list-indent rule reports are left to those rules.
 
-<!-- carve-sample {"lint":"shows block-marker-as-text"} -->
+<!-- carve-sample {"lint":"shows block-marker-as-text","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ```crv
 {a=}
 ```
@@ -1772,7 +1773,7 @@ doc.crv:2:3: hint link-definition-indented-line This indented line is not a titl
 
 Severity `warning`, on by default. Reports on each paragraph, table row and heading line, each `[label]` with a non-empty label that is followed by one or more whitespace characters and a parenthesis group `(...)` whose first non-space character is not `)`, matched from left to right without overlap; once per match. The trimmed destination must start with a URI scheme and colon, slash, dot-slash, dot-dot-slash or hash, or contain a slash.
 
-<!-- carve-sample {"lint":"shows link-gap-before-destination"} -->
+<!-- carve-sample {"lint":"shows link-gap-before-destination","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ```crv
 [a] (/b)
 ```
@@ -1892,7 +1893,7 @@ doc.crv:1:1: warning markdown-strong-double-star Markdown `**strong**` is litera
 
 Severity `warning`, on by default. Reports the second row of a table where it stands in the same row group as the first row, so that no row below a head is reported, and where the first row is not a row of hyphens of any length itself, when every cell of the second row holds, inside its padding, only a run of three or more hyphens with an optional colon at either end (`---`, `:---`, `---:`, `:---:`) and has no cell prefix: the separator row of a Markdown table, left in place where Markdown reads the row above it as the head, which 0.2 reads as an ordinary body row; a row whose every cell holds only hyphens, at least one of them fewer than three, is left to `deprecated-separator-row`, whichever of the two rules is on; a row of hyphens at any other place, a lone first row, an empty cell and a cell with a header mark or a brace block are not reported; once per row, the range is the row.
 
-<!-- carve-sample {"fmtSkip":true} -->
+<!-- carve-sample {"fmtSkip":"fmt pads the separator cells","lint":"shows markdown-table-separator-row"} -->
 ```crv
 | a |
 |---|
@@ -2230,7 +2231,7 @@ doc.crv:1:2: hint table-row-count-clamped header-rows=3 asks for more rows than 
 
 Severity `warning`, on by default. Reports a line of text that starts with a pipe after its quote marks and indent and does not end with a closing pipe as C2-B-166 and C2-B-167 say, once per line: its last pipe is escaped or stands in a code span, or something other than a row attribute, a line comment after whitespace and trailing spaces and tabs follows it; a line that is a single pipe is not reported; the range runs from the pipe to the end of the line text.
 
-<!-- carve-sample {"lint":"shows table-shaped-paragraph"} -->
+<!-- carve-sample {"lint":"shows table-shaped-paragraph","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ```crv
 > | a
 ```
@@ -2383,7 +2384,7 @@ doc.crv:1:5: warning unclosed-braced-comment This braced comment is not closed b
 
 Severity `warning`, on by default. Reports a bare `*` or `/` in a paragraph line that stands at the start of the line or after whitespace, `(`, `[` or `{`, that an ASCII letter, digit or `_` follows, that closes no pair, and after which the rest of its paragraph holds no further delimiter of its kind; once per delimiter. For slash only, skip a slash immediately after `](` or followed to paragraph end by one ASCII word segment (letters, digits or underscore), optional sentence punctuation and trailing whitespace.
 
-<!-- carve-sample {"lint":"shows unclosed-inline-emphasis"} -->
+<!-- carve-sample {"lint":"shows unclosed-inline-emphasis","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ```crv
 a *b
 ```

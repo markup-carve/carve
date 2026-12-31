@@ -243,9 +243,8 @@ wa
 > q
   ```
 ````
-<!-- carve-sample {"lint":"the 0.1 source has the same finding: the sample is a fragment"} -->
 `````crv
-{.x
+\{.x
 .y}
 
 ````
