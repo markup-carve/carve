@@ -2042,3 +2042,12 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 |---|---|---|---|---|
 | CC-9630 to CC-9635 | [#8986](https://github.com/markup-carve/carve/issues/8986) | differs | differs | differs |
 | CC-9636 to CC-9639 | [#8986](https://github.com/markup-carve/carve/issues/8986) | pass | pass | pass |
+
+## Engine gaps for a `<br>` in the code of an HTML import
+
+[#9018](https://github.com/markup-carve/carve/issues/9018) makes a `<br>` a line feed in `<pre>` (C2-M-030) and a space in a code span (C2-M-022). Measured on the engine `main` heads carve-js `dedf99cc`, carve-php `32b0ecaa` and carve-rs `aa58497e`. All three drop the `<br>` and join the lines, with status 0 and no loss. test-html-8484e8b355 and test-html-a3482dcc8f are older fixtures with a `<br>` in a code span; they now expect the space. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`.
+
+| Fixtures | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | differs | differs | differs |
+| ticket-carve-9018-last | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | pass |
