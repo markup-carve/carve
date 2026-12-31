@@ -162,6 +162,8 @@ GFM tables use a separator row (`|---|`) to mark the header. Carve marks each he
 
 A pasted GFM table does not render as you expect in 0.2: the separator row is an ordinary data row, so the table has no header and a row of dashes. `carve lint` reports such a row as `markdown-table-separator-row` when every cell has three or more hyphens. It has no automatic fix. Convert the table with `carve import --from gfm`, or replace the first row's pipes with `|=` and delete the separator row.
 
+A GFM row with more cells than its header loses the rest on import, as it does on GitHub. The usual cause is a bare `|` in a code span, which GFM reads as a cell border; write it as `\|` in the Markdown file. The import reports each such row as `import-structure-repaired` with the dropped text, and `--strict-losses` fails on it (C2-T-085 of the specification). The engines up to 0.2.5 do not report it yet.
+
 Note the space after `|=`. A cell marker is glued to the pipe and ends at a space, so `|=Name |` is a data cell whose text is `=Name`, not a header. Column alignment goes in a brace prefix on the header cell, `|={>} Price |`.
 
 Carve tables also support spans and multi-line cells:

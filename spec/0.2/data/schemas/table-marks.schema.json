@@ -111,6 +111,7 @@
       "required": [
         "joins",
         "joined_with",
+        "joined_with_after_hard_break",
         "empty_fragment",
         "under_span_mark",
         "under_failed_span_mark",
@@ -120,7 +121,8 @@
       ],
       "properties": {
         "joins": { "const": "cell_of_its_column_in_row_above" },
-        "joined_with": { "type": "string", "description": "What stands between the text of the cell and the fragment." },
+        "joined_with": { "type": "string", "description": "What stands between the text of the cell and the fragment, unless `joined_with_after_hard_break` applies." },
+        "joined_with_after_hard_break": { "const": "", "description": "What stands there instead when the earlier fragment ends in a hard break: nothing (C2-B-184)." },
         "empty_fragment": { "const": "adds_nothing" },
         "under_span_mark": { "const": "cell_that_covers_the_column_after_spans_resolve" },
         "under_failed_span_mark": { "const": "cell_that_holds_the_mark" },

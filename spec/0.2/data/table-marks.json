@@ -34,6 +34,7 @@
   "continuation_fragment": {
     "joins": "cell_of_its_column_in_row_above",
     "joined_with": " ",
+    "joined_with_after_hard_break": "",
     "empty_fragment": "adds_nothing",
     "under_span_mark": "cell_that_covers_the_column_after_spans_resolve",
     "under_failed_span_mark": "cell_that_holds_the_mark",

@@ -499,8 +499,8 @@ each unsupported quote field is reported as `import-attribute-dropped`
 
 Every engine exports a tree as Markdown, plain text or ANSI terminal text.
 The specification names these exports and leaves their output to the engine,
-except that only the Markdown export reads `headingShift`. The export-only loss
-codes are not in the shared catalog either.
+except for a few shared rules, such as that only the Markdown export reads
+`headingShift`. The export-only loss codes are not in the shared catalog either.
 
 ```crv
 = Release notes
@@ -532,6 +532,24 @@ and reports the class it could not keep:
 ```text
 notes.crv:6:1: warning markdown-attributes-dropped Dropped block attributes in Markdown
 ```
+
+Markdown has no abbreviation definitions, so the export writes none (C2-T-084 of
+the specification). Each use carries the expansion instead:
+
+```crv
+*[CPU]: central processing unit
+
+CPU
+```
+
+```md
+<abbr title="central processing unit">CPU</abbr>
+```
+
+A definition that no use carries is reported as a loss, and `--strict-losses`
+fails on it. The cost: Markdown that is read back into Carve no longer has the
+definition, so a later use of the word that is added to the Markdown file gets
+no expansion. The engines up to 0.2.5 still write the definition line.
 
 `carve render --to plain` writes the text without markup:
 

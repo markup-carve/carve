@@ -7,7 +7,7 @@
    "clauses": [
     "C2-T-045"
    ],
-   "why": "C2-T-045: When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.",
+   "why": "C2-T-045: When the result is no tree of contract 3.0, `path` points into the result, at the place where `decodeTree` refuses it.",
    "summary": "a result with an unknown node type is refused at the node",
    "kind": "patch",
    "input": "a\n",
@@ -32,7 +32,7 @@
    "clauses": [
     "C2-T-045"
    ],
-   "why": "C2-T-045: When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.",
+   "why": "C2-T-045: When the result is no tree of contract 3.0, `path` points into the result, at the place where `decodeTree` refuses it.",
    "summary": "a result with an unknown field is refused at the field",
    "kind": "patch",
    "input": "a\n",

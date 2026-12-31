@@ -10,7 +10,9 @@ This document defines what every engine offers a caller: the library calls and t
 
 **C2-T-002** The program is `carve`.
 
-**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`; the loss of C2-T-085 is shared), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), the abbreviation definitions of the Markdown export (C2-T-084), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+
+**C2-T-084** The Markdown export writes no abbreviation definition: Markdown has none, so its line would show as text. A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion. Leaving out a used definition is no loss. A definition that is not used is left out too, and the export adds one entry for it to its record, with the export-only code `markdown-abbreviation-dropped`, the severity `warning`, the channel `render-loss` and the range of the definition, so `strictLosses` fails on it. That holds for a definition no text uses, for a repeated definition whose expansion another one replaces, and for one whose uses all stand past the budget of C2-I-098. The blocks around a definition are written as if it were not there. The plain-text and ANSI exports are engine behavior here (C2-T-003).
 
 **C2-T-004** `data/cli.json` holds the commands, flags, failure categories, calls and entry fields of this document. A row is normative together with the clauses it cites; where a row and its clause disagree, the clause wins. The texts `help` and `help_for` of a row are informative: they are the words that `--help` prints.
 
@@ -67,7 +69,7 @@ A caller reads the `document` of a `prepareLint` handle as the root tree resolve
 
 **C2-T-044** `applyPatch` applies the operations of RFC 6902 (`add`, `remove`, `replace`, `move`, `copy`, `test`) in order to the JSON value of `encodeTree` of the tree and decodes the result as `decodeTree` does (C2-A-188), with the standard extensions of `extensions` registered. It returns the decoded tree and leaves the given tree unchanged. An ordinary JSON Patch returned by `diffTree` has no inverse in its payload; `createReversibleTreePatch` (C2-T-070) supplies a separate inverse list and endpoint fingerprints. JSON Patch has no three-way merge form in this contract. `mergeTree` (C2-T-063) is the three-way operation over trees and does not merge patch operation lists.
 
-**C2-T-045** `applyPatch` refuses with one `CarvePatchError` that carries `path` and `reason`, and applies nothing, in three cases. When `fingerprint` is given and is not the `treeFingerprint` of the tree, `path` is the empty pointer. When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`). When the result is no tree of contract 2.0, `path` points into the result, at the place where `decodeTree` refuses it.
+**C2-T-045** `applyPatch` refuses with one `CarvePatchError` that carries `path` and `reason`, and applies nothing, in three cases. When `fingerprint` is given and is not the `treeFingerprint` of the tree, `path` is the empty pointer. When an operation is no operation of RFC 6902, its `path` or `from` names no member, or a `test` fails, `path` points into the patch, at the field of that operation (`/0/op`, `/0/path`, `/0/value`). When the result is no tree of contract 3.0, `path` points into the result, at the place where `decodeTree` refuses it.
 
 **C2-T-046** A fingerprint is `sha256:` followed by the 64 lower-case hex digits of the SHA-256 of bytes: for `sourceFingerprint` the UTF-8 bytes of the source as given, text encoded and bytes hashed as they are, with no normalization, so the text and the bytes of one source give one fingerprint; for `treeFingerprint` the UTF-8 bytes of `encodeTree` of the tree (C2-A-217).
 
@@ -210,14 +212,14 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 | Field | Value | Present | Clauses |
 |---|---|---|---|
-| `code` | a code of `data/lint-rules.json`, or an engine code in the `import-assessment` channel | always | C2-W-106 |
+| `code` | a code of `data/lint-rules.json`, an engine code in the `import-assessment` channel, or an export-only code in the `render-loss` channel of a Markdown, plain-text or ANSI export | always | C2-T-003, C2-T-084, C2-W-106 |
 | `severity` | `hint`, `warning`, `error` or `info` | always | C2-W-105 |
 | `channel` | `parse`, `render-loss`, `lint` or `import-assessment` | always | C2-W-104 |
 | `message` | text | always | C2-A-173 |
 | `path` | an RFC 6901 pointer into the tree | where the entry is about a node | C2-A-173, C2-W-157 |
 | `range` | an object of `startOffset` and `endOffset`, in UTF-8 bytes | where the entry has a position in source | C2-A-173 |
 | `file` | the id of the included file the range is counted in | where that is not the top-level document | C2-N-063 |
-| `foreignType` | the name of the HTML node, or the construct of an `import-assessment` entry | on an entry of an importer that has one | C2-M-081, C2-W-104 |
+| `foreignType` | the name of the HTML node, `tableRow` for the row of a GFM table, or the construct of an `import-assessment` entry | on an entry of an importer that has one | C2-M-081, C2-T-085, C2-W-104 |
 | `includedBy` | the include chain: a list of objects of `file`, absent for the top-level document, and `range`, one per include node from the top-level document inward to the one that read `file` | on an entry that has `file` | C2-N-063, C2-N-087 |
 | `line` | the LINE of C2-T-019 | on the command line, with `range` | C2-T-019 |
 | `column` | the COLUMN of C2-T-019 | on the command line, with `range` | C2-T-019 |
@@ -385,6 +387,8 @@ This matrix specifies assessment only, not every byte or export loss code (C2-T-
 
 **C2-T-034** `import` applies C2-T-025 to C2-T-029 to the entries of the importer (C2-M-080) and of the writer: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source. Without it, only a `writer-refused` loss, a block group the writer stopped (C2-W-133), fails the file with the category `writer-refused` and writes no source. Every other loss is written on standard error while the file writes its source, so `image-alt-unknown`, an image whose alt text is unknown (C2-W-011), never fails a file alone. Nor does `image-src-unknown`, an image with no `src` (C2-W-011). Nor does the `field-unspellable` entry of the `lang` or `dir` of the document node (C2-M-004), although it is a writer loss of C2-W-134. Nor does any other `field-unspellable` or `structure-unspellable` entry: the source is the nearest form of C2-W-117, and the file ends with status 0. A pipeline that must fail on such a loss passes `--strict-losses`.
 
+**C2-T-085** One loss of the GFM importer is shared, although the importer itself is outside this specification (C2-T-003). A body row of a GFM table that has more cells than its header keeps the cells of the header's columns and drops the rest, as GFM and GitHub do. Cells are counted as GFM splits the row, so a bare `|` in a code span ends a cell and `\|` does not. Each such row gives one entry with the code `import-structure-repaired`, also where the dropped cells are empty. Its `range` is the row in the UTF-8 bytes of the input, from the first to the last character that is no space or tab, without the prefixes of the containers around the table, and its `foreignType` is `tableRow`. The message names the row and the dropped text: ``Table row 2 has more cells than its header; dropped: y` ``. The header is row 1 and the delimiter row is not counted. The dropped text is the source of the dropped cells, each without its outer spaces and tabs, joined with ` | `. With `--strict-losses` the entry fails the file (C2-T-034).
+
 **C2-T-035** An HTML input the importer refuses ends the run with status 2 and the category `import-input-invalid` (C2-M-006). A BBCode input the importer refuses takes the same status and category (C2-T-078). A tree of the importer that fails the reader checks (C2-A-188) is a defect of the importer, and the file ends with status 1 and the category `import-tree-invalid`.
 
 ### `carve merge`
@@ -451,13 +455,13 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 
 | Section | Clauses |
 | --- | ---: |
-| Scope | 4 |
+| Scope | 5 |
 | Library | 33 |
 | Commands | 6 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
-| Command flags | 20 |
+| Command flags | 21 |
 | Exit codes | 4 |
-| **Total** | **83** |
+| **Total** | **85** |
 
-This document holds 83 clauses, none of them an exception. Ids run to C2-T-083.
+This document holds 85 clauses, none of them an exception. Ids run to C2-T-085.

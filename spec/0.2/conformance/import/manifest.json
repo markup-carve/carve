@@ -2219,16 +2219,53 @@
         "gfm/sweep.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "ticket-carve-9004",
+          "ticket-carve-9004-empty",
+          "ticket-carve-9004-quote",
+          "ticket-carve-9004-rows",
+          "ticket-carve-9004-strict"
+        ],
         "php": [
           "test-gfm-114dbf74b5",
           "test-gfm-8dfdff64a8",
           "test-gfm-92d48992b6",
-          "test-gfm-cbb0415f00"
+          "test-gfm-cbb0415f00",
+          "ticket-carve-9004",
+          "ticket-carve-9004-empty",
+          "ticket-carve-9004-quote",
+          "ticket-carve-9004-rows",
+          "ticket-carve-9004-strict"
         ],
-        "rs": []
+        "rs": [
+          "ticket-carve-9004",
+          "ticket-carve-9004-empty",
+          "ticket-carve-9004-quote",
+          "ticket-carve-9004-rows",
+          "ticket-carve-9004-strict"
+        ]
       },
       "causes": [
+        {
+          "id": "gfm-table-excess-cells",
+          "summary": "Cells of a GFM table row beyond its header",
+          "cases": [
+            "ticket-carve-9004",
+            "ticket-carve-9004-empty",
+            "ticket-carve-9004-quote",
+            "ticket-carve-9004-rows",
+            "ticket-carve-9004-strict",
+            "ticket-carve-9004-escaped"
+          ],
+          "tickets": [
+            "markup-carve/carve#9004"
+          ],
+          "fails": {
+            "js": 5,
+            "php": 5,
+            "rs": 5
+          }
+        },
         {
           "id": "gfm-meta-charset-stop",
           "summary": "Input behind a meta element that names an encoding",

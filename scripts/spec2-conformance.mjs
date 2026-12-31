@@ -207,16 +207,19 @@ for (const entry of built['examples.json'].examples) for (const name of badOptio
 // An expected entry names an active code of the catalog, its channel and severity where stated, and a start that
 // lies in the text it is counted in: the file it names, or the input. Lines end at a line feed (C2-A-141).
 const ruleOf = new Map(rules.map(rule => [rule.id, rule]))
+// The export-only codes that a clause names, by export. They stay outside the catalog (C2-W-106), so no other kind of case may expect one.
+const EXPORT_CODES = { markdown: new Map([['markdown-abbreviation-dropped', { channel: 'render-loss', severity: 'warning' }]]) } // C2-T-084
 const textOf = (entry, file) => {
   const source = file === undefined ? entry.input ?? (entry.inputBytes ? Buffer.from(entry.inputBytes.replaceAll(' ', ''), 'hex').toString('utf8') : undefined) : entry.files?.[file]?.text
   return source
 }
+const ruleFor = (entry, code) => ruleOf.get(code) ?? (entry.kind === 'export' ? EXPORT_CODES[entry.to]?.get(code) : undefined)
 function diagnosticProblems(entry) {
   const problems = []
   const listed = entry.expected.diagnostics ?? []
   for (const item of listed) {
     const diagnostic = typeof item === 'string' ? { code: item } : item
-    const rule = ruleOf.get(diagnostic.code)
+    const rule = ruleFor(entry, diagnostic.code)
     if (!rule) { problems.push(`expects ${diagnostic.code}, which data/lint-rules.json does not list`); continue }
     if (['obsolete', 'void'].includes(rule.status)) problems.push(`expects ${diagnostic.code}, which is ${rule.status}`)
     if (diagnostic.messageWhen !== undefined && !rule.messages?.some(message => typeof message === 'object' && message.when === diagnostic.messageWhen)) problems.push(`expects ${diagnostic.code} message condition ${diagnostic.messageWhen}, which the catalog does not list`)
@@ -237,7 +240,7 @@ function diagnosticProblems(entry) {
     }
   }
   for (const code of entry.expected.notReported ?? []) {
-    if (!ruleOf.has(code)) problems.push(`notReported names ${code}, which data/lint-rules.json does not list`)
+    if (!ruleFor(entry, code)) problems.push(`notReported names ${code}, which data/lint-rules.json does not list`)
     if (listed.some(item => (typeof item === 'string' ? item : item.code) === code)) problems.push(`both expects and excludes ${code}`)
   }
   if (entry.expected.diagnosticsComplete !== undefined && !entry.expected.diagnostics) problems.push('states diagnosticsComplete without diagnostics')
