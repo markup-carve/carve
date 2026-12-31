@@ -58,7 +58,7 @@ On narrow screens these tools sit in the **More** menu.
 
 ## Engines
 
-The in-page engines are Carve 0.2 JavaScript and Rust (WASM). The engine label below the preview shows the selected engine and render time. The HTML preview and Format action use the selected engine. Tree JSON, lint, import, export, and upgrade use the pinned JavaScript engine. Neither preview enables host extensions, so extension syntax uses its standard fallback. The page itself then draws Mermaid diagrams and charts, and puts a play button on `::youtube[ID]`. The video loads from `youtube-nocookie.com` only after you click. The PHP sandbox link opens an external page.
+The in-page engines are Carve 0.2 JavaScript and Rust (WASM). The engine label below the preview shows the selected engine and render time. The HTML preview and Format action use the selected engine. Tree JSON, lint, import, export, and upgrade use the pinned JavaScript engine. Both previews turn on one extension, [charts from tables](./diagrams#charts-from-tables): `chart=bar`, `line` or `pie` on a table draws a chart above it. Other extension syntax uses its standard fallback. The page itself then draws Mermaid diagrams and `chart` fences, and puts a play button on `::youtube[ID]`. The video loads from `youtube-nocookie.com` only after you click. The PHP sandbox link opens an external page.
 
 ## Visual editor
 

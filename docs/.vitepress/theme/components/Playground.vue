@@ -14,6 +14,8 @@ import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { createDraftStore } from '../../playground-draft.js'
 import { render, parse, format, encodeTree, VERSION } from '../../engine.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { JS_EXTENSIONS, WASM_EXTENSIONS } from '../../playground-render-options.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { countFixable, fixEvery, fixOne, lintFindings, type Finding } from '../editor/lint-findings'
 import { isDiffPre } from '../../diff-fences.js'
@@ -524,8 +526,8 @@ const rendered = computed<{ html: string; ms: number | null }>(() => {
   try {
     const started = performance.now()
     const html = engine.value === 'rust'
-      ? wasmRender!(previewSource.value ?? source.value, options.value)
-      : render(previewSource.value ?? source.value, options.value)
+      ? wasmRender!(previewSource.value ?? source.value, { ...options.value, ...WASM_EXTENSIONS })
+      : render(previewSource.value ?? source.value, { ...options.value, ...JS_EXTENSIONS })
     const ms = performance.now() - started
     return { html, ms }
   } catch (error) {
@@ -727,9 +729,9 @@ async function renderMermaid(): Promise<void> {
 }
 
 // --- Chart (FencedRender `chart` json preset): render via Chart.js. ---
-// The chart() preset emits a `div.chart` wrapping a
+// The table chart extension emits a `div.chart` wrapping a
 // `script[type=application/json]` config. Read that config, swap in a
-// <canvas>, and draw it. Without the extension, as in this playground, the fence
+// <canvas>, and draw it. The fence extension is off in this playground, so a fence
 // is a plain code block, which stays where its config cannot be drawn.
 let chartSeq = 0
 let drawnCharts: Chart[] = []

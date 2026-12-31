@@ -58,6 +58,17 @@ export const SNIPPETS = [
     ],
   },
   {
+    id: 'chart',
+    label: 'Chart from a table',
+    source: [
+      '{#sales chart=bar}',
+      '|= Quarter |= North |= South |',
+      '| Q1 | 120 | 98 |',
+      '| Q2 | 135 | 104 |',
+      '^ Sales by region',
+    ],
+  },
+  {
     id: 'footnotes',
     label: 'Footnotes',
     source: [
