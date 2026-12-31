@@ -1966,3 +1966,11 @@ Measured on the engine `main` heads carve-js `b4e680af`, carve-php `02449954` an
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9594, CC-9595 | [#8985](https://github.com/markup-carve/carve/issues/8985) | pass | pass | pass |
+
+## Engine gaps for a colon run in a comment block
+
+Measured on the engine `main` heads carve-js `860f929b`, carve-php `4babfbc9` and carve-rs `40daa1fa`. carve-rs does not report `colon-fence-length-mismatch` for the anonymous div in CC-9596.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9596 | [carve-php#8037](https://github.com/markup-carve/carve-php/issues/8037), [carve-rs#6263](https://github.com/markup-carve/carve-rs/issues/6263#issuecomment-8213886177) | pass | pass | differs |
