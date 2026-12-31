@@ -180,7 +180,7 @@ carve import --from html --strict-losses --allow-loss import-whitespace-normaliz
 | `--strict-losses` | `strictLosses` |
 | `--allow-loss CODE` | `allowLosses`, repeatable |
 | `--max-render-losses N` | `maxLosses` |
-| `--report-losses PATH` | writes the record as a JSON report |
+| `--report-losses PATH` | writes the record as a JSON report; the path must not be that of an input or of `--output` |
 | `--output PATH`, `-o PATH` | writes the source to a file |
 
 `alignmentClasses`, `labels`, `maxNodes` and `maxDepth` have no flags; use the library call to map alignment to classes, when the HTML was rendered with a custom label map or when the caller needs an input budget.

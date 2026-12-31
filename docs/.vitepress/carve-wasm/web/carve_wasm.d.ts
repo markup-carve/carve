@@ -5,9 +5,18 @@
 export type HostRenderer =
 | ((node: any) => string)
 | { interactive?: (node: any) => string; static?: (node: any) => string; version?: string };
+/** `mode` for `carve.tabs` and `carve.codeGroup`, the others for `carve.smartQuotes`. */
+export interface StandardRendererOptions {
+    mode?: string;
+    locale?: string;
+    openDoubleQuote?: string;
+    closeDoubleQuote?: string;
+    openSingleQuote?: string;
+    closeSingleQuote?: string;
+}
 export interface HostRenderOptions {
     [option: string]: unknown;
-    renderers?: Record<string, "standard" | { standard: { mode?: string } } | HostRenderer>;
+    renderers?: Record<string, "standard" | { standard: StandardRendererOptions } | HostRenderer>;
     transforms?: Array<(tree: any) => any>;
 }
 export interface HostRenderResult {
@@ -249,16 +258,16 @@ export interface InitOutput {
     readonly version: () => [number, number];
     readonly write: (a: any, b: number, c: number, d: number) => [number, number, number, number];
     readonly writeWithDiagnostics: (a: any, b: number, c: number, d: number) => [number, number, number];
+    readonly fromProseMirror: (a: any, b: number) => [number, number, number];
+    readonly fromProseMirrorWithReport: (a: any, b: number) => [number, number, number];
+    readonly proseMirrorToCarve: (a: any, b: number) => [number, number, number, number];
+    readonly toProseMirror: (a: any, b: number) => [number, number, number];
     readonly __wbg_parsersession_free: (a: number, b: number) => void;
     readonly parseSnapshot: (a: number, b: number) => [number, number, number, number];
     readonly parsersession_edit: (a: number, b: number, c: number) => [number, number, number, number];
     readonly parsersession_new: (a: number, b: number) => [number, number, number];
     readonly parsersession_snapshot: (a: number) => [number, number, number, number];
     readonly reparse: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly fromProseMirror: (a: any, b: number) => [number, number, number];
-    readonly fromProseMirrorWithReport: (a: any, b: number) => [number, number, number];
-    readonly proseMirrorToCarve: (a: any, b: number) => [number, number, number, number];
-    readonly toProseMirror: (a: any, b: number) => [number, number, number];
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_exn_store: (a: number) => void;

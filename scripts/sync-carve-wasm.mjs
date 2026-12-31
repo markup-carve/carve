@@ -50,7 +50,7 @@ if (!existsSync(wasmRoot)) {
   process.exit(1)
 }
 
-// RUSTFLAGS remaps the build host's source prefixes out of the artifact. Rust
+// The compiler flags remap the build host's source prefixes out of the artifact. Rust
 // embeds panic locations as absolute paths, so a release build writes the
 // developer's cargo home into the committed .wasm. The published carve-lang
 // crate and its dependencies live under CARGO_HOME, so remapping it covers
@@ -62,13 +62,16 @@ const remap = [
   `--remap-path-prefix=${wasmRoot}=/carve-wasm`,
 ].join(' ')
 
+const { RUSTFLAGS = '', ...env } = process.env
 console.log(`Building carve-wasm at ${wasmRoot}...`)
 execSync('npm run build', {
   cwd: wasmRoot,
   stdio: 'inherit',
+  // Cargo adds this variable to the flags in carve-wasm's .cargo/config.toml, which set
+  // the stack size. RUSTFLAGS would replace them.
   env: {
-    ...process.env,
-    RUSTFLAGS: `${process.env.RUSTFLAGS ?? ''} ${remap}`.trim(),
+    ...env,
+    CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS: `${RUSTFLAGS} ${remap}`.trim(),
   },
 })
 

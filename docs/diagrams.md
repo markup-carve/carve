@@ -194,7 +194,7 @@ const html = render(source, {
 
 The Rendered tabs on this page draw their diagrams with Mermaid and Chart.js in your browser. To try your own:
 
-- [Playground](./playground): paste a `mermaid` or `chart` fence and the browser draws it.
+- [Playground](./playground): paste a `mermaid` or `chart` fence, or load the example *Chart from a table*, and the browser draws it.
 - [carve-pdf `03-math-diagrams.pdf`](https://github.com/markup-carve/carve-pdf/blob/main/examples/03-math-diagrams.pdf): a PDF built from [`03-math-diagrams.crv`](https://github.com/markup-carve/carve-pdf/blob/main/examples/03-math-diagrams.crv), with Mermaid flowcharts, KaTeX math and a Chart.js chart drawn at print time. Both files use Carve 0.2.
 
 ## When a diagram cannot be drawn

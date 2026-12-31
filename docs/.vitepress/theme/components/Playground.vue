@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount, nextTick, defineAsyncComponent } from 'vue'
 import type { Chart, ChartConfiguration } from 'chart.js'
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { diffCodeTransformer } from '../../diff-transformer.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { PLAYGROUND_CODE_LANGUAGES, playgroundDataGrammars } from '../../playground-code-languages.js'
@@ -14,6 +14,8 @@ import { encodeShare, decodeShare, isShareFragment } from '../../share-link.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { createDraftStore } from '../../playground-draft.js'
 import { render, parse, format, encodeTree, VERSION } from '../../engine.js'
+// @ts-expect-error - local ESM helper without TS resolution context
+import { JS_EXTENSIONS, WASM_EXTENSIONS } from '../../playground-render-options.js'
 import { WASM_VERSION } from '../../carve-wasm/version.js'
 import { countFixable, fixEvery, fixOne, lintFindings, type Finding } from '../editor/lint-findings'
 import { isDiffPre } from '../../diff-fences.js'
@@ -524,8 +526,8 @@ const rendered = computed<{ html: string; ms: number | null }>(() => {
   try {
     const started = performance.now()
     const html = engine.value === 'rust'
-      ? wasmRender!(previewSource.value ?? source.value, options.value)
-      : render(previewSource.value ?? source.value, options.value)
+      ? wasmRender!(previewSource.value ?? source.value, { ...options.value, ...WASM_EXTENSIONS })
+      : render(previewSource.value ?? source.value, { ...options.value, ...JS_EXTENSIONS })
     const ms = performance.now() - started
     return { html, ms }
   } catch (error) {
@@ -727,20 +729,70 @@ async function renderMermaid(): Promise<void> {
 }
 
 // --- Chart (FencedRender `chart` json preset): render via Chart.js. ---
-// The chart() preset emits a `div.chart` wrapping a
+// The table chart extension emits a `div.chart` wrapping a
 // `script[type=application/json]` config. Read that config, swap in a
-// <canvas>, and draw it. Without the extension, as in this playground, the fence
+// <canvas>, and draw it. The fence extension is off in this playground, so a fence
 // is a plain code block, which stays where its config cannot be drawn.
 let chartSeq = 0
-let drawnCharts: Chart[] = []
+let drawnCharts: { chart: Chart; config: ChartConfiguration }[] = []
 // Chart.js keeps every chart until it is destroyed, also after the preview dropped its canvas.
 function destroyCharts(gone: (chart: Chart) => boolean): void {
-  drawnCharts = drawnCharts.filter((chart) => {
+  drawnCharts = drawnCharts.filter(({ chart }) => {
     if (!gone(chart)) return true
     chart.destroy()
     return false
   })
 }
+// Chart.js accepts `false` for these three, which its types leave out.
+type Options = NonNullable<ChartConfiguration['options']>
+type Plugins = NonNullable<Options['plugins']>
+type JsonPlugins = Omit<Plugins, 'title' | 'subtitle'> & { title?: Plugins['title'] | false; subtitle?: Plugins['subtitle'] | false }
+type JsonOptions = Omit<Options, 'plugins'> & { plugins?: JsonPlugins | false }
+// Chart.js draws text and grid in fixed grays, which fade on the dark theme. It copies the
+// defaults into a chart that it builds or updates, so they change only for that call: the
+// docs pages share them. Not borderColor, which would turn off the automatic series colors.
+function withThemeColors(ChartJs: typeof Chart, config: ChartConfiguration, apply: (options: ChartConfiguration['options']) => void): void {
+  const { defaults } = ChartJs
+  const before = { color: defaults.color, grid: defaults.scale.grid.color }
+  const style = getComputedStyle(document.documentElement)
+  const color = style.getPropertyValue('--vp-c-text-2').trim()
+  const grid = style.getPropertyValue('--vp-c-divider').trim()
+  const options: JsonOptions = { color, ...structuredClone(config.options as JsonOptions | undefined) }
+  // Chart.js reads these two colors only when it draws, after this call. `false` turns a plugin off.
+  if (options.plugins !== false) {
+    const { title, subtitle } = options.plugins ?? {}
+    options.plugins = {
+      ...options.plugins,
+      title: title === false ? title : { color, ...title },
+      subtitle: subtitle === false ? subtitle : { color, ...subtitle },
+    }
+  }
+  try {
+    defaults.color = color
+    defaults.scale.grid.color = grid
+    apply(options as Options)
+  } finally {
+    defaults.color = before.color
+    defaults.scale.grid.color = before.grid
+  }
+}
+function drawChart(ChartJs: typeof Chart, canvas: HTMLCanvasElement, config: ChartConfiguration): void {
+  withThemeColors(ChartJs, config, (options) => {
+    drawnCharts.push({ chart: new ChartJs(canvas, { ...config, options }), config })
+  })
+}
+const { isDark } = useData()
+watch(isDark, async () => {
+  if (!drawnCharts.length) return
+  const { default: ChartJs } = await import('chart.js/auto')
+  // Updated, not drawn anew, so a series hidden through the legend stays hidden.
+  for (const { chart, config } of drawnCharts) {
+    withThemeColors(ChartJs, config, (options) => {
+      chart.options = options!
+      chart.update('none')
+    })
+  }
+}, { flush: 'post' })
 function newCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
   canvas.id = `carve-chart-${chartSeq++}`
@@ -756,7 +808,7 @@ async function renderCharts(): Promise<void> {
   const { default: ChartJs } = await import('chart.js/auto')
   const draw = (canvas: HTMLCanvasElement, config: ChartConfiguration): boolean => {
     try {
-      drawnCharts.push(new ChartJs(canvas, config))
+      drawChart(ChartJs, canvas, config)
       return true
     } catch {
       ChartJs.getChart(canvas)?.destroy()
@@ -765,7 +817,7 @@ async function renderCharts(): Promise<void> {
   }
   for (const el of Array.from(blocks)) {
     if (el.dataset.chartDone || !el.isConnected) continue
-    const script = el.querySelector('script[type="application/json"]')
+    const script = el.querySelector(':scope > script[type="application/json"]')
     if (!script) continue
     let config: ChartConfiguration
     try {

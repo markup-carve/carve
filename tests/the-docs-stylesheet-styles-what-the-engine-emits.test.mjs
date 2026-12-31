@@ -36,7 +36,8 @@ const VP_VARS = `:root {
 }
 img { display: block; }
 h1, h2, h3, h4, h5, h6 { font-size: 16px; font-weight: 400; }
-ul, ol { list-style: none; padding: 0; }`
+ul, ol { list-style: none; padding: 0; }
+.vp-doc li + li { margin-top: 8px; }`
 
 /** Render Carve through the docs site's own extension set. */
 const render = (src) => carveToHtml(src, { extensions: carveExtensions(), renderers: carveRenderers() })
@@ -196,4 +197,13 @@ test('headings and lists survive the VitePress reset', () => {
   assert.equal(win.getComputedStyle(unordered).listStyle, 'disc')
   assert.equal(win.getComputedStyle(ordered).listStyle, 'decimal')
   assert.equal(win.getComputedStyle(unordered).paddingInlineStart, '1.25rem')
+})
+
+test('a tree keeps its connector unbroken under the VitePress item spacing', () => {
+  const window = mount(render('::: tree\n- a\n  - b\n  - c\n:::\n\n- d\n- e\n'))
+  const { document } = window
+  document.body.className = 'vp-doc'
+  const top = (selector) => window.getComputedStyle(document.querySelector(selector)).marginTop
+  assert.equal(top('.tree li li + li'), '0px')
+  assert.equal(top('.tree ~ ul > li + li'), '8px')
 })

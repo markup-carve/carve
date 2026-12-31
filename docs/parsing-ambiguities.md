@@ -243,7 +243,7 @@ The HTML spec.
 
 A line that starts with a star and no space is strong text, not a list item. An opener without a closer never becomes strong text, and lint reports it:
 
-<!-- carve-sample {"lint":"shows unclosed-inline-emphasis"} -->
+<!-- carve-sample {"lint":"shows unclosed-inline-emphasis","fmtSkip":"fmt escapes the mark that the rule reports"} -->
 ::: compare
 ```crv
 *This whole line is strong*

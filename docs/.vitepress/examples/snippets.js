@@ -58,6 +58,17 @@ export const SNIPPETS = [
     ],
   },
   {
+    id: 'chart',
+    label: 'Chart from a table',
+    source: [
+      '{#sales chart=bar}',
+      '|= Quarter |= North |= South |',
+      '| Q1 | 120 | 98 |',
+      '| Q2 | 135 | 104 |',
+      '^ Sales by region',
+    ],
+  },
+  {
     id: 'footnotes',
     label: 'Footnotes',
     source: [
@@ -120,6 +131,27 @@ export const SNIPPETS = [
       ': A markup language for documents and the web.',
       ':: 0.2',
       ': The version this playground renders.',
+    ],
+  },
+  {
+    id: 'trees',
+    label: 'Trees',
+    source: [
+      '::: tree "Markup languages"',
+      '- *Markdown family*',
+      '  - CommonMark',
+      '  - GitHub Flavored Markdown',
+      '- *Djot family*',
+      '  - [Djot](https://djot.net)',
+      '  - [Carve](https://markup-carve.github.io/carve/), files end in `.crv`',
+      ':::',
+      '',
+      '{data-guides=dotted}',
+      '::: tree',
+      '- docs/',
+      '  - index.crv',
+      '- README.md',
+      ':::',
     ],
   },
   {
