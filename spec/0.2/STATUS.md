@@ -2015,6 +2015,9 @@ The ruling on [#8932](https://github.com/markup-carve/carve/issues/8932) reports
 |---|---|---|---|---|
 | CC-9615 to CC-9618, CC-9620, CC-9621 | [#8932](https://github.com/markup-carve/carve/issues/8932) | differs | differs | differs |
 | CC-9619 | [#8932](https://github.com/markup-carve/carve/issues/8932) | pass | pass | pass |
+| CC-9640 | [#8932](https://github.com/markup-carve/carve/issues/8932) | pass | pass | pass |
+
+CC-9640 is a typed block below a blank line that is the first block of the file, so it is the leading frontmatter (C2-A-049). It was measured on carve-js `dedf99cc`, carve-php `32b0ecaa` and carve-rs `aa58497e`.
 
 ## Engine gaps for the extension list of a supplied document
 
