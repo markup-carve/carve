@@ -137,7 +137,7 @@ Two branches that add cases for the same clause conflict, and two branches that 
 }
 ```
 
-The check fails a code that `data/lint-rules.json` does not list or lists as obsolete or void, a `channel` or `severity` that differs from the catalog, a position outside the text it is counted in, and a code that is both expected and excluded.
+The check fails a code that `data/lint-rules.json` does not list or lists as obsolete or void (an `export` case may also expect the export-only code of its export that a clause names, as C2-T-084 names `markdown-abbreviation-dropped`), a `channel` or `severity` that differs from the catalog, a position outside the text it is counted in, and a code that is both expected and excluded.
 
 ### Layout and writing
 

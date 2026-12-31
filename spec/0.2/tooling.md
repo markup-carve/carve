@@ -10,7 +10,9 @@ This document defines what every engine offers a caller: the library calls and t
 
 **C2-T-002** The program is `carve`.
 
-**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+**C2-T-003** Outside this specification are the Markdown, GFM and Djot importers of the reference engine (`--from markdown`, `gfm` and `djot`), its `upgrade` command, which is part of the JavaScript engine only and is described in `UPGRADING.md` ("Running the rewrite tool"), its `diff` command, which the calls of C2-T-043 to C2-T-046 serve on the command line, the directory import of its `import` command (C2-M-100), and its scanner and event helpers. BBCode import is shared under C2-T-076 to C2-T-079. Every engine also offers Markdown, plain-text and ANSI export renderers through its library API and `carve render --to markdown`, `--to plain` and `--to ansi`. Their output, options and export-only loss codes are engine behavior outside this specification, except the option `headingShift`, which the Markdown export reads and the plain-text and ANSI exports refuse (C2-H-209), the labels of their notes (C2-N-098), the abbreviation definitions of the Markdown export (C2-T-084), and the narrow table preservation assessment of C2-T-074 to C2-T-075; those codes are outside `data/lint-rules.json` (C2-W-106). An engine may offer further commands, flag values and calls; none of them takes a name of `data/cli.json` with another meaning. The further flags an engine offers on the commands of this specification are the rows of `engine_flags` in `data/cli.json` that name it, listed under "Engine flags" below; an engine offers no other flag there. The Rust engine keeps its 0.1 flag `--quote-locale LOCALE` on `render`, which registers `carve.smartQuotes` with that `locale` (C2-X-075).
+
+**C2-T-084** The Markdown export writes no abbreviation definition: Markdown has none, so its line would show as text. A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion. Leaving out a used definition is no loss. A definition that is not used is left out too, and the export adds one entry for it to its record, with the export-only code `markdown-abbreviation-dropped`, the severity `warning`, the channel `render-loss` and the range of the definition, so `strictLosses` fails on it. That holds for a definition no text uses, for a repeated definition whose expansion another one replaces, and for one whose uses all stand past the budget of C2-I-098. The blocks around a definition are written as if it were not there. The plain-text and ANSI exports are engine behavior here (C2-T-003).
 
 **C2-T-004** `data/cli.json` holds the commands, flags, failure categories, calls and entry fields of this document. A row is normative together with the clauses it cites; where a row and its clause disagree, the clause wins. The texts `help` and `help_for` of a row are informative: they are the words that `--help` prints.
 
@@ -451,13 +453,13 @@ The 0.1 commands, flags and reports that this document does not carry over are l
 
 | Section | Clauses |
 | --- | ---: |
-| Scope | 4 |
+| Scope | 5 |
 | Library | 33 |
 | Commands | 6 |
 | Input and output | 9 |
 | Diagnostics and reports | 7 |
 | Command flags | 20 |
 | Exit codes | 4 |
-| **Total** | **83** |
+| **Total** | **84** |
 
-This document holds 83 clauses, none of them an exception. Ids run to C2-T-083.
+This document holds 84 clauses, none of them an exception. Ids run to C2-T-084.

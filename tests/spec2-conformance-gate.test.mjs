@@ -49,6 +49,19 @@ test('the gate refuses impossible expected trees and forbidden URL placeholders'
   assert.ok(failures.some(line => /^clause case CC-2482: a reader refuses the expected result at .*\(C2-A-2(07|14)\)$/.test(line)), failures.join('\n'))
 })
 
+test('an export-only code stands in a case of its export alone, with its severity', () => {
+  const code = 'markdown-abbreviation-dropped'
+  const { failures } = runGate([
+    ['CC-9611', 'C2-T-084.json', entry => { entry.expected.diagnostics[0].severity = 'hint' }],
+    ['CC-9613', 'C2-T-084.json', entry => { entry.to = 'plain' }],
+    ['CC-9614', 'C2-T-084.json', entry => { entry.expected.diagnostics[0].code = 'markdown-unknown-dropped' }],
+    ['CC-2710', 'C2-H-201.json', entry => { entry.expected.diagnostics.push(code) }],
+  ])
+  assert.equal(failures.filter(line => line.includes('markdown-')).length, 4, failures.join('\n'))
+  assert.ok(failures.some(line => line.startsWith(`clause case CC-9611: gives ${code} the severity hint`)), failures.join('\n'))
+  for (const id of ['CC-9613', 'CC-9614', 'CC-2710']) assert.ok(failures.some(line => line.startsWith(`clause case ${id}: expects markdown-`)), id)
+})
+
 test('the gate accepts a label of a qualified extension name', () => {
   const { status, stderr, failures } = runGate([
     ['CC-310', `${social.clauses[0]}.json`, entry => { entry.options.labels = { 'carve.spoilerBlock': 'Show' } }],

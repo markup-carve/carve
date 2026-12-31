@@ -6,6 +6,8 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 30 December 2026, maintainer, [carve#9001](https://github.com/markup-carve/carve/issues/9001).** A report path that leads to the file of an input, of `--output` or of the other report flag ends the run with the category `usage` before any input is read (C2-T-015, C2-T-053, CC-9597 to CC-9609). Links are resolved, also those whose target does not exist yet. Devices and pipes are not compared by file, and neither is a report path or an `--output` path that names an open stream. `--output` may still name an input. The cases cannot hold links, so the engines test links themselves. A report path that names an included file is not decided.
 
+**Ruling of 27 December 2026, maintainer, [carve#8934](https://github.com/markup-carve/carve/issues/8934).** The Markdown export leaves out every abbreviation definition (C2-T-084, CC-9610 to CC-9614). One that an `<abbr>` carries is no loss, and one that is not used is reported. Markdown that is read back into Carve no longer holds the definition.
+
 **Ruling of 27 December 2026, maintainer, [carve#8915](https://github.com/markup-carve/carve/issues/8915).** An optional standard extension, `carve.tableChart`, draws a chart from a pipe table with the attribute `chart` (C2-X-091). It is off by default and needs no new syntax. A table that it cannot draw stays a table and gets a report, and no value is guessed.
 
 **Ruling of 27 December 2026, maintainer, [carve#8904](https://github.com/markup-carve/carve/issues/8904).** A run that stops with status 2 does not write its partial product over an input that it did not convert (C2-T-053, CC-9460 to CC-9464). The same holds for an input that is refused with status 1, such as one with a loss under `--strict-losses`. Any other output still gets the products of the files that have one.
@@ -1983,3 +1985,11 @@ Measured on the engine `main` heads carve-js `860f929b`, carve-php `4babfbc9` an
 |---|---|---|---|---|
 | EXT-207 to EXT-210 | [#8925](https://github.com/markup-carve/carve/issues/8925) | differs | differs | differs |
 | EXT-211 | [#8925](https://github.com/markup-carve/carve/issues/8925) | pass | pass | pass |
+
+## Engine gaps for abbreviation definitions in the Markdown export
+
+The ruling on [#8934](https://github.com/markup-carve/carve/issues/8934) leaves the definitions out of the Markdown export (C2-T-084). Measured on the engine `main` heads carve-js `b4a577c8`, carve-php `f9cad27c` and carve-rs `ae09208a`. All three write each definition as a line of text and report nothing.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9610 to CC-9614 | [#8934](https://github.com/markup-carve/carve/issues/8934) | differs | differs | differs |

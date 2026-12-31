@@ -1,0 +1,126 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9610",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: The Markdown export writes no abbreviation definition C2-T-084: Leaving out a used definition is no loss.",
+   "summary": "the Markdown export leaves out a used abbreviation definition (carve#8934)",
+   "kind": "export",
+   "input": "*[CPU]: central processing unit\n\nCPU\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"central processing unit\">CPU</abbr>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9611",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: A definition that is not used is left out too",
+   "summary": "the Markdown export leaves out an abbreviation definition that nothing uses (carve#8934)",
+   "kind": "export",
+   "input": "*[CPU]: central processing unit\n\nx\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "x\n",
+    "diagnostics": [
+     {
+      "code": "markdown-abbreviation-dropped",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 32,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9612",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: The blocks around a definition are written as if it were not there.",
+   "summary": "an abbreviation definition between two paragraphs leaves one blank line (carve#8934)",
+   "kind": "export",
+   "input": "CPU\n\n*[CPU]: central processing unit\n\nx\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"central processing unit\">CPU</abbr>\n\nx\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9613",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: for a repeated definition whose expansion another one replaces",
+   "summary": "a repeated abbreviation definition whose text no use carries is a loss in Markdown (carve#8934)",
+   "kind": "export",
+   "input": "*[A]: x\n*[A]: y\n\nA\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"x\">A</abbr>\n",
+    "diagnostics": [
+     {
+      "code": "markdown-abbreviation-dropped",
+      "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 8,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9614",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion.",
+   "summary": "an abbreviation span with the same text is no use of the definition in Markdown (carve#8934)",
+   "kind": "export",
+   "input": "*[A]: x\n\n[B]{abbr=x}\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"x\">B</abbr>\n",
+    "diagnostics": [
+     {
+      "code": "markdown-abbreviation-dropped",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 8,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
