@@ -245,7 +245,7 @@ b
 
 **C2-M-021** A run of spaces inside a line is kept: a Carve paragraph holds it, and the renderer writes it back as it stands.
 
-**C2-M-022** The text of `<pre>` is read verbatim, with no rule of this section, and so is the value of a code span, a math node and a raw node. Only the line edges of a math value are not: C2-M-117 removes their spaces and tabs.
+**C2-M-022** The text of `<pre>` is read verbatim, with no rule of this section, and so is the value of a code span, a math node and a raw node. Only the line edges of a math value are not: C2-M-117 removes their spaces and tabs. A `<br>` in the text of `<pre>` is one line feed (C2-M-030). A `<br>` in a code span is one space, because a code span has no line of its own.
 
 **C2-M-117** In the value of a `math` node, spaces and tabs directly before or after a line feed are removed. A space behind an odd run of backslashes directly before a line feed stays: a parse keeps it (C2-I-002). A line after the first of a math span is a line of its paragraph, and a parse keeps no other space or tab at either edge of such a line (C2-I-002, C2-W-016, C2-W-151), so no source spells them. The removal changes no line of the formula and is reported with `import-whitespace-normalized`.
 
@@ -425,7 +425,7 @@ no heading
 
 **C2-M-029** `<blockquote>` is a `block_quote`. `<hr>` is a `thematic_break`. A `<div>` is a `div`, unless C2-M-024 or the table "Conventions" makes it something else. All three take their attributes.
 
-**C2-M-030** `<pre>` is a `code_block`. Its value is the text of its `<code>` child when it holds one, and otherwise its own text, in both cases with the markup inside dropped. A value that is not empty and does not end with a line feed gets one (C2-A-045). The first class of `<code>` that starts with `language-` gives `syntax`, the rest of the class. Any other attribute of `<code>` is dropped and reported with `import-attribute-dropped`. The `title` of `<pre>` is the title (C2-H-048), and the other attributes of `<pre>` are the block's attributes.
+**C2-M-030** `<pre>` is a `code_block`. Its value is the text of its `<code>` child when it holds one, and otherwise its own text. In both cases each `<br>` in it, at any depth, is one line feed, and the other markup inside is dropped. A line feed directly before or after a `<br>` stays, since a browser shows a line for each of the two: between two lines of text, a `<br>` and a line feed leave one empty line. The code block shows the same lines, so a `<br>` is not reported. A value that is not empty and does not end with a line feed gets one (C2-A-045). So a `<br>` at the very end ends the last line and adds no empty one, as C2-M-019 has it for a paragraph. The first class of `<code>` that starts with `language-` gives `syntax`, the rest of the class. Any other attribute of `<code>` is dropped and reported with `import-attribute-dropped`. The `title` of `<pre>` is the title (C2-H-048), and the other attributes of `<pre>` are the block's attributes.
 
 Example 9 (verified)
 
@@ -1224,9 +1224,9 @@ Example 52 (unverified)
 
 **C2-M-044** The inline elements with a Carve counterpart map as `elements` gives: `<em>` and `<i>` to `emphasis`, `<strong>` and `<b>` to `strong`, `<s>` and `<strike>` to `strike`, `<del>` to `delete`, `<ins>` to `insert`, `<mark>` to `highlight`, `<u>` to `underline`, `<sub>` to `subscript`, `<sup>` to `superscript`, and `<span>` to `span`. Each takes its attributes. The revision keys of C2-H-210 read back: `data-author` on `<ins>` and `<del>` is the key `author`, and `data-author` and `data-datetime` on an editorial comment span (C2-M-035) are `author` and `datetime`. `datetime` and `cite` on `<ins>` and `<del>` are kept as written.
 
-**C2-M-045** `<code>` is a `code` node whose value is its text, with the markup inside dropped.
+**C2-M-045** `<code>` is a `code` node whose value is its text, with each `<br>` in it as one space (C2-M-022) and the other markup inside dropped.
 
-**C2-M-046** `<br>` is a `hard_break`. `<wbr>` is dropped and reported with `import-element-dropped`: it marks a place where a line may break and renders nothing.
+**C2-M-046** `<br>` is a `hard_break`. That holds in inline content only: in `<pre>` a `<br>` is a line feed (C2-M-030), and in a code span it is a space (C2-M-022). `<wbr>` is dropped and reported with `import-element-dropped`: it marks a place where a line may break and renders nothing.
 
 **C2-M-047** `<kbd>` is a `span` with the key `kbd` and an empty value, and `<time>` a span with the key `time` and the value of `datetime`, or an empty value when it has none (C2-H-075). `<abbr>` is an `abbreviation` when an abbreviation template (C2-H-187) defines its text with its `title` as the expansion and it holds no element; otherwise it is a span with the key `abbr` and the value of `title`, or an empty value when it has none. An authored attribute of the span's element with the name of that key, as `abbr` on `<abbr>`, is the key in upper case, `ABBR`, `KBD` or `TIME`, with its value, at its place among the other keys and not reported: a span keeps that spelling apart from the key the element gives (C2-A-035), and a render writes it as an attribute that reads back the same way (C2-H-075).
 

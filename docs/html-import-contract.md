@@ -261,7 +261,7 @@ Whitespace here means the HTML Standard's ASCII whitespace: space, tab, line fee
 - In inline content, spaces and tabs around a line feed are removed, and a run of line feeds with only spaces and tabs between them is one soft break. A line feed directly before a `<br>` is removed.
 - At the start and end of a block's inline content, whitespace and a soft break are removed. A `<br>` at the end of a block is removed too: it renders no line.
 - A run of spaces inside a line is kept. A Carve paragraph holds it and the renderer writes it back.
-- The text of `<pre>`, and the value of a code span, a math node and a raw node, are read verbatim.
+- The text of `<pre>`, and the value of a code span, a math node and a raw node, are read verbatim. A `<br>` is one line feed in `<pre>` and one space in a code span.
 
 Each trim is reported with `import-whitespace-normalized` at severity `hint`, since no visible text changes.
 
@@ -572,7 +572,9 @@ Changed in 0.2: 0.1 wrote an empty `<dd>` as `: {empty}`. 0.2 writes an empty li
 
 ## Code blocks
 
-`<pre>` is a code block. Its value is the text of its `<code>` child when it has one, otherwise its own text, with any markup inside dropped. A value that is not empty and does not end with a line feed gets one. The `title` of `<pre>` is the block's title, and the other attributes of `<pre>` stay on the block.
+`<pre>` is a code block. Its value is the text of its `<code>` child when it has one, otherwise its own text. Each `<br>` inside is one line feed, and any other markup inside is dropped. A value that is not empty and does not end with a line feed gets one. The `title` of `<pre>` is the block's title, and the other attributes of `<pre>` stay on the block.
+
+Many pages and editors break the lines of a code block with `<br>`. `<pre>a<br>b</pre>` is a code block with the lines `a` and `b`, and nothing is reported. A `<br>` at the very end adds no empty line. A `<br>` next to a line feed gives two line breaks, as in a browser. The engines up to 0.2.5 still drop the `<br>` and join the lines.
 
 ### The last newline of a code block is its terminator
 
@@ -1118,7 +1120,7 @@ H{,2,}O, x{^2^}, {=m=}, {-d-}, {+i+}, {_u_}, {~s~}, a{*b*}c, `ab`
 
 Reported: nothing.
 
-`<code>` is a code span whose value is its text, with any markup inside dropped and nothing reported. A `<del>` followed by an `<ins>` stays two nodes; the importer does not merge them into a substitution.
+`<code>` is a code span whose value is its text. A `<br>` inside is one space, since a code span has no line of its own; any other markup inside is dropped and nothing is reported for it. A `<del>` followed by an `<ins>` stays two nodes; the importer does not merge them into a substitution.
 
 ### Semantic elements
 
