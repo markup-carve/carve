@@ -551,6 +551,14 @@ fails on it. The cost: Markdown that is read back into Carve no longer has the
 definition, so a later use of the word that is added to the Markdown file gets
 no expansion. The engines up to 0.2.5 still write the definition line.
 
+Markdown tools read metadata only at the top of a file. The export keeps the
+frontmatter of the document there and leaves out every later
+[metadata block](./metadata-blocks) (C2-T-086 of the specification). A later
+block never moves to the top, because it describes a part of the document. Each
+block left out is reported as `markdown-metadata-dropped`, and `--strict-losses`
+fails on it. The engines up to 0.2.5 drop such a block without a report, and
+move the first one to the top where the document has no frontmatter.
+
 `carve render --to plain` writes the text without markup:
 
 ```text

@@ -72,6 +72,25 @@ test('notReported may name an export-only code in a case of its export alone', (
   assert.ok(failures.some(line => line.startsWith(`clause case CC-9612: notReported names ${code}`)), failures.join('\n'))
 })
 
+test('a command line names an export-only code only where it runs that export', () => {
+  const code = 'markdown-metadata-dropped'
+  const { failures } = runGate([
+    ['CC-9615', 'C2-T-086.json', entry => { entry.expected.diagnostics[0].severity = 'hint' }],
+    ['CC-9618', 'C2-T-086.json', entry => { entry.args[2] = 'plain' }],
+  ])
+  assert.equal(failures.length, 2, failures.join('\n'))
+  assert.ok(failures[0].startsWith(`clause case CC-9615: gives ${code} the severity hint`), failures[0])
+  assert.ok(failures[1].startsWith(`clause case CC-9618: expects the line of ${code}`), failures[1])
+})
+
+test('a command line passes an engine flag only where every engine offers it', () => {
+  const { failures } = runGate([
+    ['CC-9618', 'C2-T-086.json', entry => { entry.args.splice(3, 0, '--quote-locale=de') }],
+  ])
+  assert.equal(failures.length, 1, failures.join('\n'))
+  assert.ok(failures[0].startsWith('clause case CC-9618: passes --quote-locale=de, which data/cli.json does not list for render'), failures[0])
+})
+
 test('the gate accepts a label of a qualified extension name', () => {
   const { status, stderr, failures } = runGate([
     ['CC-310', `${social.clauses[0]}.json`, entry => { entry.options.labels = { 'carve.spoilerBlock': 'Show' } }],
