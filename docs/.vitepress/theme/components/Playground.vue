@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount, nextTick, defineAsyncComponent } from 'vue'
 import type { Chart, ChartConfiguration } from 'chart.js'
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { diffCodeTransformer } from '../../diff-transformer.js'
 // @ts-expect-error - local ESM helper without TS resolution context
 import { PLAYGROUND_CODE_LANGUAGES, playgroundDataGrammars } from '../../playground-code-languages.js'
@@ -734,15 +734,32 @@ async function renderMermaid(): Promise<void> {
 // <canvas>, and draw it. The fence extension is off in this playground, so a fence
 // is a plain code block, which stays where its config cannot be drawn.
 let chartSeq = 0
-let drawnCharts: Chart[] = []
+let drawnCharts: { chart: Chart; config: ChartConfiguration }[] = []
 // Chart.js keeps every chart until it is destroyed, also after the preview dropped its canvas.
 function destroyCharts(gone: (chart: Chart) => boolean): void {
-  drawnCharts = drawnCharts.filter((chart) => {
+  drawnCharts = drawnCharts.filter(({ chart }) => {
     if (!gone(chart)) return true
     chart.destroy()
     return false
   })
 }
+// Chart.js draws text and grid in fixed grays, which fade on the dark theme.
+// Not defaults.borderColor: a changed one turns off its automatic series colors.
+function drawChart(ChartJs: typeof Chart, canvas: HTMLCanvasElement, config: ChartConfiguration): void {
+  const style = getComputedStyle(document.documentElement)
+  ChartJs.defaults.color = style.getPropertyValue('--vp-c-text-2').trim()
+  ChartJs.defaults.scale.grid.color = style.getPropertyValue('--vp-c-divider').trim()
+  // Chart.js writes the resolved colors into the config it gets, so it gets a copy.
+  drawnCharts.push({ chart: new ChartJs(canvas, structuredClone(config)), config })
+}
+const { isDark } = useData()
+watch(isDark, async () => {
+  if (!drawnCharts.length) return
+  const { default: ChartJs } = await import('chart.js/auto')
+  const redraw = drawnCharts.map(({ chart, config }) => ({ canvas: chart.canvas, config }))
+  destroyCharts(() => true)
+  for (const { canvas, config } of redraw) if (canvas?.isConnected) drawChart(ChartJs, canvas, config)
+}, { flush: 'post' })
 function newCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
   canvas.id = `carve-chart-${chartSeq++}`
@@ -758,7 +775,7 @@ async function renderCharts(): Promise<void> {
   const { default: ChartJs } = await import('chart.js/auto')
   const draw = (canvas: HTMLCanvasElement, config: ChartConfiguration): boolean => {
     try {
-      drawnCharts.push(new ChartJs(canvas, config))
+      drawChart(ChartJs, canvas, config)
       return true
     } catch {
       ChartJs.getChart(canvas)?.destroy()
