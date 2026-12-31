@@ -641,6 +641,11 @@ reader and a writer follow. Four parts of the contract matter most to a bridge:
   `table_cell.scope`, blocks inside a table cell, `small_caps`, `section` or
   `ruby`. JSON keeps them and HTML renders them, but the Carve writer reports
   each one it cannot write.
+- **The extension list.** Carve source has no place for the document's
+  `extensions` list. The writer reports a list with `field-unspellable` at
+  `/extensions` when it holds a declaration that the written source does not
+  give back. Write a parsed tree with the same extensions that parsed it, and
+  the list is no loss. The engines up to 0.2.5 do not report the list yet.
 
 For a supplied tree, `writeWithDiagnostics` returns the source and the losses.
 This tree has an image with no alt text and a `small_caps` node:

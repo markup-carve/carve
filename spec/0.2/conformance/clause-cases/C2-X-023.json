@@ -390,6 +390,10 @@
     "carve": "\\_x_ \\<b>\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0"
      }
@@ -442,6 +446,10 @@
    "expected": {
     "carve": "\\_x_ \\<b>\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0"
@@ -567,6 +575,11 @@
     "carve": "AdifferentB\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
       "channel": "render-loss"
@@ -643,6 +656,11 @@
    "expected": {
     "carve": "AdifferentB\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/1",
@@ -766,6 +784,11 @@
    "expected": {
     "carve": "a\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
@@ -939,6 +962,11 @@
     "carve": "AD{% x %}different\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/2",
       "channel": "render-loss"
@@ -1065,6 +1093,11 @@
     "carve": "^[Page]\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/0/children/0",
       "channel": "render-loss"
@@ -1122,6 +1155,11 @@
    "expected": {
     "carve": "f\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
@@ -1378,6 +1416,11 @@
     "carve": "f`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions",
+      "channel": "render-loss"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0/children/0",
       "channel": "render-loss"
@@ -1567,6 +1610,10 @@
    "expected": {
     "carve": "f`c`\n\n:wiki[`a]\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0"
@@ -1931,6 +1978,10 @@
    "expected": {
     "carve": "f`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\nf`c`\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word x\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0"
@@ -2640,6 +2691,10 @@
     "carve": "\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0"
      }
@@ -2710,6 +2765,10 @@
     "carve": "```foo\nq\n```\n^ cap\n",
     "diagnostics": [
      {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
+     {
       "code": "structure-unspellable",
       "path": "/children/0"
      },
@@ -2770,6 +2829,10 @@
    "expected": {
     "carve": "\n",
     "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "path": "/extensions"
+     },
      {
       "code": "structure-unspellable",
       "path": "/children/0/children/0"
