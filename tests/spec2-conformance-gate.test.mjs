@@ -83,6 +83,16 @@ test('a command line names an export-only code only where it runs that export', 
   assert.ok(failures[1].startsWith(`clause case CC-9618: expects the line of ${code}`), failures[1])
 })
 
+test('a command line names an export-only code by the export that counts', () => {
+  const run = args => runGate([['CC-9618', 'C2-T-086.json', entry => { entry.args = args(entry.args) }]]).failures
+  const files = args => args.filter(arg => arg.endsWith('.crv'))
+  const flags = args => args.filter(arg => !arg.endsWith('.crv') && !['render', '--to', 'markdown'].includes(arg))
+  assert.deepEqual(run(args => ['render', '--to=markdown', ...flags(args), ...files(args)]), [])
+  assert.deepEqual(run(args => ['--to', 'markdown', ...flags(args), ...files(args)]), [])
+  assert.equal(run(args => ['render', '--to', 'markdown', '--to', 'plain', ...flags(args), ...files(args)]).length, 1)
+  assert.equal(run(args => ['render', ...flags(args), '--', '--to', 'markdown', ...files(args)]).length, 1)
+})
+
 test('a command line passes an engine flag only where every engine offers it', () => {
   const { failures } = runGate([
     ['CC-9618', 'C2-T-086.json', entry => { entry.args.splice(3, 0, '--quote-locale=de') }],

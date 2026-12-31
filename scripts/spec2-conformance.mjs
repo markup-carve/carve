@@ -374,7 +374,11 @@ function commandProblems(entry) {
       if (!flag || !flag.commands.includes(flagsOf)) problems.push(`passes ${arg}, which data/cli.json does not list for ${command}`)
     }
   }
-  const exportCodes = entry.args?.[0] === 'render' ? EXPORT_CODES[entry.args[entry.args.indexOf('--to') + 1]] : undefined
+  // The last `--to` in front of `--` counts (C2-T-008, C2-T-009).
+  const flagsEnd = entry.args.includes('--') ? entry.args.indexOf('--') : entry.args.length
+  let to
+  entry.args.slice(0, flagsEnd).forEach((arg, at, args) => { to = arg === '--to' ? args[at + 1] : arg.startsWith('--to=') ? arg.slice(5) : to })
+  const exportCodes = command === 'render' ? EXPORT_CODES[to] : undefined
   for (const list of [entry.expected.stdoutDiagnostics ?? [], entry.expected.stderrDiagnostics ?? []]) {
     for (const item of list) if (typeof item === 'object' && item.channel) problems.push(`states the channel of the line of ${item.code}, which a diagnostic line does not carry (C2-T-019)`)
     for (const item of list) if (!codes.has(typeof item === 'string' ? item : item.code) && !exportCodes?.has(typeof item === 'string' ? item : item.code)) problems.push(`expects the line of ${typeof item === 'string' ? item : item.code}, which data/lint-rules.json does not list`)
