@@ -1120,7 +1120,7 @@ H{,2,}O, x{^2^}, {=m=}, {-d-}, {+i+}, {_u_}, {~s~}, a{*b*}c, `ab`
 
 Reported: nothing.
 
-`<code>` is a code span whose value is its text. A `<br>` inside is one space, since a code span has no line of its own; any other markup inside is dropped and nothing is reported for it. A `<del>` followed by an `<ins>` stays two nodes; the importer does not merge them into a substitution.
+`<code>` is a code span whose value is its text. A `<br>` inside is one space, since a code span has no line of its own, and is not reported. The tags of other markup inside are dropped with no report. A raw element such as `<style>` is dropped with its text and reported. A `<del>` followed by an `<ins>` stays two nodes; the importer does not merge them into a substitution.
 
 ### Semantic elements
 
