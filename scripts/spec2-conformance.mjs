@@ -349,8 +349,9 @@ function lastValue(args, name) {
   const valued = new Set([...cli.flags, ...cli.engine_flags].filter(row => row.kind !== 'switch').map(row => row.name))
   let value
   for (let at = 0; at < args.length && args[at] !== '--'; at++) {
-    const [, flag, given] = /^--([^=]+)(?:=(.*))?$/s.exec(args[at]) ?? []
-    if (!valued.has(flag)) continue
+    const [, long, given] = /^--([^=]+)(?:=(.*))?$/s.exec(args[at]) ?? []
+    const flag = long ?? cli.flags.find(row => row.short === args[at])?.name
+    if (!valued.has(flag) || (given === undefined && args[at + 1] === '--')) continue
     const own = given ?? args[++at]
     if (flag === name) value = own
   }
