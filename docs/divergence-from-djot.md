@@ -196,7 +196,7 @@ The [pandoc-carve](./format-bridges) bridge converts a Carve tree to Pandoc's JS
 
 | Djot | Carve 0.2 | Why |
 |---|---|---|
-| `'He said "Note:"'` ends in `:”’` | `:“‘` | After 0.2.3, a quote behind `:` or `=` closes before whitespace, closing punctuation or the end of the content, and not before another straight quote (C2-I-104); 0.2.3 and earlier always open it. Write `”` and `’` where you need them. |
+| `'He said "Note:"'` ends in `:”’` | `:“‘` | After 0.2.3, a quote behind `:` or `=` closes before whitespace or the end of the content, behind `:` also before closing punctuation, and not before another straight quote (C2-I-104); 0.2.3 and earlier always open it. Write `”` and `’` where you need them. |
 | `'tis` gives `’tis` | `‘tis` | A quote opens at the start of the content or after whitespace or opening punctuation (C2-I-104). Write `’` where you need it. |
 | `{"x"}` forces quote direction | `{“x”}`, with the braces as text | No forced quote form (C2-I-043). |
 | 13 hyphens give 3 em and 2 en dashes | 1 em and 5 en dashes | C2-I-111. |
