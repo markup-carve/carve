@@ -180,7 +180,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon closes before a space",
    "input": "\"Note:\" before\n",
    "options": {},
@@ -221,7 +221,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon closes before a comma",
    "input": "\"Note:\", he said\n",
    "options": {},
@@ -262,7 +262,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon closes before a closing parenthesis",
    "input": "(\"Tip:\")\n",
    "options": {},
@@ -307,7 +307,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon opens before a word",
    "input": "key:\"value\"\n",
    "options": {},
@@ -348,7 +348,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon opens before an opening mark",
    "input": "key:\"*value*\"\n",
    "options": {},
@@ -394,7 +394,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon opens before an atom",
    "input": "key:\"`code`\"\n",
    "options": {},
@@ -435,7 +435,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon opens before a straight quote",
    "input": "'He said \"Note:\"'\n",
    "options": {},
@@ -488,7 +488,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "both kinds of quote close behind a colon",
    "input": "Write \"Note:\" before it, or 'Tip:' instead.\n",
    "options": {},
@@ -553,7 +553,7 @@
    "clauses": [
     "C2-I-104"
    ],
-   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, or one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]`, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
    "summary": "a quote behind a colon or an equals sign before a closing mark or bracket, a comment, a no-break space, an opening bracket, a hard break and the end",
    "input": "*\"a:\"* [\"b=\"](/u) \"c:\"{%n%} \"d=\"\\ e:\"[f](/v)\" \"g:\"\\\n\"h=\"\n",
    "options": {},
@@ -715,6 +715,148 @@
        {
         "type": "text",
         "value": "h="
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9655",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind an equals sign opens before punctuation",
+   "input": "path=\"./data\", ext=\".crv\" and sep=\",\".\n",
+   "options": {},
+   "expected": {
+    "html": "<p>path=“./data”, ext=“.crv” and sep=“,”.</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "type": "text",
+        "value": "path="
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "./data"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": ", ext="
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": ".crv"
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " and sep="
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": ","
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "."
+       }
+      ],
+      "type": "paragraph"
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9656",
+   "clauses": [
+    "C2-I-104"
+   ],
+   "why": "C2-I-104: Behind `:` or `=` the neighbor after the quote decides: the quote closes when whitespace, a hard break, the end of the content, a closing mark or a closing bracket follows it directly, behind `:` also when one of `.`, `,`, `;`, `:`, `!`, `?`, `)` and `]` follows it, and otherwise it opens, also before an opening mark, an opening bracket or an atom.",
+   "summary": "a quote behind an equals sign closes before a space and at the end",
+   "input": "\"a=\" b, \"c=\"\n",
+   "options": {},
+   "expected": {
+    "html": "<p>“a=” b, “c=”</p>",
+    "children": [
+     {
+      "children": [
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "a="
+       },
+       {
+        "glyph": "”",
+        "kind": "right_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": " b, "
+       },
+       {
+        "glyph": "“",
+        "kind": "left_double_quote",
+        "source": "\"",
+        "type": "smart_punctuation"
+       },
+       {
+        "type": "text",
+        "value": "c="
        },
        {
         "glyph": "”",

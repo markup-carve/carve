@@ -2063,3 +2063,19 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 |---|---|---|---|---|
 | CC-9650, CC-9651 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
 | CC-9652 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | differs | differs |
+
+## Engine gaps for the rulings of 1 January 2027
+
+Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
+
+- [#9003](https://github.com/markup-carve/carve/issues/9003): a report path that leads to an included file is refused (C2-T-015).
+- [#8989](https://github.com/markup-carve/carve/issues/8989): a quote behind `=` opens before punctuation (C2-I-104).
+- [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426): the parsed tree keeps the heading id without the snippet text (C2-N-097). No engine changes.
+- [carve-rs#6478](https://github.com/markup-carve/carve-rs/issues/6478): at most 256 renderer calls nest (C2-X-092). It has no case yet: a renderer that returns its own node ends the process of an engine without the limit, and with it the replay of all other cases. The case follows once the engines have the limit.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9653, CC-9654 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
+| CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | differs | differs | differs |
+| CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
+| CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |

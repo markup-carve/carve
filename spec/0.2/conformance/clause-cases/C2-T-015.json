@@ -464,6 +464,95 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9653",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: Once the includes of all inputs are resolved, and before a product or a report is written, a report path that leads to a file that an include read is refused with the category `usage` too, the files compared in the same way.",
+   "summary": "an include report over an included file is refused and the file stays",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "a\n\n{{ child.crv }}\n"
+    },
+    "child.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-includes",
+    "child.crv",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "main.crv": {
+      "text": "a\n\n{{ child.crv }}\n"
+     },
+     "child.crv": {
+      "text": "b\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9654",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: Once the includes of all inputs are resolved, and before a product or a report is written, a report path that leads to a file that an include read is refused with the category `usage` too, the files compared in the same way.",
+   "summary": "a loss report over a file that a nested include of the second input reads is refused before the first product",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "a\n\n{{ sub/mid.crv }}\n"
+    },
+    "sub/mid.crv": {
+     "text": "{{ leaf.crv }}\n"
+    },
+    "sub/leaf.crv": {
+     "text": "b\n"
+    },
+    "first.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "sub/../sub/leaf.crv",
+    "first.crv",
+    "main.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "main.crv": {
+      "text": "a\n\n{{ sub/mid.crv }}\n"
+     },
+     "sub/mid.crv": {
+      "text": "{{ leaf.crv }}\n"
+     },
+     "sub/leaf.crv": {
+      "text": "b\n"
+     },
+     "first.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
   }
  ]
 }

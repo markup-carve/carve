@@ -73,7 +73,7 @@
     "C2-N-058",
     "C2-W-138"
    ],
-   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit is not compared (C2-A-039, C2-N-058) C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
+   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit or in the value of a snippet definition is not compared (C2-A-039, C2-N-058) C2-W-138: Where that construct is a part of a node, such as an attribute, an option, a destination, a delimiter or a quote, the range is that part and not the node.",
    "summary": "repeated id ranges authored attribute",
    "kind": "parse",
    "input": "{#dup}\n# A\n\n{#dup}\n# B",
@@ -98,7 +98,7 @@
     "C2-N-058",
     "C2-W-106"
    ],
-   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit is not compared (C2-A-039, C2-N-058) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding.",
+   "why": "Catalog duplicate-id: a node of any type whose authored `attrs.id` is the id of an earlier node in document order, also when the two stand in different files of an include, once per later node; an id that heading slugging generates is never reported, and an id in the view of an extension node that resolution does not visit or in the value of a snippet definition is not compared (C2-A-039, C2-N-058) C2-W-106: A row may express that same message as one variant whose `when` is `every finding of this code`; it applies to every finding.",
    "summary": "duplicate id uses catalog message",
    "kind": "parse",
    "input": "{#dup}\n# A\n\n{#dup}\n# B",
@@ -178,7 +178,9 @@
    "input": "{$v}: [x]{#A .c}\n\n[y]{#A} {{ $v }}\n",
    "options": {},
    "expected": {
-    "diagnostics": []
+    "notReported": [
+     "duplicate-id"
+    ]
    },
    "from": []
   }

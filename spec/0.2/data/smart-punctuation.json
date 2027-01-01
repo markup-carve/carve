@@ -44,7 +44,8 @@
     "closes_before": {
       "after_chars": [":", "="],
       "positions": ["content_end", "closing_mark_or_bracket", "whitespace", "no_break_space", "hard_break"],
-      "chars": ["!", ")", ",", ".", ":", ";", "?", "]"]
+      "chars": ["!", ")", ",", ".", ":", ";", "?", "]"],
+      "chars_apply_after": [":"]
     },
     "clauses": ["C2-I-104"]
   },

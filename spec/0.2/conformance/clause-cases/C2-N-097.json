@@ -339,6 +339,49 @@
    "stderrCategory": null
   },
   "from": []
+ },
+  {
+  "id": "CC-9657",
+  "clauses": [
+   "C2-N-097",
+   "C2-A-134"
+  ],
+  "why": "C2-N-097: The parsed tree keeps the uses, and its `generatedId` is the slug of the heading text without them (C2-A-134).",
+  "summary": "the parsed tree holds the heading id without the snippet text, and the HTML the id with it (carve-rs#6426)",
+  "input": "{$who}: World\n\n= Hello {{ $who }}\n",
+  "options": {},
+  "expected": {
+   "html": "<section id=\"Hello-World\">\n  <h1>Hello World</h1>\n</section>",
+   "children": [
+    {
+     "type": "snippet_definition",
+     "name": "who",
+     "children": [
+      {
+       "type": "text",
+       "value": "World"
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 1,
+     "children": [
+      {
+       "type": "text",
+       "value": "Hello "
+      },
+      {
+       "type": "snippet_use",
+       "mode": "inline",
+       "name": "who"
+      }
+     ],
+     "generatedId": "Hello"
+    }
+   ]
+  },
+  "from": []
  }
  ]
 }
