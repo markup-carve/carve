@@ -674,6 +674,50 @@
    "expected": {"carve": "{*x{*abc*}b*{:fr}*}\n", "diagnostics": [{"code": "structure-unspellable", "path": "/children/0/children/0/children/0", "channel": "render-loss"}], "diagnosticsComplete": true},
    "from": []
   },
-  {"id":"CC-9396","clauses":["C2-W-069","C2-W-117"],"why":"C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-117: No such loss is silent.","summary":"a pair in front of a comment that leaves a letter as text is braced (carve#8862)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"strong","children":[{"type":"text","value":"m"}]},{"type":"comment","form":"braced","value":"q %}r"},{"type":"text","value":"c"}]}]},"options":{},"expected":{"carve":"{*m*}{% q %}r %}c\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/1/value","channel":"render-loss"},{"code":"field-unspellable","path":"/children/0/children/2/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]}
+  {"id":"CC-9396","clauses":["C2-W-069","C2-W-117"],"why":"C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-117: No such loss is silent.","summary":"a pair in front of a comment that leaves a letter as text is braced (carve#8862)","kind":"write","tree":{"type":"document","astVersion":"3.0","children":[{"type":"paragraph","children":[{"type":"strong","children":[{"type":"text","value":"m"}]},{"type":"comment","form":"braced","value":"q %}r"},{"type":"text","value":"c"}]}]},"options":{},"expected":{"carve":"{*m*}{% q %}r %}c\n","diagnostics":[{"code":"field-unspellable","path":"/children/0/children/1/value","channel":"render-loss"},{"code":"field-unspellable","path":"/children/0/children/2/value","channel":"render-loss"}],"diagnosticsComplete":true,"diagnosticsOrdered":true},"from":[]},
+  {
+   "id": "CC-9816",
+   "clauses": [
+    "C2-W-069",
+    "C2-W-117"
+   ],
+   "why": "C2-W-069: Where the bare delimiter would not open or close at that position (C2-I-047, C2-I-048), or the content holds the same delimiter in a position that would pair, the braced form is written C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a strong around a braced comment that ends at its own `%}` is written braced, and only the comment value is reported (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "strong",
+        "children": [
+         {
+          "type": "comment",
+          "form": "braced",
+          "value": "%}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{*{% %} %}*}\n",
+    "diagnostics": [
+     {
+      "code": "field-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/0/value"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
  ]
 }
