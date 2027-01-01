@@ -645,6 +645,47 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9803",
+   "clauses": [
+    "C2-W-138",
+    "C2-N-063",
+    "C2-H-116"
+   ],
+   "why": "C2-W-138: Where the row states no range, an attribute range is its whole key and value as written, without the enclosing braces C2-N-063: The range of a finding is counted in the file of the node its path names",
+   "summary": "a dropped carrier attribute of an included file has its own range in that file, behind another attribute of the block (carve#8736)",
+   "kind": "render",
+   "input": "{{ e.crv }}\n",
+   "files": {
+    "e.crv": {
+     "text": "{a=b data-carve-raw=x}\np\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "html": "<p a=\"b\">p</p>",
+    "diagnostics": [
+     {
+      "code": "carrier-attribute-dropped",
+      "channel": "render-loss",
+      "path": "/children/0/children/0",
+      "file": "e.crv",
+      "line": 1,
+      "column": 6,
+      "endLine": 1,
+      "endColumn": 22,
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
