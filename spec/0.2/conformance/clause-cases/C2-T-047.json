@@ -59,6 +59,123 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9819",
+   "clauses": [
+    "C2-T-047",
+    "C2-A-052"
+   ],
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged.",
+   "summary": "flatten writes a note of an included file behind the quote that holds the include (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "> {{ a.crv }}\n"
+    },
+    "a.crv": {
+     "text": "hi[^n]\n\n[^n]: note\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> hi[^n]\n\n[^n]: note\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9820",
+   "clauses": [
+    "C2-T-047",
+    "C2-W-055",
+    "C2-N-090"
+   ],
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged. C2-W-055: The writer does not move definitions to the end and does not sort them, because their order is part of the tree (C2-A-080).",
+   "summary": "flatten keeps a snippet definition of an included file in front of a later one (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "> {{ s.crv }}\n\n{$v}: two\n"
+    },
+    "s.crv": {
+     "text": "v {{ $v }}\n\n{$v}: one\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> v {{ $v }}\n\n{$v}: one\n\n{$v}: two\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9821",
+   "clauses": [
+    "C2-T-047",
+    "C2-A-049"
+   ],
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged.",
+   "summary": "flatten writes a later metadata block of an included file behind the list that holds the include (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "- x\n\n  {{ b.crv }}\n"
+    },
+    "b.crv": {
+     "text": "y\n\n---yaml\nk: v\n---\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- x\n\n  y\n\n---yaml\nk: v\n---\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9822",
+   "clauses": [
+    "C2-T-047",
+    "C2-W-039"
+   ],
+   "why": "C2-T-047: A div of an included file counts for the colon run of a div around the include here (C2-W-039), because it is written.",
+   "summary": "flatten lengthens the run of a div around an included div (carve#9041)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "::: a\n{{ c.crv }}\n:::\n"
+    },
+    "c.crv": {
+     "text": "::: a\nx\n:::\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ":::: a\n::: a\nx\n:::\n::::\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
