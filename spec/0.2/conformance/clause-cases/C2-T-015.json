@@ -592,6 +592,46 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9700",
+   "clauses": [
+    "C2-T-015",
+    "C2-N-030",
+    "C2-N-083"
+   ],
+   "why": "C2-T-015: A report path that leads to a file that an include of an input read is refused with the category `usage` too, the files compared in the same way. C2-N-083: a node with `file` was read, a node without `file` was not.",
+   "summary": "a report over a file that was read for a section it does not have is refused (#9003)",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "{{ c.crv#nope }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "c.crv",
+    "a.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.crv": {
+      "text": "{{ c.crv#nope }}\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
   }
  ]
 }

@@ -4,7 +4,7 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 5-6 December 2026, maintainer, [carve#7679](https://github.com/markup-carve/carve/issues/7679).** A narrow column-0 plus form attaches the next block to a list item or quote. C2-B-240 to C2-B-253 define the reading and its plus-free equivalent. C2-W-161 to C2-W-163 define writer escapes, lint and fix; C2-L-025, C2-L-028 and C2-L-052 keep authored positions and layout. The 0.1 upgrade rewrites remain in force.
 
-**Ruling of 30 December 2026, maintainer, [carve#9001](https://github.com/markup-carve/carve/issues/9001).** A report path that leads to the file of an input, of `--output` or of the other report flag ends the run with the category `usage` before any input is read (C2-T-015, C2-T-053, CC-9597 to CC-9609). Links are resolved, also those whose target does not exist yet. Devices and pipes are not compared by file, and neither is a report path or an `--output` path that names an open stream. `--output` may still name an input. The cases cannot hold links, so the engines test links themselves. A report path that names an included file is not decided.
+**Ruling of 30 December 2026, maintainer, [carve#9001](https://github.com/markup-carve/carve/issues/9001).** A report path that leads to the file of an input, of `--output` or of the other report flag ends the run with the category `usage` before any input is read (C2-T-015, C2-T-053, CC-9597 to CC-9609). Links are resolved, also those whose target does not exist yet. Devices and pipes are not compared by file, and neither is a report path or an `--output` path that names an open stream. `--output` may still name an input. The cases cannot hold links, so the engines test links themselves. A report path that names an included file was left open here; [carve#9003](https://github.com/markup-carve/carve/issues/9003) refuses it.
 
 **Ruling of 27 December 2026, maintainer, [carve#8935](https://github.com/markup-carve/carve/issues/8935).** The writer reports the extension list of a supplied document with one `field-unspellable` at `/extensions` (C2-W-167, CC-9622 to CC-9628). A list whose declarations the written source gives back is no loss, so a tree that an engine parsed itself is written with the same extensions as before. Existing cases that state a complete record and lose a declaration now list the entry too (C2-W-117).
 
@@ -2057,16 +2057,17 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 
 ## Engine gaps for an id in the value of a snippet definition
 
-[#9024](https://github.com/markup-carve/carve/issues/9024) leaves such an id out of the reserved ids (C2-H-024) and of the duplicate check (C2-A-039). Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
+[#9024](https://github.com/markup-carve/carve/issues/9024) leaves such an id out of the reserved ids (C2-H-024) and of the duplicate check (C2-A-039), and a link to it reports `broken-fragment-link`. Measured on the engine `main` heads carve-js `6bd4ddef`, carve-php `cba4311a` and carve-rs `b1b4cfc8`.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9650, CC-9651 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
-| CC-9652 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | differs | differs |
+| CC-9652 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
+| CC-9701, CC-9702 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | differs | differs |
 
 ## Engine gaps for the rulings of 1 January 2027
 
-Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
+Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5, CC-9700 on the heads named in the section above.
 
 - [#9003](https://github.com/markup-carve/carve/issues/9003): a report path that leads to an included file is refused (C2-T-015).
 - [#8989](https://github.com/markup-carve/carve/issues/8989): a quote behind `=` opens before punctuation (C2-I-104).
@@ -2075,17 +2076,16 @@ Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9653, CC-9654, CC-9658 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
+| CC-9653, CC-9654, CC-9658, CC-9700 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
 | CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | differs | differs | differs |
 | CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
 | CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |
 
 ## Engine gaps for a change inside an included file in `renderDiff`
 
-DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve/issues/9023): `renderDiff` compares the blocks of an expanded include in its place (C2-H-219, C2-H-220). Measured on the engine `main` heads carve-js `1fd7aed7`, carve-php `22818da0` and carve-rs `a27c66c6`. The cases that differ carry the engine in `expectedFail`.
+DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve/issues/9023): `renderDiff` compares the blocks of an expanded include in its place (C2-H-219, C2-H-220). Measured on the engine `main` heads carve-js `6bd4ddef`, carve-php `cba4311a` and carve-rs `a27c66c6`. The cases that differ carry the engine in `expectedFail`.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| DR-076, DR-078 to DR-080, DR-083 to DR-085, DR-089 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | differs | differs |
-| DR-077, DR-081, DR-082 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | pass | differs |
+| DR-076 to DR-085, DR-089 | [#9023](https://github.com/markup-carve/carve/issues/9023) | pass | pass | differs |
 | DR-086 to DR-088 | [#9023](https://github.com/markup-carve/carve/issues/9023) | pass | pass | pass |
