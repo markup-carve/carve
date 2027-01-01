@@ -20,6 +20,15 @@ Carve 0.2.0 was released on 4 December 2026. The text of `spec/0.2/` at tag `0.2
 
 **Ruling of 22 December 2026, maintainer, [carve#8476](https://github.com/markup-carve/carve/issues/8476).** A plus ends a code fence or comment block that opened left of its item's content column (C2-B-256). Read on, every line of the body would hold prefix spaces that stand nowhere in the source.
 
+## carve-js and carve-php on 1 January 2027
+
+Replayed on the engine `main` heads carve-js `102a68ce` and carve-php `1c843d1d`. The tables below keep the heads they were measured on, so a row can say `differs` where these heads pass.
+
+- Every example, tree case and extension case passes in both.
+- 37 clause cases fail in both: CC-8368, CC-8376, CC-8419, CC-8561 to CC-8563, CC-8566, CC-8568, CC-8604, CC-8638, CC-8639, CC-8656, CC-8659, CC-8700, CC-8701, CC-8725 to CC-8727, CC-8854, CC-8856, CC-9087 to CC-9089, CC-9275, CC-9292, CC-9320 to CC-9326, CC-9331, CC-9339, CC-9342, CC-9390 and CC-9437.
+- Only carve-js fails CC-8782, CC-9308, CC-9379, CC-9402, CC-9403 and CC-9435.
+- Only carve-php fails CC-8692, CC-9132, CC-9389, CC-9530 and CC-9545.
+
 ## Engine gaps for lint gaps and joined table rows
 
 For [#8452](https://github.com/markup-carve/carve/issues/8452), the pinned JavaScript and PHP linters read the byte order mark as a gap in CC-8501, CC-8503 and CC-8504, and the pinned Rust linter reports the next line character in CC-8502. The pinned PHP engine does not resolve references and footnotes in a row that a continuation row joined, see CC-8505 to CC-8507 and [#8454](https://github.com/markup-carve/carve/issues/8454). It also reports the findings of a file whose section lookup failed in CC-8508, see [#8389](https://github.com/markup-carve/carve/issues/8389).
@@ -2048,26 +2057,26 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 
 ## Engine gaps for a `<br>` in the code of an HTML import
 
-[#9018](https://github.com/markup-carve/carve/issues/9018) makes a `<br>` a line feed in `<pre>` (C2-M-030) and a space in a code span (C2-M-022). Measured on the engine `main` heads carve-js `dedf99cc`, carve-php `32b0ecaa` and carve-rs `aa58497e`. All three drop the `<br>` and join the lines, with status 0 and no loss. test-html-8484e8b355 and test-html-a3482dcc8f are older fixtures with a `<br>` in a code span; they now expect the space. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`.
+[#9018](https://github.com/markup-carve/carve/issues/9018) makes a `<br>` a line feed in `<pre>` (C2-M-030) and a space in a code span (C2-M-022). Measured on the engine `main` heads carve-js `dedf99cc`, carve-php `32b0ecaa` and carve-rs `aa58497e`. All three drop the `<br>` and join the lines, with status 0 and no loss. test-html-8484e8b355 and test-html-a3482dcc8f are older fixtures with a `<br>` in a code span; they now expect the space. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 | Fixtures | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | differs | differs | differs |
+| test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | differs |
 | ticket-carve-9018-last | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | pass |
 
 ## Engine gaps for an id in the value of a snippet definition
 
-[#9024](https://github.com/markup-carve/carve/issues/9024) leaves such an id out of the reserved ids (C2-H-024) and of the duplicate check (C2-A-039), and a link to it reports `broken-fragment-link`. Measured on the engine `main` heads carve-js `6bd4ddef`, carve-php `cba4311a` and carve-rs `b1b4cfc8`.
+[#9024](https://github.com/markup-carve/carve/issues/9024) leaves such an id out of the reserved ids (C2-H-024) and of the duplicate check (C2-A-039), and a link to it reports `broken-fragment-link`. Measured on the engine `main` heads carve-js `6bd4ddef`, carve-php `cba4311a` and carve-rs `b1b4cfc8`. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9650, CC-9651 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
 | CC-9652 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
-| CC-9701, CC-9702 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | differs | differs |
+| CC-9701, CC-9702 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
 
 ## Engine gaps for the rulings of 1 January 2027
 
-Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5, CC-9700 on the heads named in the section above.
+Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5, CC-9700 on the heads named in the section above. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 - [#9003](https://github.com/markup-carve/carve/issues/9003): a report path that leads to an included file is refused (C2-T-015).
 - [#8989](https://github.com/markup-carve/carve/issues/8989): a quote behind `=` opens before punctuation (C2-I-104).
@@ -2076,8 +2085,8 @@ Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5, CC-9700 on the 
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9653, CC-9654, CC-9658, CC-9700 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
-| CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | differs | differs | differs |
+| CC-9653, CC-9654, CC-9658, CC-9700 | [#9003](https://github.com/markup-carve/carve/issues/9003) | pass | pass | differs |
+| CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | differs |
 | CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
 | CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |
 
@@ -2092,29 +2101,29 @@ DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve
 
 ## Engine gaps for a cell that spans rows and columns
 
-[#8906](https://github.com/markup-carve/carve/issues/8906) lets a `^` with the exact run of `<` cells behind it extend a cell of several columns down (C2-B-172), and the writer spells a cell with both counts that way (C2-W-145). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep the `^` as text and report it, and their writers drop the `rowspan` and report `field-unspellable`. In CC-9683, carve-rs accepts a `rowspan` that the marks below the cell contradict. CC-1456 and CC-9491 are older cases that now expect the marks. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`.
+[#8906](https://github.com/markup-carve/carve/issues/8906) lets a `^` with the exact run of `<` cells behind it extend a cell of several columns down (C2-B-172), and the writer spells a cell with both counts that way (C2-W-145). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep the `^` as text and report it, and their writers drop the `rowspan` and report `field-unspellable`. In CC-9683, carve-rs accepts a `rowspan` that the marks below the cell contradict. CC-1456 and CC-9491 are older cases that now expect the marks. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-1456, CC-9491, CC-9660, CC-9665, CC-9669 to CC-9673, CC-9677 to CC-9681 | [#8906](https://github.com/markup-carve/carve/issues/8906) | differs | differs | differs |
+| CC-1456, CC-9491, CC-9660, CC-9665, CC-9669 to CC-9673, CC-9677 to CC-9681 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | differs |
 | CC-9661 to CC-9664, CC-9666 to CC-9668, CC-9674 to CC-9676, CC-9682 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | pass |
 | CC-9683 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | differs |
-| test-html-8495b8fdcf, test-html-a08e375c45, test-html-daf1ab6a11 | [#8906](https://github.com/markup-carve/carve/issues/8906) | differs | differs | differs |
+| test-html-8495b8fdcf, test-html-a08e375c45, test-html-daf1ab6a11 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | differs |
 
 ## Engine gaps for a section name outside ASCII
 
-The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets the section of an include hold every character at or above U+0080 (C2-B-203), so that every generated heading id can be included. Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three read such a directive as text and report nothing, and they report `{{ #über }}` as `empty-include-path`.
+The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets the section of an include hold every character at or above U+0080 (C2-B-203), so that every generated heading id can be included. Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three read such a directive as text and report nothing, and they report `{{ #über }}` as `empty-include-path`. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9684 to CC-9687, CC-9690 to CC-9692 | [#9010](https://github.com/markup-carve/carve/issues/9010) | differs | differs | differs |
+| CC-9684 to CC-9687, CC-9690 to CC-9692 | [#9010](https://github.com/markup-carve/carve/issues/9010) | pass | pass | differs |
 | CC-9688, CC-9689, CC-9693, CC-9694 | [#9010](https://github.com/markup-carve/carve/issues/9010) | pass | pass | pass |
 
 ## Engine gaps for the text beside the code of a `<pre>`
 
-[#8933](https://github.com/markup-carve/carve/issues/8933) keeps the text of all `<code>` children of a `<pre>` and reports other text in it with `import-structure-repaired` (C2-M-030). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep only the first `<code>` and report nothing, so `--strict-losses` ends with status 0.
+[#8933](https://github.com/markup-carve/carve/issues/8933) keeps the text of all `<code>` children of a `<pre>` and reports other text in it with `import-structure-repaired` (C2-M-030). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep only the first `<code>` and report nothing, so `--strict-losses` ends with status 0. carve-js `102a68ce` and carve-php `1c843d1d` pass all of them since, as the table says.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9695, CC-9696, CC-9698, CC-9699, CC-9703, CC-9706 to CC-9712 | [#8933](https://github.com/markup-carve/carve/issues/8933) | differs | differs | differs |
+| CC-9695, CC-9696, CC-9698, CC-9699, CC-9703, CC-9706 to CC-9712 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | differs |
 | CC-9697, CC-9704, CC-9705 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | pass |

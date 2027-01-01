@@ -12,15 +12,8 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [
-          "test-html-8495b8fdcf",
-          "test-html-a08e375c45",
-          "test-html-daf1ab6a11"
-        ],
+        "js": [],
         "php": [
-          "test-html-8495b8fdcf",
-          "test-html-a08e375c45",
-          "test-html-daf1ab6a11",
           "ticket-carve-7681",
           "ticket-carve-7683"
         ],
@@ -43,8 +36,8 @@
             "markup-carve/carve#8906"
           ],
           "fails": {
-            "js": 3,
-            "php": 3,
+            "js": 0,
+            "php": 0,
             "rs": 3
           }
         },
