@@ -2100,3 +2100,12 @@ DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve
 | CC-9661 to CC-9664, CC-9666 to CC-9668, CC-9674 to CC-9676, CC-9682 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | pass |
 | CC-9683 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | differs |
 | test-html-8495b8fdcf, test-html-a08e375c45, test-html-daf1ab6a11 | [#8906](https://github.com/markup-carve/carve/issues/8906) | differs | differs | differs |
+
+## Engine gaps for a section name outside ASCII
+
+The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets the section of an include hold every character at or above U+0080 (C2-B-203), so that every generated heading id can be included. Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three read such a directive as text and report nothing, and they report `{{ #über }}` as `empty-include-path`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9684 to CC-9687, CC-9690 to CC-9692 | [#9010](https://github.com/markup-carve/carve/issues/9010) | differs | differs | differs |
+| CC-9688, CC-9689, CC-9693, CC-9694 | [#9010](https://github.com/markup-carve/carve/issues/9010) | pass | pass | pass |

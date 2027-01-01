@@ -1,0 +1,147 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9684",
+   "clauses": [
+    "C2-B-203",
+    "C2-H-146",
+    "C2-N-028"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`. C2-B-203: So a section can name every generated heading id (C2-H-146).",
+   "summary": "a section name with a letter outside ASCII selects the heading with that generated id (carve#9010)",
+   "kind": "render",
+   "input": "{{ a.crv #Übersicht }}\n",
+   "options": {},
+   "files": {
+    "a.crv": {
+     "text": "= Project\n\n== Übersicht\n\nText.\n"
+    }
+   },
+   "expected": {
+    "html": "<section id=\"Übersicht\">\n  <h2>Übersicht</h2>\n  <p>Text.</p>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9685",
+   "clauses": [
+    "C2-B-203",
+    "C2-H-146",
+    "C2-N-028"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`. C2-B-203: So a section can name every generated heading id (C2-H-146).",
+   "summary": "a section name with punctuation outside ASCII selects its heading (carve#9010)",
+   "kind": "render",
+   "input": "{{ a.crv #日本語、テスト }}\n",
+   "options": {},
+   "files": {
+    "a.crv": {
+     "text": "= 日本語、テスト\n\nText.\n"
+    }
+   },
+   "expected": {
+    "html": "<section id=\"日本語、テスト\">\n  <h1>日本語、テスト</h1>\n  <p>Text.</p>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9686",
+   "clauses": [
+    "C2-B-203",
+    "C2-H-146",
+    "C2-N-028"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`. C2-B-203: So a section can name every generated heading id (C2-H-146).",
+   "summary": "a section name that starts with an emoji selects its heading (carve#9010)",
+   "kind": "render",
+   "input": "{{ a.crv #🚀-Start }}\n",
+   "options": {},
+   "files": {
+    "a.crv": {
+     "text": "= 🚀 Start\n\nText.\n"
+    }
+   },
+   "expected": {
+    "html": "<section id=\"🚀-Start\">\n  <h1>🚀 Start</h1>\n  <p>Text.</p>\n</section>"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9687",
+   "clauses": [
+    "C2-B-203",
+    "C2-B-201"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`. C2-B-201: Spaces before the section and before each option are optional: `{{ a.crv#s@shift:1 }}` is a directive.",
+   "summary": "an option glued to a section name outside ASCII ends the name (carve#9010)",
+   "kind": "parse",
+   "input": "{{ a.crv#Über@shift:1 }}\n",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "include",
+      "path": "a.crv",
+      "section": "Über",
+      "options": {
+       "shift": 1
+      }
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9688",
+   "clauses": [
+    "C2-B-203"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a section name that starts with a hyphen before a letter outside ASCII leaves the line as text (carve#9010)",
+   "input": "{{ a.crv #-ü }}\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.crv #-ü }}</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{{ a.crv #-ü }}"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9689",
+   "clauses": [
+    "C2-B-203"
+   ],
+   "why": "C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a period behind a letter outside ASCII in a section name leaves the line as text (carve#9010)",
+   "input": "{{ a.crv #ü.b }}\n",
+   "options": {},
+   "expected": {
+    "html": "<p>{{ a.crv #ü.b }}</p>",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "{{ a.crv #ü.b }}"
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}

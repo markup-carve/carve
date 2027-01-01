@@ -1,0 +1,114 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9691",
+   "clauses": [
+    "C2-N-089",
+    "C2-B-203"
+   ],
+   "why": "C2-N-089: It is text where it stands, on its own line, since a bare path has at least one character (C2-B-202), and in inline content (C2-N-002), and `reserved-syntax` reports it in place of `empty-include-path`. C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a section name outside ASCII with no path is reported as reserved (carve#9010)",
+   "kind": "lint",
+   "input": "{{ #über }}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "reserved-syntax",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 12,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9692",
+   "clauses": [
+    "C2-N-089",
+    "C2-B-203"
+   ],
+   "why": "C2-N-089: It is text where it stands, on its own line, since a bare path has at least one character (C2-B-202), and in inline content (C2-N-002), and `reserved-syntax` reports it in place of `empty-include-path`. C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a section name outside ASCII with no path in a sentence is reported as reserved (carve#9010)",
+   "kind": "lint",
+   "input": "a {{ #日本語 }} b\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "reserved-syntax",
+      "line": 1,
+      "column": 3,
+      "endLine": 1,
+      "endColumn": 13,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9693",
+   "clauses": [
+    "C2-N-089",
+    "C2-B-203"
+   ],
+   "why": "C2-N-089: A section-only shape with options stays a finding of `empty-include-path`.",
+   "summary": "a section name outside ASCII with an option and no path stays an empty include path (carve#9010)",
+   "kind": "lint",
+   "input": "{{ #über @shift:1 }}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "empty-include-path",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 21,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9694",
+   "clauses": [
+    "C2-N-089",
+    "C2-B-203"
+   ],
+   "why": "C2-N-089: A directive with a section and no path is reserved: `{{`, one or more spaces, `#` and a section name (C2-B-203), one or more spaces and `}}`, as `{{ #intro }}`. C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a hyphen before a letter outside ASCII is no section name, so the shape stays an empty include path (carve#9010)",
+   "kind": "lint",
+   "input": "{{ #-ü }}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "empty-include-path",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 10,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
