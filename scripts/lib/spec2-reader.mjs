@@ -10,22 +10,30 @@ import { Ajv2020 } from 'ajv/dist/2020.js'
 
 const load = (spec, name) => JSON.parse(readFileSync(join(spec, 'data', name), 'utf8'))
 
+/** The number of colspan marks directly behind a cell. */
+function colspanRun (row, c) {
+  let run = 0
+  while (row.children[c + 1 + run]?.span === 'colspan') run++
+  return run
+}
+
 /**
  * The cells of a table group whose `rowspan` contradicts the rowspan marks below it (C2-A-093).
  * Marks join by grid column (C2-B-172), which is the index in the row only while every count has
- * its marks. A group with an imported count that has none is not judged.
+ * its marks. Below a cell of several columns a mark counts only with the exact run of colspan marks
+ * behind it. A group with an imported count that has none is not judged.
  */
 function contradictedRowspans (rows) {
   const found = []
   for (const [r, row] of rows.entries()) {
     for (const [c, cell] of row.children.entries()) {
       if (cell.span) continue
-      const wide = row.children[c + 1]?.span === 'colspan'
+      const width = 1 + colspanRun(row, c)
       if ((cell.colspan ?? 1) > 1) {
         for (let k = 1; k < cell.colspan; k++) if (row.children[c + k]?.span !== 'colspan') return []
       }
       let marks = 0
-      while (!wide && rows[r + 1 + marks]?.children[c]?.span === 'rowspan') marks++
+      while (rows[r + 1 + marks]?.children[c]?.span === 'rowspan' && (width === 1 || colspanRun(rows[r + 1 + marks], c) === width - 1)) marks++
       if (!marks && (cell.rowspan ?? 1) > 1) return []
       if (marks && cell.rowspan !== undefined && cell.rowspan !== marks + 1) found.push({ r, c, cell, marks })
     }

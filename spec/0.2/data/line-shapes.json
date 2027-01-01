@@ -632,6 +632,7 @@
       "name": "include_section",
       "opener": "#",
       "chars": ["-", "0-9", "A-Z", "_", "a-z"],
+      "non_ascii": "any",
       "not_first": ["-"],
       "min": 1,
       "clauses": ["C2-B-156", "C2-B-203"]

@@ -12,12 +12,24 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [],
+        "js": [
+          "test-html-8495b8fdcf",
+          "test-html-a08e375c45",
+          "test-html-daf1ab6a11"
+        ],
         "php": [
+          "test-html-8495b8fdcf",
+          "test-html-a08e375c45",
+          "test-html-daf1ab6a11",
           "ticket-carve-7681",
           "ticket-carve-7683"
         ],
         "rs": [
+          "test-html-8484e8b355",
+          "test-html-8495b8fdcf",
+          "test-html-a08e375c45",
+          "test-html-a3482dcc8f",
+          "test-html-daf1ab6a11",
           "ticket-carve-9018",
           "ticket-carve-9018-code",
           "ticket-carve-9018-code-span",
@@ -26,12 +38,27 @@
           "ticket-carve-9018-line-feed-before",
           "ticket-carve-9018-nested",
           "ticket-carve-9018-two",
-          "ticket-carve-9018-two-end",
-          "test-html-8484e8b355",
-          "test-html-a3482dcc8f"
+          "ticket-carve-9018-two-end"
         ]
       },
       "causes": [
+        {
+          "id": "html-span-rows-and-columns",
+          "summary": "A table cell with both a colspan and a rowspan is written with the marks of both (C2-W-145)",
+          "cases": [
+            "test-html-8495b8fdcf",
+            "test-html-a08e375c45",
+            "test-html-daf1ab6a11"
+          ],
+          "tickets": [
+            "markup-carve/carve#8906"
+          ],
+          "fails": {
+            "js": 3,
+            "php": 3,
+            "rs": 3
+          }
+        },
         {
           "id": "html-code-line-break",
           "summary": "A <br> is a line feed in <pre> and a space in a code span (C2-M-030, C2-M-022)",

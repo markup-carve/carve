@@ -117,6 +117,8 @@ For rendering and importing, `--report-losses PATH` writes a loss report. Repeat
 
 A report needs a file of its own. If the path of `--report-losses` or `--report-includes` leads to an input, to the `--output` file or to the other report, also through a link, the run ends with status 2 (`usage`) and changes no file. Devices and pipes are refused only when both paths are the same. The same goes for a report or `--output` path that names an open stream such as `/dev/fd/3`, whatever file is behind it. Versions up to 0.2.3 write the report over an input.
 
+From the first release after 0.2.5 on, the same holds for a file that an include reads. That is known once the includes of an input are resolved, so the run stops at that input, before its output and before any report. The output of earlier inputs stays written.
+
 For [lint](./validation), use `--llms` for a summary by rule or `--json` for a full report. Select rules with `--rules`, enable migration notices with `--upgrade`, choose platform checks with `--platforms` and omit findings for a file with `--ignore FILE`.
 
 Status 0 means the command succeeded, 1 means a document failed a check or reported a required finding, and 2 means usage or input prevented the command from proceeding. A `lint` hint alone leaves status 0; `lint --strict` makes hints fail too. `fmt --check` returns 1 when output would change. For automation, check the status and use the JSON report rather than matching message text.

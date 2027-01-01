@@ -129,7 +129,7 @@ The codes you will see most:
 | `import-element-mapped` | an element with no Carve counterpart became a container, a span or its children |
 | `import-attribute-dropped` | an attribute was removed: an event handler, an invalid name, a value outside its set |
 | `import-destination-denied` | a `javascript:` or other denied URL; the link became its text |
-| `import-structure-repaired` | invalid structure was dropped or fixed, such as an empty list or a stray list child |
+| `import-structure-repaired` | invalid structure was dropped or fixed, such as an empty list, a stray list child or text beside the `<code>` of a `<pre>` |
 | `import-whitespace-normalized` | layout whitespace was trimmed |
 | `structure-unspellable`, `field-unspellable` | the tree holds something Carve source cannot spell, so the source is lossy |
 

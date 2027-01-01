@@ -101,9 +101,12 @@ interrupt a construct of the file that includes it.
   `empty-include-path` (`C2-B-202`). The path is resolved relative to the
   including file; see [The resolver](#the-resolver).
 - **Section.** `#name` names a heading or a block of the included file by its
-  id. The name is an ASCII letter, digit or `_`, then letters, digits, `_` and
-  `-`, so `#2024-plan` works (`C2-B-203`). The name ends at the first character
-  it cannot hold, which is how an option can follow it with no space.
+  id. The name holds ASCII letters, digits, `_`, `-` and every character outside
+  ASCII, and does not start with `-`, so `#2024-plan` and `#Übersicht` work
+  (`C2-B-203`). Every generated heading id can be named this way. The name ends
+  at the first character it cannot hold, which is how an option can follow it
+  with no space. The engines up to 0.2.5 take ASCII names only; there, give the
+  heading an ASCII id, such as `{#overview}`.
 - **Options.** `@key` or `@key:value`. The space before a section or an option
   is optional, and an unquoted value ends at the next `@`, so
   `@shift:1@lines:1-8` is two options. A quoted value may hold `@`, spaces and
@@ -1280,7 +1283,8 @@ missing has to refresh a preview, and a host that watches only what it read
 would stay stale at the moment the author fixes the problem.
 
 On the command line, `--report-includes <path>` writes the dependencies as
-JSON. For a document that includes `phrase.crv` and a missing `missing.crv`:
+JSON. The path must not lead to one of the included files (see
+[the command line](./command-line)). For a document that includes `phrase.crv` and a missing `missing.crv`:
 
 ```json
 {

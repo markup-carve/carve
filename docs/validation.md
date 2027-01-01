@@ -2258,7 +2258,7 @@ doc.crv:2:2: warning table-span-marker-attribute This "^" joins the cell above i
 
 ### `table-span-marker-blocked`
 
-Severity `warning`, on by default. Reports a table cell that holds only a span mark, `<` or `^`, after any prefix, that joins nothing and so holds the mark as text: a `<` in the first column or whose left cell is covered by a row span from above, a `^` in the first row of its group (head, body or foot) or below a cell that spans more than one column; once per cell, an escaped mark is not reported, and the range is the cell, the text between its pipes.
+Severity `warning`, on by default. Reports a table cell that holds only a span mark, `<` or `^`, after any prefix, that joins nothing and so holds the mark as text: a `<` in the first column or whose left cell is covered by a row span from above, a `^` in the first row of its group (head, body or foot) or below a cell that spans more than one column, unless it stands in the first column of that cell and the run of `<` cells behind it covers exactly the other columns; once per cell, an escaped mark is not reported, and the range is the cell, the text between its pipes.
 
 <!-- carve-sample {"lint":"shows table-span-marker-blocked","fmtSkip":true} -->
 ```crv

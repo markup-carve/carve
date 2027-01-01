@@ -162,6 +162,10 @@
             "uniqueItems": true,
             "description": "Characters. An entry is one character, or a range written as two characters joined by a hyphen, both ends included."
           },
+          "non_ascii": {
+            "enum": ["any"],
+            "description": "Which characters outside ASCII fit besides `chars`. `any`: every character at or above U+0080."
+          },
           "not_first": {
             "type": "array",
             "items": { "type": "string", "pattern": "^([\\s\\S]|[\\s\\S]-[\\s\\S])$" },

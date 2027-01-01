@@ -1229,8 +1229,8 @@
       "severity": "warning",
       "channel": "render-loss",
       "status": "new",
-      "reports": "content dropped or changed so that the tree is valid: a non-item child of a list, a foreign child of a table or a description list, a second head or foot of a table, a clamped row span, an empty node that held attributes, a ruby base without annotation, a footnote item with no `id` or an empty key, a figure group inside another figure group, read as a div, a copy of an inline element in a stanza past the budget, the cells of a GFM table row beyond the columns of its header (C2-T-085)",
-      "clauses": ["C2-M-034", "C2-M-036", "C2-M-037", "C2-M-039", "C2-M-041", "C2-M-048", "C2-M-061", "C2-M-069", "C2-M-070", "C2-M-118", "C2-M-119"]
+      "reports": "content dropped or changed so that the tree is valid: a non-item child of a list, a foreign child of a table or a description list, a second head or foot of a table, text beside the `<code>` of a `<pre>`, a clamped row span, an empty node that held attributes, a ruby base without annotation, a footnote item with no `id` or an empty key, a figure group inside another figure group, read as a div, a copy of an inline element in a stanza past the budget, the cells of a GFM table row beyond the columns of its header (C2-T-085)",
+      "clauses": ["C2-M-030", "C2-M-034", "C2-M-036", "C2-M-037", "C2-M-039", "C2-M-041", "C2-M-048", "C2-M-061", "C2-M-069", "C2-M-070", "C2-M-118", "C2-M-119"]
     },
     {
       "id": "import-whitespace-normalized",
@@ -2251,7 +2251,7 @@
       ],
       "message_origin": "data_file",
       "change": "a mark that joins nothing is now the text of its cell, also at a group boundary: head, body or foot (C2-B-173, C2-B-174)",
-      "reports": "a table cell that holds only a span mark, `<` or `^`, after any prefix, that joins nothing and so holds the mark as text: a `<` in the first column or whose left cell is covered by a row span from above, a `^` in the first row of its group (head, body or foot) or below a cell that spans more than one column; once per cell, an escaped mark is not reported, and the range is the cell, the text between its pipes (C2-B-172, C2-B-173, C2-B-174)",
+      "reports": "a table cell that holds only a span mark, `<` or `^`, after any prefix, that joins nothing and so holds the mark as text: a `<` in the first column or whose left cell is covered by a row span from above, a `^` in the first row of its group (head, body or foot) or below a cell that spans more than one column, unless it stands in the first column of that cell and the run of `<` cells behind it covers exactly the other columns; once per cell, an escaped mark is not reported, and the range is the cell, the text between its pipes (C2-B-172, C2-B-173, C2-B-174)",
       "clauses": ["C2-B-172", "C2-B-173", "C2-B-174"]
     },
     {

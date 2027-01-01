@@ -440,7 +440,7 @@
    "C2-B-213",
    "C2-B-174"
   ],
-  "why": "C2-B-213: Then comes the mark for that axis of the last header cell in the head that starts in the cell's column and carries a mark for that axis, then the entry of that column in `aligns` for the horizontal axis and in `valigns` for the vertical axis. C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left and a `^` below a cell of one column are part of that cell and add no cell to their row, but such a mark with the header mark counts as a header cell; any other span mark counts as the cell it is.",
+  "why": "C2-B-213: Then comes the mark for that axis of the last header cell in the head that starts in the cell's column and carries a mark for that axis, then the entry of that column in `aligns` for the horizontal axis and in `valigns` for the vertical axis. C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left, a `^` below a cell of one column and a `^` below a wider cell with the run of `<` cells that C2-B-172 asks for are part of that cell and add no cell to their row, but such a mark with the header mark counts as a header cell; any other span mark counts as the cell it is.",
   "summary": "a row span spelled with `^` reserves no slot in a later head row (carve#7707)",
   "kind": "render",
   "input": "|= a |= b |\n|= ^ |= c |\n|={>} d |= e |\n| x | y |",
