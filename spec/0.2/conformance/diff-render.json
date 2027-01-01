@@ -915,6 +915,65 @@
       "options": {},
       "expected": { "html": "<section id=\"New\">\n  <h1><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins></h1>\n  <p>body</p>\n  <p>tail</p>\n</section>" },
       "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-090",
+      "summary": "the use in changed text keeps its snippet carrier under roundtrip (carve#8736)",
+      "clauses": ["C2-H-222", "C2-H-215"],
+      "before": "{$v}: [k](/w)\n\na {{ $v }}\n",
+      "after": "{$v}: [k](/w)\n\nn a {{ $v }}\n",
+      "options": { "roundtrip": true },
+      "expected": { "html": "<template data-carve-snippets>{$v}: [k](/w)</template>\n<p><ins class=\"carve-diff\">n </ins>a <a href=\"/w\" data-carve-snippet=\"1:inline:$v\">k</a></p>" },
+      "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-091",
+      "summary": "a snippet number is no change of the notes under roundtrip (carve#8736)",
+      "clauses": ["C2-H-219", "C2-H-220"],
+      "before": "{$v}: k\n\na[^1]\n\n[^1]: {{ $v }}\n",
+      "after": "{$v}: k\n\nn {{ $v }} a[^1]\n\n[^1]: {{ $v }}\n",
+      "options": { "roundtrip": true },
+      "expected": { "html": "<template data-carve-snippets>{$v}: k</template>\n<p><del class=\"carve-diff\">a</del><ins class=\"carve-diff\">n </ins><ins class=\"carve-diff\"><span data-carve-snippet=\"1:inline:$v\">k</span></ins><ins class=\"carve-diff\"> a</ins><a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\" data-carve-footnote-label=\"1\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\" data-carve-footnote-label=\"1\">\n      <p data-carve-snippet=\"2:block:$v\">k<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>" },
+      "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-092",
+      "summary": "the text of an item behind a comment is marked without a paragraph element (carve#8736)",
+      "clauses": ["C2-H-221"],
+      "before": "- {% c %}\n\n  x",
+      "after": "- {% c %}\n\n  y",
+      "options": {},
+      "expected": { "html": "<ul>\n  <li><del class=\"carve-diff\">x</del><ins class=\"carve-diff\">y</ins></li>\n</ul>" },
+      "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-093",
+      "summary": "a raw caption end tag in a caption does not end the caption (carve#8736)",
+      "clauses": ["C2-H-221"],
+      "before": "| a |\n^ y",
+      "after": "| a |\n^ x `</caption>`{=html} w",
+      "options": { "rawHtml": true },
+      "expected": { "html": "<table>\n  <caption><del class=\"carve-diff\">y</del><ins class=\"carve-diff\">x </ins><ins class=\"carve-diff\"></caption></ins><ins class=\"carve-diff\"> w</ins></caption>\n  <tbody>\n    <tr><td>a</td></tr>\n  </tbody>\n</table>" },
+      "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-094",
+      "summary": "an unchanged footnote section stays at its directive (carve#8736)",
+      "clauses": ["C2-H-158", "C2-H-219"],
+      "before": "a[^1]\n\n::: footnotes\n:::\n\nb\n\n[^1]: n",
+      "after": "n a[^1]\n\n::: footnotes\n:::\n\nb\n\n[^1]: n",
+      "options": {},
+      "expected": { "html": "<p><ins class=\"carve-diff\">n </ins>a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>\n<p>b</p>" },
+      "expectedFail": ["carve-rs"]
+    },
+    {
+      "id": "DR-095",
+      "summary": "a source line number is no change of the notes (carve#8736)",
+      "clauses": ["C2-H-219", "C2-H-220"],
+      "before": "a[^1]\n\n[^1]: n",
+      "after": "new\n\na[^1]\n\n[^1]: n",
+      "options": { "sourceLines": true },
+      "expected": { "html": "<ins class=\"carve-diff\">\n  <p data-source-line=\"1\">new</p>\n</ins>\n<p data-source-line=\"3\">a<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></p>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p data-source-line=\"5\">n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>" }
     }
   ]
 }

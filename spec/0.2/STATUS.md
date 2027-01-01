@@ -2127,3 +2127,14 @@ The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets th
 |---|---|---|---|---|
 | CC-9695, CC-9696, CC-9698, CC-9699, CC-9703, CC-9706 to CC-9712 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | differs |
 | CC-9697, CC-9704, CC-9705 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | pass |
+
+## Engine gaps for the generated writer and diff cases
+
+[#8736](https://github.com/markup-carve/carve/issues/8736) lists small generated cases. CC-9800 to CC-9816 and DR-090 to DR-095 pin those that a clause decides. Measured on the engine `main` heads carve-js `b0d2cd52`, carve-php `68e8cc04` and carve-rs `00f9458d`. The DR cases that differ carry the engine in `expectedFail`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9800, CC-9804, CC-9805, CC-9807 to CC-9809, CC-9811, CC-9812, CC-9814 to CC-9816 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | differs |
+| CC-9801 to CC-9803, CC-9806, CC-9810, CC-9813 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | pass |
+| DR-090 to DR-094 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | differs |
+| DR-095 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | pass |
