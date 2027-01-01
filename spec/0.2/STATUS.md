@@ -2138,3 +2138,14 @@ The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets th
 | CC-9801 to CC-9803, CC-9806, CC-9810, CC-9813 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | pass |
 | DR-090 to DR-094 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | differs |
 | DR-095 | [#8736](https://github.com/markup-carve/carve/issues/8736) | pass | pass | pass |
+
+## Engine gaps for the start of a Markdown export and a used abbreviation definition
+
+CC-9713 to CC-9717 pin two points of C2-T-084. After a left-out definition, the first line of the file must not read as frontmatter ([#9034](https://github.com/markup-carve/carve/issues/9034)). An `abbr` span around the term with the same expansion uses the definition ([#9035](https://github.com/markup-carve/carve/issues/9035)). Measured on the engine `main` heads carve-js `8d614db7`, carve-php `8d67f15d` and carve-rs `c819027c`. That carve-rs head still writes the definition into the Markdown file, so it differs on all five.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9713, CC-9714 | [#9034](https://github.com/markup-carve/carve/issues/9034) | pass | differs | differs |
+| CC-9715 | [#9034](https://github.com/markup-carve/carve/issues/9034) | pass | pass | differs |
+| CC-9716 | [#9035](https://github.com/markup-carve/carve/issues/9035) | pass | differs | differs |
+| CC-9717 | [#9035](https://github.com/markup-carve/carve/issues/9035) | pass | pass | differs |
