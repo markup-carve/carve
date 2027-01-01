@@ -53,6 +53,36 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9690",
+   "clauses": [
+    "C2-N-030",
+    "C2-B-203"
+   ],
+   "why": "C2-N-030: A section that selects nothing leaves the include unexpanded, and `include-section` reports it. C2-B-203: A section is `#` and a name: an ASCII letter, digit, `_` or a character at or above U+0080, then any of these and `-`.",
+   "summary": "a section name outside ASCII that no id of the file matches is reported and renders as text (carve#9010)",
+   "kind": "render",
+   "input": "{{ a.crv #Über }}\n",
+   "options": {},
+   "files": {
+    "a.crv": {
+     "text": "= Other\n"
+    }
+   },
+   "expected": {
+    "html": "<p>{{ a.crv #Über }}</p>",
+    "diagnostics": [
+     {
+      "code": "include-section",
+      "channel": "parse",
+      "severity": "warning",
+      "line": 1,
+      "column": 1
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

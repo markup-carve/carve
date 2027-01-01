@@ -823,6 +823,12 @@ To keep the `^` as text, write `\^`. `carve fmt` up to 0.2.5 writes that escape,
 
 The tree of such a table has no new field: the covering cell carries `colspan` and `rowspan`, and each mark cell below it its `span` (C2-A-092). The writer spells a cell with both counts with these marks and no longer reports `field-unspellable` for its `rowspan` (C2-W-145). An HTML import with such a cell therefore passes `--strict-losses`, unless it loses something else.
 
+### After 0.2.5: a section name outside ASCII
+
+The section of an include may hold every character outside ASCII (C2-B-203), so `{{ project.crv #Übersicht }}` selects the heading `Übersicht`. In the engines up to 0.2.5 this line is text. Where the file has no such id, the line still renders as text, and `include-section` reports it. To keep the line as text without a report, write `\{{`.
+
+`{{ #über }}`, with no path, stays text, and `reserved-syntax` reports it instead of `empty-include-path` (C2-N-089). Tags, snippet names, region names and ids in `{#name}` stay ASCII.
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:
