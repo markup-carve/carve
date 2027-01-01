@@ -486,6 +486,7 @@
    ],
    "why": "C2-H-163: Under `comment` a link or an autolink whose destination fails (C2-H-160) is written as its text with no `<a>`, as in 0.1: a link as the plain text of its children (C2-H-165), an autolink as its visible text. C2-H-160: is reported with `destination-denied` once per destination",
    "summary": "the Markdown export writes a refused autolink as its visible text under the comment profile (carve#8736)",
+   "engineLocal": "C2-T-003 leaves the output of the Markdown export to the engine",
    "kind": "export",
    "input": "<javascript:1>\n",
    "to": "markdown",

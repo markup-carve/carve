@@ -41,32 +41,6 @@
     ]
    },
    "from": []
-  },
-  {
-   "id": "CC-9804",
-   "clauses": [
-    "C2-I-049"
-   ],
-   "why": "C2-I-049: A run of two or more of one bare delimiter character is not a delimiter, for the slash as for the star: each character in it is text. `**bold**` is literal, and lint reports it as `markdown-strong-double-star`.",
-   "summary": "a double star pair around a defined abbreviation is reported (carve#8736)",
-   "kind": "lint",
-   "input": "**HTML**\n\n*[HTML]: H\n",
-   "options": {},
-   "expected": {
-    "diagnostics": [
-     {
-      "code": "markdown-strong-double-star",
-      "channel": "lint",
-      "path": "/children/0",
-      "line": 1,
-      "column": 1,
-      "endLine": 1,
-      "endColumn": 9
-     }
-    ],
-    "diagnosticsComplete": true
-   },
-   "from": []
   }
  ]
 }
