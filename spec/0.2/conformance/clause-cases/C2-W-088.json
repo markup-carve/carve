@@ -15666,6 +15666,62 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9808",
+   "clauses": [
+    "C2-W-088",
+    "C2-W-117"
+   ],
+   "why": "C2-W-088: A break or a blank that the source cannot hold does not end this comparison. C2-W-117: No such loss is silent.",
+   "summary": "a span before an empty text at the end of a paragraph keeps its escapes, and the empty text is the one loss (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "x"
+       },
+       {
+        "type": "span",
+        "attrs": {
+         "classes": [
+          "c"
+         ]
+        },
+        "children": [
+         {
+          "type": "text",
+          "value": "^{t=\"^[\"}^[a]"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "value": ""
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "x[\\^\\{t\\=\\\"\\^\\[\\\"\\}\\^\\[a\\]]{.c}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/2"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
