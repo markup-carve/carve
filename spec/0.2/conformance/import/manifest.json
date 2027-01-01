@@ -2294,7 +2294,7 @@
       "causes": [
         {
           "id": "gfm-repeated-heading-fragment",
-          "summary": "A link to a heading that repeats names the heading whose own id it is (carve#8832)",
+          "summary": "A link to a repeated heading goes to the heading with that GitHub anchor, also where the anchor equals the generated Carve id of another heading (carve#8832)",
           "cases": [
             "ticket-carve-8811-own-id"
           ],
