@@ -194,7 +194,7 @@ a ⇔ b, x >≥ 1
 
 **U-451** <Badge type="tip" text="rewrite" /> <Badge type="warning" text="silent" /> `"Note:" before`, a straight quote behind `:` or `=` that closes in 0.2
 
-**What to do:** Nothing with a 0.2.3 engine, which still writes the 0.1 glyphs. The change is in the unreleased specification after 0.2.3; from that release on, `carve upgrade --write` rewrites the line as shown.
+**What to do:** Nothing with a 0.2.3 engine, which still writes the 0.1 glyphs. From 0.2.4 on, `carve upgrade --write` rewrites the line as shown.
 
 ::: compare no-render
 <!-- carve-sample {"fmtSkip":"0.1 source is shown before the upgrade rewrite"} -->

@@ -236,7 +236,7 @@
     "U-424": "only if your 0.1 site registered the wikilinks extension: run `carve upgrade --write --registered-extension wikilinks`, which rewrites it as shown. Without that flag the tool leaves the line as it is.",
     "U-429": "run `carve upgrade --write --migrate`, which rewrites it as shown. Without `--migrate` the tool leaves the line as it is.",
     "U-425": "only if your 0.1 site registered the `samp` extension: run `carve upgrade --write --registered-extension samp`, which rewrites it as shown. Without that flag the tool leaves the line as it is. In 0.2 the span writes `<samp>` only where the site registers `carve.semanticSpan`; without it the output is `<span samp=\"\">`.",
-    "U-451": "nothing with a 0.2.3 engine, which still writes the 0.1 glyphs. The change is in the unreleased specification after 0.2.3; from that release on, `carve upgrade --write` rewrites the line as shown.",
+    "U-451": "nothing with a 0.2.3 engine, which still writes the 0.1 glyphs. From 0.2.4 on, `carve upgrade --write` rewrites the line as shown.",
     "U-449": "only if your 0.1 site registered the semantic span extension, change the line to the span form shown. `carve upgrade --write --registered-extension samp` does it for you: `samp` names the whole 0.1 semantic span extension, so the same flag rewrites `:kbd[...]`, `:abbr[...]` and the others. In 0.2 `kbd`, `abbr` and `time` spans write their elements in core, while `var`, `cite`, `dfn` and `samp` need `carve.semanticSpan` registered."
   },
   "samples": {
