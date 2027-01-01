@@ -25,20 +25,9 @@
           "ticket-carve-7683"
         ],
         "rs": [
-          "test-html-8484e8b355",
           "test-html-8495b8fdcf",
           "test-html-a08e375c45",
-          "test-html-a3482dcc8f",
-          "test-html-daf1ab6a11",
-          "ticket-carve-9018",
-          "ticket-carve-9018-code",
-          "ticket-carve-9018-code-span",
-          "ticket-carve-9018-end",
-          "ticket-carve-9018-line-feed-after",
-          "ticket-carve-9018-line-feed-before",
-          "ticket-carve-9018-nested",
-          "ticket-carve-9018-two",
-          "ticket-carve-9018-two-end"
+          "test-html-daf1ab6a11"
         ]
       },
       "causes": [
@@ -82,7 +71,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 11
+            "rs": 0
           }
         },
         {
