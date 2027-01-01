@@ -2079,3 +2079,13 @@ Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
 | CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | differs | differs | differs |
 | CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
 | CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |
+
+## Engine gaps for a change inside an included file in `renderDiff`
+
+DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve/issues/9023): `renderDiff` compares the blocks of an expanded include in its place (C2-H-219, C2-H-220). Measured on the engine `main` heads carve-js `1fd7aed7`, carve-php `22818da0` and carve-rs `a27c66c6`. The cases that differ carry the engine in `expectedFail`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| DR-076, DR-078 to DR-080, DR-083 to DR-085, DR-089 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | differs | differs |
+| DR-077, DR-081, DR-082 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | pass | differs |
+| DR-086 to DR-088 | [#9023](https://github.com/markup-carve/carve/issues/9023) | pass | pass | pass |
