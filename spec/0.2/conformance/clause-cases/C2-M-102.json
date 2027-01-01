@@ -1414,6 +1414,25 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9800",
+   "clauses": [
+    "C2-M-102"
+   ],
+   "why": "C2-M-102: It maps a `<span>` whose effective `font-weight` is `bold` or a numeric weight of at least 600 to strong ... the declarations that stay are written as `name: value`, the name in lower case and without the ASCII whitespace around name and value, joined by `; `.",
+   "summary": "a no-break space in front of `bold` is no ASCII whitespace, so the value is not `bold` and the declaration stays (carve#8736)",
+   "kind": "import",
+   "html": "<p>x <span style=\"font-weight:&nbsp;bold\">b</span></p>",
+   "options": {
+    "adapter": "google-docs"
+   },
+   "expected": {
+    "carve": "x [b]{style=\"font-weight:  bold\"}\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

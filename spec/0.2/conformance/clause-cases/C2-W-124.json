@@ -1024,6 +1024,266 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9809",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-W-117: No such loss is silent.",
+   "summary": "a soft break with attributes at the end of a paragraph and at the start of an item has one report, at the break and not at its attributes (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "w"
+       },
+       {
+        "type": "soft_break",
+        "attrs": {
+         "classes": [
+          "x"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "marker": {
+       "kind": "bullet",
+       "char": "-"
+      },
+      "spacing": "tight",
+      "children": [
+       {
+        "type": "list_item",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "soft_break",
+            "attrs": {
+             "id": "q"
+            }
+           },
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "w\n\n- x\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/1"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/1/children/0/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9810",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-W-117: a paragraph, a list or a description list with no children",
+   "summary": "an empty paragraph is the one loss: the links of the paragraph behind it and of the block behind the quote read back (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "children": [
+       {
+        "type": "paragraph",
+        "children": []
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "link",
+          "href": "u",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "value": " "
+         },
+         {
+          "type": "link",
+          "href": "v",
+          "children": [
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "word"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "link",
+        "href": "u",
+        "children": [
+         {
+          "type": "text",
+          "value": "z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> [x](u) [x](v)\n>\n> word\n\n[z](u)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9811",
+   "clauses": [
+    "C2-W-124",
+    "C2-B-202"
+   ],
+   "why": "C2-W-124: Where a field that cannot be spelled makes its whole node read back as another type, as a frontmatter `format` that is no format name does, the report is `structure-unspellable` at that node. C2-B-202: A double-quoted path is `\"`, one or more characters and `\"`",
+   "summary": "an include with an empty path reads back as a paragraph, so the report is at the node (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "include",
+      "path": ""
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "{{ \"\" }}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9812",
+   "clauses": [
+    "C2-W-124",
+    "C2-W-116",
+    "C2-W-117"
+   ],
+   "why": "C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it. C2-W-116: raw inline as a code span with `{=format}` glued to it C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node.",
+   "summary": "a raw block in a caption whose format no marker spells has one report (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "block_quote",
+      "caption": {
+       "type": "caption",
+       "children": [
+        {
+         "type": "raw_block",
+         "format": "=1",
+         "value": "a"
+        }
+       ]
+      },
+      "children": [
+       {
+        "type": "paragraph",
+        "children": [
+         {
+          "type": "text",
+          "value": "k"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "> k\n^ `a`{==1}\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/caption/children/0"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
