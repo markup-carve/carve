@@ -2109,3 +2109,12 @@ The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets th
 |---|---|---|---|---|
 | CC-9684 to CC-9687, CC-9690 to CC-9692 | [#9010](https://github.com/markup-carve/carve/issues/9010) | differs | differs | differs |
 | CC-9688, CC-9689, CC-9693, CC-9694 | [#9010](https://github.com/markup-carve/carve/issues/9010) | pass | pass | pass |
+
+## Engine gaps for the text beside the code of a `<pre>`
+
+[#8933](https://github.com/markup-carve/carve/issues/8933) keeps the text of all `<code>` children of a `<pre>` and reports other text in it with `import-structure-repaired` (C2-M-030). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep only the first `<code>` and report nothing, so `--strict-losses` ends with status 0.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9695, CC-9696, CC-9698 to CC-9703, CC-9706, CC-9707 | [#8933](https://github.com/markup-carve/carve/issues/8933) | differs | differs | differs |
+| CC-9697, CC-9704, CC-9705 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | pass |

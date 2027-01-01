@@ -830,6 +830,12 @@ The section of an include may hold every character outside ASCII (C2-B-203), so 
 
 `{{ #über }}`, with no path, stays text, and `reserved-syntax` reports it instead of `empty-include-path` (C2-N-089). Tags, snippet names, region names and ids in `{#name}` stay ASCII.
 
+### After 0.2.5: text beside the code of a `<pre>` in an HTML import
+
+An HTML import still drops the text of a `<pre>` outside its `<code>` child, such as a line number or the label of a copy button. It now reports it with `import-structure-repaired` (C2-M-030), so an import with `--strict-losses` that passed in the engines up to 0.2.5 can fail. Move the text into the `<code>`, or remove it, to import the page without this report.
+
+A `<pre>` with several `<code>` children, as with one for each line, now keeps the text of all of them. The engines up to 0.2.5 keep only the first and report nothing.
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:
