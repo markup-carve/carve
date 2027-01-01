@@ -2116,5 +2116,5 @@ The ruling on [#9010](https://github.com/markup-carve/carve/issues/9010) lets th
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9695, CC-9696, CC-9698 to CC-9703, CC-9706, CC-9707 | [#8933](https://github.com/markup-carve/carve/issues/8933) | differs | differs | differs |
+| CC-9695, CC-9696, CC-9698, CC-9699, CC-9703, CC-9706 to CC-9712 | [#8933](https://github.com/markup-carve/carve/issues/8933) | differs | differs | differs |
 | CC-9697, CC-9704, CC-9705 | [#8933](https://github.com/markup-carve/carve/issues/8933) | pass | pass | pass |

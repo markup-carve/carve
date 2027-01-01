@@ -1283,7 +1283,8 @@ missing has to refresh a preview, and a host that watches only what it read
 would stay stale at the moment the author fixes the problem.
 
 On the command line, `--report-includes <path>` writes the dependencies as
-JSON. For a document that includes `phrase.crv` and a missing `missing.crv`:
+JSON. The path must not lead to one of the included files (see
+[the command line](./command-line)). For a document that includes `phrase.crv` and a missing `missing.crv`:
 
 ```json
 {

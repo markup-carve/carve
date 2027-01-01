@@ -163,7 +163,7 @@
    "from": []
   },
   {
-   "id": "CC-9700",
+   "id": "CC-9708",
    "clauses": [
     "C2-M-030"
    ],
@@ -186,7 +186,7 @@
    "from": []
   },
   {
-   "id": "CC-9701",
+   "id": "CC-9709",
    "clauses": [
     "C2-M-030",
     "C2-M-022"
@@ -210,7 +210,7 @@
    "from": []
   },
   {
-   "id": "CC-9702",
+   "id": "CC-9710",
    "clauses": [
     "C2-M-030",
     "C2-M-081"
@@ -370,6 +370,58 @@
     "status": 0,
     "stdout": "```\nline 1\nline 2\nline 3\n```\n",
     "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9711",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: Where several `<code>` children have such a class, the first in order counts, and another language is dropped and reported as any other attribute.",
+   "summary": "the language of a pre comes from the first code element that names one (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>a</code>\n<code class=\"language-js\">b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\nb\n",
+      "syntax": "js"
+     }
+    ],
+    "carve": "```js\na\nb\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9712",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: Where several `<code>` children have such a class, the first in order counts, and another language is dropped and reported as any other attribute.",
+   "summary": "a repeated language is not reported and another one is (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code class=\"language-js\">a</code>\n<code class=\"language-js\">b</code>\n<code class=\"language-php\">c</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\nb\nc\n",
+      "syntax": "js"
+     }
+    ],
+    "carve": "```js\na\nb\nc\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-attribute-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
    },
    "from": []
   }
