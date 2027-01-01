@@ -106,6 +106,65 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9817",
+   "clauses": [
+    "C2-W-039",
+    "C2-N-080"
+   ],
+   "why": "C2-W-039: A div in the children of an include does not count, because the writer never writes it (C2-N-080).",
+   "summary": "a div around an expanded include keeps three colons when the included file holds a div (carve#9041)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "div",
+      "attrs": {
+       "classes": [
+        "a"
+       ]
+      },
+      "children": [
+       {
+        "type": "include",
+        "path": "c.crv",
+        "file": "c.crv",
+        "children": [
+         {
+          "type": "div",
+          "attrs": {
+           "classes": [
+            "a"
+           ]
+          },
+          "children": [
+           {
+            "type": "paragraph",
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "::: a\n{{ c.crv }}\n:::\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

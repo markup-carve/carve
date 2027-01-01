@@ -994,6 +994,180 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9818",
+   "clauses": [
+    "C2-X-026",
+    "C2-W-039",
+    "C2-N-081"
+   ],
+   "why": "C2-X-026: `source.body` is the canonical Carve spelling of the claimed node's content, without its opener, closer or attached outer attributes. C2-W-039: A div in the children of an include does not count, because the writer never writes it (C2-N-080).",
+   "summary": "the recorded body of a tabs block does not depend on the divs of an included file (carve#9041)",
+   "kind": "parse",
+   "input": ":::: tabs\n::: tab \"A\"\n{{ c.crv }}\n:::\n::::\n",
+   "files": {
+    "c.crv": {
+     "text": "::: a\nx\n:::\n"
+    }
+   },
+   "options": {
+    "extensions": [
+     "carve.tabs"
+    ]
+   },
+   "expected": {
+    "children": [
+     {
+      "children": [],
+      "fallback": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ],
+          "type": "strong"
+         }
+        ],
+        "type": "paragraph"
+       },
+       {
+        "children": [
+         {
+          "attrs": {
+           "classes": [
+            "a"
+           ]
+          },
+          "children": [
+           {
+            "children": [
+             {
+              "type": "text",
+              "value": "x"
+             }
+            ],
+            "type": "paragraph"
+           }
+          ],
+          "type": "div"
+         }
+        ],
+        "file": "c.crv",
+        "path": "c.crv",
+        "type": "include"
+       }
+      ],
+      "name": "carve.tabs",
+      "slots": {
+       "tabs": [
+        {
+         "children": [],
+         "fallback": [
+          {
+           "children": [
+            {
+             "children": [
+              {
+               "type": "text",
+               "value": "A"
+              }
+             ],
+             "type": "strong"
+            }
+           ],
+           "type": "paragraph"
+          },
+          {
+           "children": [
+            {
+             "attrs": {
+              "classes": [
+               "a"
+              ]
+             },
+             "children": [
+              {
+               "children": [
+                {
+                 "type": "text",
+                 "value": "x"
+                }
+               ],
+               "type": "paragraph"
+              }
+             ],
+             "type": "div"
+            }
+           ],
+           "file": "c.crv",
+           "path": "c.crv",
+           "type": "include"
+          }
+         ],
+         "name": "carve.tab",
+         "slots": {
+          "body": [
+           {
+            "children": [
+             {
+              "attrs": {
+               "classes": [
+                "a"
+               ]
+              },
+              "children": [
+               {
+                "children": [
+                 {
+                  "type": "text",
+                  "value": "x"
+                 }
+                ],
+                "type": "paragraph"
+               }
+              ],
+              "type": "div"
+             }
+            ],
+            "file": "c.crv",
+            "path": "c.crv",
+            "type": "include"
+           }
+          ],
+          "title": [
+           {
+            "type": "text",
+            "value": "A"
+           }
+          ]
+         },
+         "source": {
+          "body": "{{ c.crv }}\n",
+          "form": "div",
+          "name": "tab",
+          "title": "A"
+         },
+         "type": "block_extension",
+         "version": "1"
+        }
+       ]
+      },
+      "source": {
+       "body": "::: tab \"A\"\n{{ c.crv }}\n:::\n",
+       "form": "div",
+       "name": "tabs"
+      },
+      "type": "block_extension",
+      "version": "1"
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

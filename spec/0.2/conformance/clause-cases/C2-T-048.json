@@ -66,6 +66,35 @@
     "stderrCategory": "flatten-changed"
    },
    "from": []
+  },
+  {
+   "id": "CC-9823",
+   "clauses": [
+    "C2-T-048",
+    "C2-T-047"
+   ],
+   "why": "C2-T-047: in the order of the expanded tree (C2-N-020, C2-N-031) and with its label unchanged.",
+   "summary": "flatten of two quotes that include one file with a note fails with flatten-changed (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "> {{ a.crv }}\n\n> {{ a.crv }}\n"
+    },
+    "a.crv": {
+     "text": "hi[^n]\n\n[^n]: note\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "flatten-changed"
+   },
+   "from": []
   }
  ]
 }
