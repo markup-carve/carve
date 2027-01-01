@@ -212,7 +212,7 @@ The importer reports these codes:
 | `import-element-mapped` | warning | an element without a Carve counterpart read as a `div`, a `span` or its children; a block element inside inline content; a `<section>` without a heading; MathML without TeX |
 | `import-attribute-dropped` | warning | an attribute the tree does not keep: an event handler, a name that is no Carve key, an invalid `dir`, a section or wrapper attribute, an out-of-range list start, an unknown task state, a value outside its set |
 | `import-destination-denied` | warning | a link or image destination that fails the deny list; the link becomes its text and the image its alt text |
-| `import-structure-repaired` | warning | content dropped or changed so that the tree is valid: a non-item child of a list, a foreign child of a table or description list, a second table head or foot, a clamped row span, an empty node that held attributes, a ruby base with no annotation, a ranged comment read as a point |
+| `import-structure-repaired` | warning | content dropped or changed so that the tree is valid: a non-item child of a list, a foreign child of a table or description list, a second table head or foot, text beside the `<code>` of a `<pre>`, a clamped row span, an empty node that held attributes, a ruby base with no annotation, a ranged comment read as a point |
 | `import-carrier-ignored` | warning | a `data-carve-*` carrier that was malformed or contradicted |
 | `import-whitespace-normalized` | hint | whitespace removed or a line break turned into a space; no visible text changed |
 
@@ -572,9 +572,46 @@ Changed in 0.2: 0.1 wrote an empty `<dd>` as `: {empty}`. 0.2 writes an empty li
 
 ## Code blocks
 
-`<pre>` is a code block. Its value is the text of its `<code>` child when it has one, otherwise its own text. Each `<br>` inside is one line feed, and any other markup inside is dropped. A value that is not empty and does not end with a line feed gets one. The `title` of `<pre>` is the block's title, and the other attributes of `<pre>` stay on the block.
+`<pre>` is a code block. Its value is the text of its `<code>` child when it has one, otherwise its own text. Each `<br>` in the value is one line feed, and any other markup inside is dropped. A value that is not empty and does not end with a line feed gets one. The `title` of `<pre>` is the block's title, and the other attributes of `<pre>` stay on the block.
 
 Many pages and editors break the lines of a code block with `<br>`. `<pre>a<br>b</pre>` is a code block with the lines `a` and `b`, and nothing is reported. A `<br>` at the very end adds no empty line. A `<br>` next to a line feed gives two line breaks, as in a browser. The engines up to 0.2.5 still drop the `<br>` and join the lines.
+
+### Text beside the code
+
+Text in a `<pre>` outside its `<code>` child is not part of the code. Web pages put line numbers and the labels of copy buttons there. It is dropped, and one entry for the `<pre>` reports it, so `--strict-losses` fails. Whitespace alone is not reported.
+
+```html
+<pre>$ <code>npm test</code>
+Done.</pre>
+```
+
+````crv
+```
+npm test
+```
+````
+
+Reported: `import-structure-repaired` on `<pre>`.
+
+Some highlighters write one `<code>` for each line. The value is then the text of all of them, with the whitespace between them.
+
+```html
+<pre><code>line 1</code>
+<code>line 2</code>
+<code>line 3</code></pre>
+```
+
+````crv
+```
+line 1
+line 2
+line 3
+```
+````
+
+Reported: nothing.
+
+The engines up to 0.2.5 keep only the first `<code>` and report nothing in both cases.
 
 ### The last newline of a code block is its terminator
 

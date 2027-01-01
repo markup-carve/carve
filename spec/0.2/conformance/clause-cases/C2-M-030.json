@@ -21,6 +21,357 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9695",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-081"
+   ],
+   "why": "C2-M-030: Any other text in a `<pre>` with a `<code>` child is dropped. C2-M-030: Other text is reported with one `import-structure-repaired` entry for the `<pre>`.",
+   "summary": "text before and after the code of a pre is dropped with one report (carve#8933)",
+   "kind": "import",
+   "html": "<pre>$ <code>npm test</code>\nDone.</pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "npm test\n"
+     }
+    ],
+    "carve": "```\nnpm test\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "pre",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 40
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9696",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-081"
+   ],
+   "why": "C2-M-030: Any other text in a `<pre>` with a `<code>` child is dropped. C2-M-030: Other text is reported with one `import-structure-repaired` entry for the `<pre>`.",
+   "summary": "a line number in an element beside the code of a pre is dropped and reported (carve#8933)",
+   "kind": "import",
+   "html": "<pre><span class=\"ln\">1</span><code class=\"language-js\">let a</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "let a\n",
+      "syntax": "js"
+     }
+    ],
+    "carve": "```js\nlet a\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "pre",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 74
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9697",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: Any other text in a `<pre>` with a `<code>` child is dropped. C2-M-030: Whitespace dropped this way is not reported.",
+   "summary": "whitespace alone beside the code of a pre is not reported (carve#8933)",
+   "kind": "import",
+   "html": "<pre>\n  <code>x</code>\n</pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "x\n"
+     }
+    ],
+    "carve": "```\nx\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9698",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them.",
+   "summary": "a pre with one code element for each line keeps all lines (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>line 1</code>\n<code>line 2</code>\n<code>line 3</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "line 1\nline 2\nline 3\n"
+     }
+    ],
+    "carve": "```\nline 1\nline 2\nline 3\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9699",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them.",
+   "summary": "the indentation between two code elements of a pre is kept (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>a {</code>\n  <code>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a {\n  b\n"
+     }
+    ],
+    "carve": "```\na {\n  b\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9700",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them.",
+   "summary": "two code elements of a pre with nothing between them are joined (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>a</code><code>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9701",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-022"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them. C2-M-022: A `<br>` in the text of `<pre>` is one line feed (C2-M-030).",
+   "summary": "a <br> between two code elements of a pre is a line feed (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>a</code><br><code>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\nb\n"
+     }
+    ],
+    "carve": "```\na\nb\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9702",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-081"
+   ],
+   "why": "C2-M-030: Any other text in a `<pre>` with a `<code>` child is dropped. C2-M-030: Other text is reported with one `import-structure-repaired` entry for the `<pre>`.",
+   "summary": "text between two code elements of a pre is reported (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>one</code> + <code>two</code></pre>",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "pre",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 46
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9703",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-081"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them. C2-M-030: Any other text in a `<pre>` with a `<code>` child is dropped. C2-M-030: Other text is reported with one `import-structure-repaired` entry for the `<pre>`.",
+   "summary": "text before several code elements of a pre is dropped and their text is kept (carve#8933)",
+   "kind": "import",
+   "html": "<pre>Copy<code>a</code>\n<code>b</code></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "a\nb\n"
+     }
+    ],
+    "carve": "```\na\nb\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-structure-repaired",
+      "channel": "render-loss",
+      "severity": "warning",
+      "foreignType": "pre",
+      "range": {
+       "startOffset": 0,
+       "endOffset": 44
+      }
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9704",
+   "clauses": [
+    "C2-M-030",
+    "C2-M-066"
+   ],
+   "why": "C2-M-030: Content that C2-M-066 drops has its own entry and does not count as such text.",
+   "summary": "a script beside the code of a pre has one report (carve#8933)",
+   "kind": "import",
+   "html": "<pre><code>ab</code><script>secret</script></pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "ab\n"
+     }
+    ],
+    "carve": "```\nab\n```\n",
+    "diagnostics": [
+     {
+      "code": "import-element-dropped"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9705",
+   "clauses": [
+    "C2-M-030"
+   ],
+   "why": "C2-M-030: Its value is the text of its `<code>` child when it holds one, and otherwise its own text.",
+   "summary": "the text of a pre with no code element is its value and is not reported (carve#8933)",
+   "kind": "import",
+   "html": "<pre>$ npm test\nDone.</pre>",
+   "options": {},
+   "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "$ npm test\nDone.\n"
+     }
+    ],
+    "carve": "```\n$ npm test\nDone.\n```\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9706",
+   "clauses": [
+    "C2-M-030",
+    "C2-T-034"
+   ],
+   "why": "C2-M-030: Other text is reported with one `import-structure-repaired` entry for the `<pre>`. C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "text beside the code of a pre fails an import under strict losses (carve#8933)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<pre>$ <code>npm test</code>\nDone.</pre>\n",
+   "options": {},
+   "expected": {
+    "status": 1,
+    "stdout": "",
+    "stderrCategory": "render-loss"
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9707",
+   "clauses": [
+    "C2-M-030",
+    "C2-T-034"
+   ],
+   "why": "C2-M-030: When it holds several, the value is the text of all of them in order, with the whitespace between them. C2-T-034: with `--strict-losses` a loss of either fails the file with the category `render-loss` and writes no source",
+   "summary": "several code elements of a pre pass an import under strict losses (carve#8933)",
+   "kind": "cli",
+   "args": [
+    "import",
+    "--from",
+    "html",
+    "--strict-losses",
+    "-"
+   ],
+   "stdin": "<pre><code>line 1</code>\n<code>line 2</code>\n<code>line 3</code></pre>\n",
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "```\nline 1\nline 2\nline 3\n```\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
