@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T23:29:17.946Z",
+  "generatedAt": "2027-01-01T00:22:51.213Z",
   "engineHeads": {
-    "carve-js": "f7bfff9dcf785bb7556918db351b755fe29e3de8",
-    "carve-php": "32b0ecaa4854897b916a11eccd03960539dd6f95",
-    "carve-rs": "57a0c81c492daaac2aa7a9b351e6e62c0281bdf4"
+    "carve-js": "2feb4fb6a208dd972ed56a55571c77350eb517c4",
+    "carve-php": "dc1549270b7acea46b048ff52ea210dab36c3ff4",
+    "carve-rs": "869c9f4872ab8a6ef645dfaa3b019ea32121668c"
   },
   "areas": [
     "render",
@@ -131,11 +131,11 @@
         "rate": 100
       },
       "export": {
-        "pass": 52,
-        "fail": 12,
+        "pass": 64,
+        "fail": 0,
         "unsupported": 0,
         "total": 64,
-        "rate": 81.25
+        "rate": 100
       },
       "format": {
         "pass": 494,
@@ -145,32 +145,32 @@
         "rate": 99.8
       },
       "write": {
-        "pass": 682,
-        "fail": 50,
+        "pass": 685,
+        "fail": 47,
         "unsupported": 0,
         "total": 732,
-        "rate": 93.17
+        "rate": 93.58
       },
       "parse": {
-        "pass": 305,
-        "fail": 2,
+        "pass": 307,
+        "fail": 0,
         "unsupported": 0,
         "total": 307,
-        "rate": 99.35
+        "rate": 100
       },
       "cli": {
-        "pass": 302,
-        "fail": 1,
+        "pass": 303,
+        "fail": 0,
         "unsupported": 0,
         "total": 303,
-        "rate": 99.67
+        "rate": 100
       },
       "lint": {
-        "pass": 1123,
-        "fail": 4,
+        "pass": 1127,
+        "fail": 0,
         "unsupported": 0,
         "total": 1127,
-        "rate": 99.65
+        "rate": 100
       },
       "tree": {
         "pass": 886,
@@ -187,11 +187,11 @@
         "rate": 100
       },
       "extensions": {
-        "pass": 208,
-        "fail": 4,
+        "pass": 212,
+        "fail": 0,
         "unsupported": 0,
         "total": 212,
-        "rate": 98.11
+        "rate": 100
       },
       "catalog": {
         "pass": 186,
