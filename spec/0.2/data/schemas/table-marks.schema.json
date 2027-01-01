@@ -101,6 +101,17 @@
             "items": { "enum": ["first_column", "left_cell_covered_by_row_span", "first_row_of_group", "cell_above_spans_columns"] },
             "uniqueItems": true,
             "description": "Where the mark joins nothing. A group is the head, the body or the foot (C2-B-174)."
+          },
+          "joins_wider_cell": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["column", "run_behind", "run_covers"],
+            "properties": {
+              "column": { "const": "first_of_cell" },
+              "run_behind": { "const": "<" },
+              "run_covers": { "const": "exactly_the_other_columns" }
+            },
+            "description": "The exception to `cell_above_spans_columns` (C2-B-172): the mark joins a cell of several columns with the run of marks directly behind it, and each mark of the run joins the same cell."
           }
         }
       }

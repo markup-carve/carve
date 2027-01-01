@@ -9,7 +9,7 @@
     "C2-B-174",
     "C2-B-187"
    ],
-   "why": "C2-B-172: A `<` in the first column, a `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and a `^` below a cell that spans more than one column join nothing (C2-B-173): in `|a|<|` above `|^|b|`, the `^` is the text of its cell.",
+   "why": "C2-B-172: A `<` in the first column, any other `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and any other `^` below a cell that spans more than one column join nothing (C2-B-173): in `|a|<|` above `|^|b|`, the `^` is the text of its cell.",
    "summary": "span mark at first row of body and foot",
    "input": "{footer-rows=1}\n|=|^|\n| 1 | 2 |\n| ^ | 3 |",
    "options": {},
@@ -152,7 +152,7 @@
     "C2-B-172",
     "C2-B-173"
    ],
-   "why": "C2-B-172: A `<` in the first column, a `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and a `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "why": "C2-B-172: A `<` in the first column, any other `<` whose left cell is covered by a row span from above, a `^` in the first row of its group and any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
    "summary": "a column span mark in the first column is reported at its cell",
    "kind": "lint",
    "input": "| < |\n",
@@ -183,6 +183,1227 @@
    "expected": {
     "notReported": [
      "table-span-marker-blocked"
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9660",
+   "clauses": [
+    "C2-B-172",
+    "C2-A-092",
+    "C2-H-058"
+   ],
+   "why": "C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell. C2-A-092: the `span` of the `^` cell is `rowspan`, that of each `<` cell is `colspan`, and the covering cell carries both counts.",
+   "summary": "a row span mark and the column span mark behind it extend a cell of two columns down (carve#8906)",
+   "input": "|= Region |= < |= Q1 |\n| North | < | 1 |\n| ^ | < | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th colspan=\"2\" scope=\"col\">Region</th><th scope=\"col\">Q1</th></tr>\n  </thead>\n  <tbody>\n    <tr><td rowspan=\"2\" colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "Region"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "Q1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9661",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a row span mark below a wider cell with a text cell behind it is text (carve#8906)",
+   "input": "| North | < | 1 |\n| ^ | b | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td>^</td><td>b</td><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9662",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a row span mark in each column of a wider cell is text (carve#8906)",
+   "input": "| North | < | 1 |\n| ^ | ^ | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td>^</td><td>^</td><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9663",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a run of column span marks longer than the wider cell leaves the row span mark as text, which the run extends (carve#8906)",
+   "input": "| North | < | 1 |\n| ^ | < | < |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td colspan=\"3\">^</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ],
+            "colspan": 3
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9664",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a run of column span marks shorter than the wider cell leaves the row span mark as text (carve#8906)",
+   "input": "| North | < | < | 1 |\n| ^ | < | a | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"3\">North</td><td>1</td></tr>\n    <tr><td colspan=\"2\">^</td><td>a</td><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 3
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9665",
+   "clauses": [
+    "C2-B-172"
+   ],
+   "why": "C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell.",
+   "summary": "a row span mark that joins a wider cell is not reported (carve#8906)",
+   "kind": "lint",
+   "input": "| North | < | 1 |\n| ^ | < | 2 |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9666",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a row span mark below a wider cell with a text cell behind it is reported (carve#8906)",
+   "kind": "lint",
+   "input": "| North | < | 1 |\n| ^ | b | 2 |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-blocked",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning",
+      "messageWhen": "the cell above the `^` spans more than one column"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9667",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "two row span marks below a wider cell are both reported (carve#8906)",
+   "kind": "lint",
+   "input": "| North | < | 1 |\n| ^ | ^ | 2 |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-blocked",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning",
+      "messageWhen": "the cell above the `^` spans more than one column"
+     },
+     {
+      "code": "table-span-marker-blocked",
+      "line": 2,
+      "column": 6,
+      "channel": "lint",
+      "severity": "warning",
+      "messageWhen": "the cell above the `^` spans more than one column"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9668",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-173"
+   ],
+   "why": "C2-B-172: any other `^` below a cell that spans more than one column join nothing (C2-B-173) C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a row span mark with a run longer than the wider cell is reported once (carve#8906)",
+   "kind": "lint",
+   "input": "| North | < | 1 |\n| ^ | < | < |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-blocked",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning",
+      "messageWhen": "the cell above the `^` spans more than one column"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9669",
+   "clauses": [
+    "C2-B-172"
+   ],
+   "why": "C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell.",
+   "summary": "a cell of two columns spans three rows (carve#8906)",
+   "input": "| North | < | 1 |\n| ^ | < | 2 |\n| ^ | < | 3 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td rowspan=\"3\" colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td>2</td></tr>\n    <tr><td>3</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 3
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "3"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9670",
+   "clauses": [
+    "C2-B-172"
+   ],
+   "why": "C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell.",
+   "summary": "a cell of three columns behind another cell spans two rows (carve#8906)",
+   "input": "| 1 | North | < | < |\n| 2 | ^ | < | < |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>1</td><td rowspan=\"2\" colspan=\"3\">North</td></tr>\n    <tr><td>2</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 3,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9673",
+   "clauses": [
+    "C2-B-172",
+    "C2-B-187"
+   ],
+   "why": "C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell.",
+   "summary": "a cell of two columns spans two rows of the foot (carve#8906)",
+   "input": "{footer-rows=2}\n| a | b | c |\n| North | < | 1 |\n| ^ | < | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td>a</td><td>b</td><td>c</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td rowspan=\"2\" colspan=\"2\">North</td><td>1</td></tr>\n    <tr><td>2</td></tr>\n  </tfoot>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_foot",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
     ]
    },
    "from": []

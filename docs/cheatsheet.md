@@ -382,6 +382,27 @@ A cell that holds only `^` merges upward (rowspan), and one that holds only `<` 
 ```
 :::
 
+A cell that spans columns and rows needs a mark in every place it covers: below it, one `^` and behind that one `<` for each further column of the cell. No engine release up to 0.2.5 reads this shape; those keep the `^` as text, and `carve lint` reports it.
+
+<!-- carve-sample {"lint":"the engines up to 0.2.5 read the row span mark below a wider cell as text","fmtSkip":"the engines up to 0.2.5 escape the mark"} -->
+```crv
+|= Region |= < |= Q1 |
+| North | < | 1 |
+| ^ | < | 2 |
+```
+
+```txt
+<table>
+  <thead>
+    <tr><th colspan="2" scope="col">Region</th><th scope="col">Q1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="2" colspan="2">North</td><td>1</td></tr>
+    <tr><td>2</td></tr>
+  </tbody>
+</table>
+```
+
 ### Alignment
 
 `<` left, `~` center, `>` right; `^` top, `~` middle, `v` bottom. Put the symbols in a brace prefix glued to the cell marker, before any other attributes: `|={>}` for a header, `|{> .num} 12.50 |` for a cell. A horizontal symbol may stand alone; a vertical symbol needs a horizontal partner. Use `?` to keep the column's horizontal alignment: `{?^}`, `{?~}` and `{?v}` set only the vertical axis. A header cell's symbols in the first row set the default for its column; a later cell overrides only itself.

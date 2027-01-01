@@ -810,6 +810,19 @@ Where the old output is meant, delete the attribute block.
 | --- | --- | --- | --- |
 | U-451 | `"Note:" before`, a straight quote behind `:` or `=` that closes in 0.2 **SILENT** | `“Note:” before`; 0.1 wrote `“Note:“ before`. | The tool keeps the 0.1 HTML and writes the opening glyph, `"Note:“ before`; type `"` again to get the closing quote; rewrite |
 
+### After 0.2.5: a cell that spans rows and columns
+
+A `^` in the first column of a cell of several columns now extends that cell down when the run of `<` cells directly behind it covers exactly the other columns (C2-B-172). The engines up to 0.2.5 keep this `^` as the text of its cell and report it with `table-span-marker-blocked`. The 0.1 engine gives the new result, so a 0.1 document needs no change.
+
+| You write below `\| North \| < \| 1 \|` | 0.2 up to 0.2.5 | Now |
+| --- | --- | --- |
+| `\| ^ \| < \| 2 \|` | a cell `^` of two columns, reported | `North` spans two rows and two columns |
+| `\| ^ \| b \| 2 \|`, `\| ^ \| ^ \| 2 \|`, `\| ^ \| < \| < \|` | each `^` is text, reported | unchanged |
+
+To keep the `^` as text, write `\^`. `carve fmt` up to 0.2.5 writes that escape, so a formatted document keeps its output.
+
+The tree of such a table has no new field: the covering cell carries `colspan` and `rowspan`, and each mark cell below it its `span` (C2-A-092). The writer spells a cell with both counts with these marks and no longer reports `field-unspellable` for its `rowspan` (C2-W-145). An HTML import with such a cell therefore passes `--strict-losses`, unless it loses something else.
+
 ### Ruling audit of 26 November 2026: lint
 
 The ruling audit of 26 November (#6812, group 6) settles four lint points for 0.2.0:

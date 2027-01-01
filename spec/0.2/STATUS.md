@@ -2054,3 +2054,14 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 |---|---|---|---|---|
 | test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | differs | differs | differs |
 | ticket-carve-9018-last | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | pass |
+
+## Engine gaps for a cell that spans rows and columns
+
+[#8906](https://github.com/markup-carve/carve/issues/8906) lets a `^` with the exact run of `<` cells behind it extend a cell of several columns down (C2-B-172), and the writer spells a cell with both counts that way (C2-W-145). Measured on the published releases carve-js 0.2.5 (`b4a577c8`), carve-php 0.2.4 (`f9cad27c`) and carve-rs 0.2.5 (`ae09208a`). All three keep the `^` as text and report it, and their writers drop the `rowspan` and report `field-unspellable`. In CC-9683, carve-rs accepts a `rowspan` that the marks below the cell contradict. CC-1456 and CC-9491 are older cases that now expect the marks. The fixtures are in the `expectedFails` lists of `conformance/import/manifest.json`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-1456, CC-9491, CC-9660, CC-9665, CC-9669 to CC-9673, CC-9677 to CC-9681 | [#8906](https://github.com/markup-carve/carve/issues/8906) | differs | differs | differs |
+| CC-9661 to CC-9664, CC-9666 to CC-9668, CC-9674 to CC-9676, CC-9682 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | pass |
+| CC-9683 | [#8906](https://github.com/markup-carve/carve/issues/8906) | pass | pass | differs |
+| test-html-8495b8fdcf, test-html-a08e375c45, test-html-daf1ab6a11 | [#8906](https://github.com/markup-carve/carve/issues/8906) | differs | differs | differs |

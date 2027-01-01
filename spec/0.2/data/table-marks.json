@@ -28,6 +28,7 @@
       "joins": "cell_above",
       "failed": "cell_with_the_mark_as_text",
       "blocked_by": ["first_row_of_group", "cell_above_spans_columns"],
+      "joins_wider_cell": { "column": "first_of_cell", "run_behind": "<", "run_covers": "exactly_the_other_columns" },
       "clauses": ["C2-B-172", "C2-B-173", "C2-B-174", "C2-B-183"]
     }
   ],
