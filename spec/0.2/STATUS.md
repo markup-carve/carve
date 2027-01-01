@@ -2054,3 +2054,12 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 |---|---|---|---|---|
 | test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | differs | differs | differs |
 | ticket-carve-9018-last | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | pass |
+
+## Engine gaps for an id in the value of a snippet definition
+
+[#9024](https://github.com/markup-carve/carve/issues/9024) leaves such an id out of the reserved ids (C2-H-024) and of the duplicate check (C2-A-039). Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9650, CC-9651 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | pass | differs |
+| CC-9652 | [#9024](https://github.com/markup-carve/carve/issues/9024) | pass | differs | differs |

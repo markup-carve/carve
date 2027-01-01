@@ -165,6 +165,22 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9652",
+   "clauses": [
+    "C2-A-039",
+    "C2-L-011"
+   ],
+   "why": "C2-A-039: An id in the value of a snippet definition is no anchor and is not compared: a copy drops it (C2-N-092).",
+   "summary": "An id in the value of a snippet is no duplicate of the same id in the document (#9024)",
+   "kind": "lint",
+   "input": "{$v}: [x]{#A .c}\n\n[y]{#A} {{ $v }}\n",
+   "options": {},
+   "expected": {
+    "diagnostics": []
+   },
+   "from": []
   }
  ]
 }
