@@ -794,7 +794,7 @@ Where the old output is meant, delete the attribute block.
 
 ### Ruling of 24 December 2026: a quote behind a colon or an equals sign can close
 
-0.1 and the engines up to 0.2.3 opened every straight quote behind `:` or `=`, so `"Note:"` ended in an opening glyph. Now the quote closes when whitespace, a hard break, the end of the content, a closing mark or bracket, or one of `.` `,` `;` `:` `!` `?` `)` `]` follows it directly (C2-I-104). Otherwise it opens as before. The apostrophe of C2-I-105 is not affected: `key:'90s` keeps `key:’90s`.
+0.1 and the engines up to 0.2.3 opened every straight quote behind `:` or `=`, so `"Note:"` ended in an opening glyph. Now the quote closes when whitespace, a hard break, the end of the content, or a closing mark or bracket follows it directly, and behind `:` also when one of `.` `,` `;` `:` `!` `?` `)` `]` follows (C2-I-104). Otherwise it opens as before. The apostrophe of C2-I-105 is not affected: `key:'90s` keeps `key:’90s`.
 
 | You write | 0.1 and up to 0.2.3 | Now |
 | --- | --- | --- |
@@ -802,6 +802,7 @@ Where the old output is meant, delete the attribute block.
 | `"Note:", he said` | `“Note:“, he said` | `“Note:”, he said` |
 | `("Tip:")` | `(“Tip:“)` | `(“Tip:”)` |
 | `key:"value"`, `a="b"` | `key:“value”`, `a=“b”` | unchanged |
+| `path="./data"` | `path=“./data”` | unchanged; 0.2.4 wrote `path=”./data”` |
 | `'He said "Note:"'` | `‘He said “Note:“‘` | unchanged; type `”` and `’` at the end |
 
 `smartTypographyTree` follows the same rule (C2-T-061). Where the opening glyph is meant, type `“` or `‘`. Djot import is unchanged: it keeps the glyph Djot gives.

@@ -64,6 +64,14 @@
       ]
     },
     {
+      "name": "extension_renders",
+      "value": 256,
+      "unit": "levels",
+      "clauses": [
+        "C2-X-092"
+      ]
+    },
+    {
       "name": "extension_resource_references",
       "value": 4096,
       "unit": "entries",

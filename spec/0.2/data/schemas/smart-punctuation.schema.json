@@ -99,7 +99,7 @@
         "closes_before": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["after_chars", "positions", "chars"],
+          "required": ["after_chars", "positions", "chars", "chars_apply_after"],
           "properties": {
             "after_chars": {
               "type": "array",
@@ -119,6 +119,13 @@
               "items": { "type": "string", "pattern": "^[\\s\\S]$" },
               "uniqueItems": true,
               "description": "Characters that close the quote when one follows it directly."
+            },
+            "chars_apply_after": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[\\s\\S]$" },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "The entries of `after_chars` that the inner `chars` apply to. Behind the others only `positions` close the quote."
             }
           },
           "description": "The exception to the opening rule: behind one of `after_chars` a quote closes when one of these follows it. Before anything else, an opening mark, an opening bracket and an atom included, it opens (C2-I-104)."
