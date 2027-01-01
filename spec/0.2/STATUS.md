@@ -2152,11 +2152,11 @@ CC-9713 to CC-9717 pin two points of C2-T-084. After a left-out definition, the 
 
 ## Engine gaps for included files inside containers
 
-CC-9817 and CC-9818 pin that a div of an included file does not count for the colon run of a div around the include ([#9041](https://github.com/markup-carve/carve/issues/9041)), and CC-9822 that it counts in `flatten`. CC-9819 to CC-9821 and CC-9823 pin where `flatten` writes the definitions and later metadata blocks of a file that is included in a container ([#9042](https://github.com/markup-carve/carve/issues/9042)). CC-9817 and CC-9818 were measured on carve-js `f1d7dbb7`, carve-php `fc61db4` and carve-rs `ae67fcf6`, the others on carve-js `f1d7dbb7`, carve-php `39a6c3ce` and carve-rs `5dd304d5`.
+CC-9817 and CC-9818 pin that a div of an included file does not count for the colon run of a div around the include ([#9041](https://github.com/markup-carve/carve/issues/9041)), and CC-9822 that it counts in `flatten`. CC-9819 to CC-9821 and CC-9823 to CC-9825 pin where `flatten` writes the definitions and later metadata blocks of a file that is included in a container ([#9042](https://github.com/markup-carve/carve/issues/9042)). CC-9817 and CC-9818 were measured on carve-js `f1d7dbb7`, carve-php `fc61db4` and carve-rs `ae67fcf6`, the others on carve-js `f1d7dbb7`, carve-php `39a6c3ce` and carve-rs `5dd304d5`.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
 | CC-9817 | [#9041](https://github.com/markup-carve/carve/issues/9041) | differs | differs | differs |
 | CC-9818 | [#9041](https://github.com/markup-carve/carve/issues/9041) | pass | differs | differs |
-| CC-9819 to CC-9821, CC-9823 | [#9042](https://github.com/markup-carve/carve/issues/9042) | differs | differs | differs |
+| CC-9819 to CC-9821, CC-9823 to CC-9825 | [#9042](https://github.com/markup-carve/carve/issues/9042) | differs | differs | differs |
 | CC-9822 | [#9041](https://github.com/markup-carve/carve/issues/9041) | pass | pass | pass |

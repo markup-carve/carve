@@ -66,7 +66,7 @@
     "C2-T-047",
     "C2-A-052"
    ],
-   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged.",
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in the order of the expanded tree (C2-N-020, C2-N-031) and with its label unchanged.",
    "summary": "flatten writes a note of an included file behind the quote that holds the include (carve#9042)",
    "kind": "cli",
    "files": {
@@ -96,7 +96,7 @@
     "C2-W-055",
     "C2-N-090"
    ],
-   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged. C2-W-055: The writer does not move definitions to the end and does not sort them, because their order is part of the tree (C2-A-080).",
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in the order of the expanded tree (C2-N-020, C2-N-031) and with its label unchanged. C2-W-055: The writer does not move definitions to the end and does not sort them, because their order is part of the tree (C2-A-080).",
    "summary": "flatten keeps a snippet definition of an included file in front of a later one (carve#9042)",
    "kind": "cli",
    "files": {
@@ -125,7 +125,7 @@
     "C2-T-047",
     "C2-A-049"
    ],
-   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in source order and with its label unchanged.",
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in the order of the expanded tree (C2-N-020, C2-N-031) and with its label unchanged.",
    "summary": "flatten writes a later metadata block of an included file behind the list that holds the include (carve#9042)",
    "kind": "cli",
    "files": {
@@ -154,7 +154,7 @@
     "C2-T-047",
     "C2-W-039"
    ],
-   "why": "C2-T-047: A div of an included file counts for the colon run of a div around the include here (C2-W-039), because it is written.",
+   "why": "C2-T-047: A div of an included file that stays inside a div around the include counts for the colon run of that div here (C2-W-039), because it is written",
    "summary": "flatten lengthens the run of a div around an included div (carve#9041)",
    "kind": "cli",
    "files": {
@@ -173,6 +173,65 @@
    "expected": {
     "status": 0,
     "stdout": ":::: a\n::: a\nx\n:::\n::::\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9824",
+   "clauses": [
+    "C2-T-047",
+    "C2-N-020",
+    "C2-N-090"
+   ],
+   "why": "C2-T-047: It is written at the top level, directly after the outermost block that holds the include, in the order of the expanded tree (C2-N-020, C2-N-031) and with its label unchanged. C2-N-090: The first definition of a name wins",
+   "summary": "flatten keeps a definition that the selection took in front of an earlier one of the file (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "> {{ s.crv @lines:3-5 }}\n"
+    },
+    "s.crv": {
+     "text": "{$v}: one\n\n{$v}: two\n\nv {{ $v }}\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "> v {{ $v }}\n\n{$v}: two\n\n{$v}: one\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9825",
+   "clauses": [
+    "C2-T-047",
+    "C2-W-039"
+   ],
+   "why": "C2-T-047: a div in a footnote definition that moved out does not.",
+   "summary": "flatten keeps three colons around a div whose only inner div moves out with its note (carve#9042)",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "::: a\n{{ f.crv }}\n:::\n"
+    },
+    "f.crv": {
+     "text": "hi[^n]\n\n[^n]: ::: a\n  x\n  :::\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "::: a\nhi[^n]\n:::\n\n[^n]: ::: a\n  x\n  :::\n",
     "stderrCategory": null
    },
    "from": []
