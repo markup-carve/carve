@@ -1,0 +1,46 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9806",
+   "clauses": [
+    "C2-H-177",
+    "C2-H-085",
+    "C2-H-165"
+   ],
+   "why": "C2-H-177: A heading outside the profile is degraded (C2-H-165) and writes no element and no id, so a reference link to it is written in its unresolved form (C2-H-085), as if the heading did not exist. C2-H-085: An unresolved full or collapsed reference renders its brackets and label as literal text C2-H-165: a footnote reference as `[^` and its key and `]`",
+   "summary": "a heading in a footnote that the comment profile leaves out is no target of a reference (carve#8736)",
+   "kind": "render",
+   "input": "q[^f] [a][h]\n\n[^f]: = h\n",
+   "options": {
+    "profile": "comment"
+   },
+   "expected": {
+    "html": "<p>q[^f] [a][h]</p>",
+    "diagnostics": [
+     {
+      "code": "profile-construct-degraded",
+      "channel": "render-loss",
+      "path": "/children/0/children/1",
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 6
+     },
+     {
+      "code": "profile-construct-degraded",
+      "channel": "render-loss",
+      "path": "/children/1",
+      "line": 3,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 10
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
