@@ -12,33 +12,10 @@
         "html/tests.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-9018",
-          "ticket-carve-9018-code",
-          "ticket-carve-9018-code-span",
-          "ticket-carve-9018-end",
-          "ticket-carve-9018-line-feed-after",
-          "ticket-carve-9018-line-feed-before",
-          "ticket-carve-9018-nested",
-          "ticket-carve-9018-two",
-          "ticket-carve-9018-two-end",
-          "test-html-8484e8b355",
-          "test-html-a3482dcc8f"
-        ],
+        "js": [],
         "php": [
           "ticket-carve-7681",
-          "ticket-carve-7683",
-          "ticket-carve-9018",
-          "ticket-carve-9018-code",
-          "ticket-carve-9018-code-span",
-          "ticket-carve-9018-end",
-          "ticket-carve-9018-line-feed-after",
-          "ticket-carve-9018-line-feed-before",
-          "ticket-carve-9018-nested",
-          "ticket-carve-9018-two",
-          "ticket-carve-9018-two-end",
-          "test-html-8484e8b355",
-          "test-html-a3482dcc8f"
+          "ticket-carve-7683"
         ],
         "rs": [
           "ticket-carve-9018",
@@ -76,8 +53,8 @@
             "markup-carve/carve#9018"
           ],
           "fails": {
-            "js": 11,
-            "php": 11,
+            "js": 0,
+            "php": 0,
             "rs": 11
           }
         },
@@ -2279,23 +2256,12 @@
         "gfm/sweep.json"
       ],
       "expectedFails": {
-        "js": [
-          "ticket-carve-9004",
-          "ticket-carve-9004-empty",
-          "ticket-carve-9004-quote",
-          "ticket-carve-9004-rows",
-          "ticket-carve-9004-strict"
-        ],
+        "js": [],
         "php": [
           "test-gfm-114dbf74b5",
           "test-gfm-8dfdff64a8",
           "test-gfm-92d48992b6",
-          "test-gfm-cbb0415f00",
-          "ticket-carve-9004",
-          "ticket-carve-9004-empty",
-          "ticket-carve-9004-quote",
-          "ticket-carve-9004-rows",
-          "ticket-carve-9004-strict"
+          "test-gfm-cbb0415f00"
         ],
         "rs": [
           "ticket-carve-9004",
@@ -2321,8 +2287,8 @@
             "markup-carve/carve#9004"
           ],
           "fails": {
-            "js": 5,
-            "php": 5,
+            "js": 0,
+            "php": 0,
             "rs": 5
           }
         },
