@@ -784,7 +784,7 @@
      {
       "code": "table-span-marker-attribute",
       "line": 2,
-      "column": 11,
+      "column": 10,
       "channel": "lint",
       "severity": "warning"
      }

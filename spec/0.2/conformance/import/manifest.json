@@ -2280,6 +2280,10 @@
           "test-gfm-cbb0415f00"
         ],
         "rs": [
+          "test-gfm-581639aa77",
+          "test-gfm-87b18e89ef",
+          "test-gfm-b965d7c558",
+          "ticket-carve-8811-own-id",
           "ticket-carve-9004",
           "ticket-carve-9004-empty",
           "ticket-carve-9004-quote",
@@ -2288,6 +2292,21 @@
         ]
       },
       "causes": [
+        {
+          "id": "gfm-repeated-heading-fragment",
+          "summary": "A link to a heading that repeats names the heading whose own id it is (carve#8832)",
+          "cases": [
+            "ticket-carve-8811-own-id"
+          ],
+          "tickets": [
+            "markup-carve/carve#8832"
+          ],
+          "fails": {
+            "js": 0,
+            "php": 0,
+            "rs": 1
+          }
+        },
         {
           "id": "gfm-table-excess-cells",
           "summary": "Cells of a GFM table row beyond its header",
@@ -2690,7 +2709,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 0
+            "rs": 1
           }
         },
         {
@@ -3280,7 +3299,7 @@
           "fails": {
             "js": 0,
             "php": 0,
-            "rs": 0
+            "rs": 2
           }
         },
         {
