@@ -2054,3 +2054,13 @@ Measured on the engine `main` heads carve-js `076149d0`, carve-php `dd6b0200` an
 |---|---|---|---|---|
 | test-html-8484e8b355, test-html-a3482dcc8f, ticket-carve-9018, ticket-carve-9018-code, ticket-carve-9018-code-span, ticket-carve-9018-end, ticket-carve-9018-line-feed-after, ticket-carve-9018-line-feed-before, ticket-carve-9018-nested, ticket-carve-9018-two, ticket-carve-9018-two-end | [#9018](https://github.com/markup-carve/carve/issues/9018) | differs | differs | differs |
 | ticket-carve-9018-last | [#9018](https://github.com/markup-carve/carve/issues/9018) | pass | pass | pass |
+
+## Engine gaps for a change inside an included file in `renderDiff`
+
+DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve/issues/9023): `renderDiff` compares the blocks of an expanded include in its place (C2-H-219, C2-H-220). Measured on the engine `main` heads carve-js `1fd7aed7`, carve-php `22818da0` and carve-rs `a27c66c6`. The cases that differ carry the engine in `expectedFail`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| DR-076, DR-078 to DR-080, DR-083 to DR-085, DR-089 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | differs | differs |
+| DR-077, DR-081, DR-082 | [#9023](https://github.com/markup-carve/carve/issues/9023) | differs | pass | differs |
+| DR-086 to DR-088 | [#9023](https://github.com/markup-carve/carve/issues/9023) | pass | pass | pass |
