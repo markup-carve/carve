@@ -14459,6 +14459,70 @@
     "diagnosticsOrdered": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9801",
+   "clauses": [
+    "C2-W-117",
+    "C2-I-089",
+    "C2-W-124"
+   ],
+   "why": "C2-W-117: For every node, field and value of a supplied tree that no clause of this document writes in a form that reads back to the same value, the writer writes the nearest form it can spell, or leaves the node or field out, and reports the loss: `field-unspellable` for a field, `structure-unspellable` for a node. C2-I-089: Its content is inline content, in which `[^` opens no footnote reference and `^[` no inline footnote, at any depth: in both the caret is text and the bracket an ordinary bracket, so `[^1]` and `^[b]` there are text C2-W-124: A loss is reported at the node that did not read back, not at a wrapper around it.",
+   "summary": "an inline footnote of one space inside an inline footnote is reported beside the small caps behind it, and the outer footnote is not (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "inline_footnote",
+        "children": [
+         {
+          "type": "inline_footnote",
+          "children": [
+           {
+            "type": "text",
+            "value": " "
+           }
+          ]
+         },
+         {
+          "type": "small_caps",
+          "children": [
+           {
+            "type": "code",
+            "value": "q"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "^[^[ ]`q`]\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/0"
+     },
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true,
+    "diagnosticsOrdered": true
+   },
+   "from": []
   }
  ]
 }
