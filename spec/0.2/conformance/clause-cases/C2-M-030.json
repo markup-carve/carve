@@ -418,7 +418,8 @@
     "carve": "```js\na\nb\nc\n```\n",
     "diagnostics": [
      {
-      "code": "import-attribute-dropped"
+      "code": "import-attribute-dropped",
+      "range": {"startOffset": 75, "endOffset": 110}
      }
     ],
     "diagnosticsComplete": true
