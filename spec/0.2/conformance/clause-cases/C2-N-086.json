@@ -34,6 +34,89 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9814",
+   "clauses": [
+    "C2-N-086",
+    "C2-N-063"
+   ],
+   "why": "C2-N-086: For a section the whole file is linted, and only the findings from the first line of the selected heading or block through the last line of the last selected block are kept. C2-N-063: The range of a finding is counted in the file of the node its path names",
+   "summary": "a link definition, a snippet, a footnote and an id in the included section repeat one above it, and a duplicate above the section is not reported (carve#8736)",
+   "kind": "lint",
+   "input": "{{ f.crv #T }}\n",
+   "files": {
+    "f.crv": {
+     "text": "[o]: /a\n\n[o]: /b\n\n[l]: /a\n\n{$s}: a\n\n[^n]: a\n\n{#r}\np\n\n= T\n\n[l]: /b\n\n{$s}: b\n\n[^n]: b\n\n{#r}\n[x][l]\n"
+    }
+   },
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "duplicate-link-reference-definition",
+      "channel": "parse",
+      "path": "/children/0/children/1",
+      "file": "f.crv",
+      "line": 16,
+      "column": 1,
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     },
+     {
+      "code": "duplicate-snippet",
+      "channel": "parse",
+      "path": "/children/0/children/2",
+      "file": "f.crv",
+      "line": 18,
+      "column": 2,
+      "endLine": 18,
+      "endColumn": 4,
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     },
+     {
+      "code": "duplicate-footnote-definition",
+      "channel": "parse",
+      "path": "/children/0/children/3",
+      "file": "f.crv",
+      "line": 20,
+      "column": 1,
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     },
+     {
+      "code": "duplicate-id",
+      "channel": "parse",
+      "path": "/children/0/children/4",
+      "file": "f.crv",
+      "line": 22,
+      "column": 2,
+      "endLine": 22,
+      "endColumn": 4,
+      "includedBy": [
+       {
+        "line": 1,
+        "column": 1
+       }
+      ]
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
