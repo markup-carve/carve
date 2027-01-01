@@ -121,6 +121,106 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9713",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: The blocks around a definition are written as if it were not there.",
+   "summary": "a thematic break behind a left-out definition does not open frontmatter in Markdown (carve#9034)",
+   "kind": "export",
+   "input": "*[A]: x\n\n***\n\nk: A\n\n***\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "***\n\nk: <abbr title=\"x\">A</abbr>\n\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9714",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: The blocks around a definition are written as if it were not there.",
+   "summary": "a line of pluses behind a left-out definition does not open frontmatter in Markdown (carve#9034)",
+   "kind": "export",
+   "input": "*[A]: x\n\n+++\nk = A\n+++\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "\\+++\nk = <abbr title=\"x\">A</abbr>\n+++\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9715",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: The blocks around a definition are written as if it were not there.",
+   "summary": "a leading thematic break that opens no frontmatter keeps its hyphens in Markdown (carve#9034)",
+   "kind": "export",
+   "input": "*[A]: x\n\n***\n\nA\n\n***\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "---\n\n<abbr title=\"x\">A</abbr>\n\n---\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9716",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion.",
+   "summary": "an abbreviation span around the term with the same text uses the definition in Markdown (carve#9035)",
+   "kind": "export",
+   "input": "*[A]: x\n\n[A]{abbr=x}\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"x\">A</abbr>\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9717",
+   "clauses": [
+    "C2-T-084"
+   ],
+   "why": "C2-T-084: A definition is used when at least one `<abbr>` that the export writes for a use of its key (C2-A-117) carries its expansion.",
+   "summary": "a term in a footnote of an abbreviation span is no use of the definition in Markdown (carve#9035)",
+   "kind": "export",
+   "input": "*[A]: x\n\n[*^[A]*]{abbr=x}\n",
+   "to": "markdown",
+   "options": {},
+   "expected": {
+    "output": "<abbr title=\"x\">**[^1]**</abbr>\n\n[^1]: A\n",
+    "diagnostics": [
+     {
+      "code": "markdown-abbreviation-dropped",
+      "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 8,
+      "severity": "warning",
+      "channel": "render-loss"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
