@@ -761,7 +761,7 @@
       "afterFiles": { "f.crv": { "text": "new text\n" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<p><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins> text</p>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-077",
@@ -773,7 +773,7 @@
       "afterFiles": { "f.crv": { "text": "new text\n" } },
       "options": {},
       "expected": { "html": "<p>top <del class=\"carve-diff\">a</del><ins class=\"carve-diff\">b</ins></p>\n<p><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins> text</p>" },
-      "expectedFail": ["carve-js", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-078",
@@ -785,7 +785,7 @@
       "afterFiles": { "f.crv": { "text": "one\n\ntwo\n\nthree\n" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<p>one</p>\n<ins class=\"carve-diff\">\n  <p>two</p>\n</ins>\n<p>three</p>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-079",
@@ -797,7 +797,7 @@
       "afterFiles": { "f.crv": { "text": "mid\n\n{{ g.crv }}\n" }, "g.crv": { "text": "new text\n" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<p>mid</p>\n<p><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins> text</p>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-080",
@@ -809,7 +809,7 @@
       "afterFiles": { "f.crv": { "text": "new text\n" } },
       "options": {},
       "expected": { "html": "<blockquote>\n  <p>top</p>\n  <p><del class=\"carve-diff\">old</del><ins class=\"carve-diff\">new</ins> text</p>\n</blockquote>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-081",
@@ -821,7 +821,7 @@
       "afterFiles": { "f.crv": { "text": "b\n\nc\n" } },
       "options": {},
       "expected": { "html": "<p>a</p>\n<p>b</p>\n<p>c</p>" },
-      "expectedFail": ["carve-js", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-082",
@@ -833,7 +833,7 @@
       "afterFiles": { "g.crv": { "text": "same\n" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<p>same</p>" },
-      "expectedFail": ["carve-js", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-083",
@@ -845,7 +845,7 @@
       "afterFiles": { "f.crv": { "text": "new text\n" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<del class=\"carve-diff\">\n  <p>{{ f.crv }}</p>\n</del>\n<ins class=\"carve-diff\">\n  <p>new text</p>\n</ins>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-084",
@@ -857,7 +857,7 @@
       "afterFiles": {},
       "options": {},
       "expected": { "html": "<p>top</p>\n<del class=\"carve-diff\">\n  <p>old text</p>\n</del>\n<ins class=\"carve-diff\">\n  <p>{{ f.crv }}</p>\n</ins>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-085",
@@ -869,7 +869,7 @@
       "afterFiles": { "f.crv": { "text": "" } },
       "options": {},
       "expected": { "html": "<p>top</p>\n<del class=\"carve-diff\">\n  <p>{{ f.crv }}</p>\n</del>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     },
     {
       "id": "DR-086",
@@ -914,7 +914,7 @@
       "afterFiles": { "f.crv": { "text": "= New\n\nbody\n" } },
       "options": {},
       "expected": { "html": "<section id=\"New\">\n  <h1><del class=\"carve-diff\">Old</del><ins class=\"carve-diff\">New</ins></h1>\n  <p>body</p>\n  <p>tail</p>\n</section>" },
-      "expectedFail": ["carve-js", "carve-php", "carve-rs"]
+      "expectedFail": ["carve-rs"]
     }
   ]
 }
