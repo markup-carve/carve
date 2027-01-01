@@ -768,6 +768,67 @@
     "diagnosticsComplete": true
    },
    "from": []
+  },
+  {
+   "id": "CC-9815",
+   "clauses": [
+    "C2-W-151",
+    "C2-A-175"
+   ],
+   "why": "C2-W-151: Where a `text` node of a supplied tree ends with spaces or tabs that the writer would leave at the end of a source line, before a soft break or at the end of the content of a paragraph, a heading, a line of a line block, a cell of a pipe table, a caption or a term, the writer drops them and reports no loss C2-A-175: a Carve writer does not invent syntax for it and reports what it could not write",
+   "summary": "a space before a ruby whose base starts with a soft break is dropped without a report (carve#8736)",
+   "kind": "write",
+   "tree": {
+    "type": "document",
+    "astVersion": "3.0",
+    "children": [
+     {
+      "type": "paragraph",
+      "children": [
+       {
+        "type": "text",
+        "value": "b "
+       },
+       {
+        "type": "ruby",
+        "pairs": [
+         {
+          "type": "ruby_pair",
+          "base": [
+           {
+            "type": "soft_break"
+           },
+           {
+            "type": "text",
+            "value": "x"
+           }
+          ],
+          "annotation": [
+           {
+            "type": "text",
+            "value": "r"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {},
+   "expected": {
+    "carve": "b\nx(r)\n",
+    "diagnostics": [
+     {
+      "code": "structure-unspellable",
+      "channel": "render-loss",
+      "path": "/children/0/children/1"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }
