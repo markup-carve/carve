@@ -221,6 +221,13 @@
    "html": "<pre><code>one</code> + <code>two</code></pre>",
    "options": {},
    "expected": {
+    "children": [
+     {
+      "type": "code_block",
+      "value": "one  two\n"
+     }
+    ],
+    "carve": "```\none  two\n```\n",
     "diagnostics": [
      {
       "code": "import-structure-repaired",
