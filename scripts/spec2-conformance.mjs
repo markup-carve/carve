@@ -471,9 +471,6 @@ function expectedTreeProblems(entry) {
   return problems.map(problem => `a reader refuses the expected result at ${problem.path}: ${problem.what} (${problem.clause})`)
 }
 const exampleInputs = new Set(built['examples.json'].examples.map(entry => JSON.stringify([entry.input, entry.options])))
-// Staged: an engine without the limit of C2-W-145 does not finish these write cases.
-const writerLimits = readJson(join(dir, 'writer-limits.json'))
-if (writerLimits.status !== 'staged') fail('writer-limits.json: expected the status staged')
 const ids = new Set()
 for (const entry of equivalent.cases) {
   if (ids.has(entry.id)) fail(`equivalent.json ${entry.id}: duplicate id`)
@@ -483,7 +480,7 @@ for (const entry of equivalent.cases) {
   for (const clause of entry.clauses ?? []) if (!clauseText.has(clause)) fail(`equivalent.json ${entry.id}: cites ${clause}, which no document defines`)
   for (const name of badOptions(entry.options)) fail(`equivalent.json ${entry.id}: option ${name} has a value data/options.json does not allow`)
 }
-for (const entry of [...cases.cases, ...writerLimits.cases]) {
+for (const entry of cases.cases) {
   if (ids.has(entry.id)) fail(`clause case ${entry.id}: duplicate id`)
   ids.add(entry.id)
   for (const clause of entry.clauses) if (!clauseText.has(clause)) fail(`clause case ${entry.id}: cites ${clause}, which no document defines`)

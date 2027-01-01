@@ -802,7 +802,7 @@ Where the old output is meant, delete the attribute block.
 | `"Note:", he said` | `“Note:“, he said` | `“Note:”, he said` |
 | `("Tip:")` | `(“Tip:“)` | `(“Tip:”)` |
 | `key:"value"`, `a="b"` | `key:“value”`, `a=“b”` | unchanged |
-| `path="./data"` | `path=“./data”` | unchanged; 0.2.4 wrote `path=”./data”` |
+| `path="./data"` | `path=“./data”` | unchanged; 0.2.4 and 0.2.5 wrote `path=”./data”` |
 | `'He said "Note:"'` | `‘He said “Note:“‘` | unchanged; type `”` and `’` at the end |
 
 `smartTypographyTree` follows the same rule (C2-T-061). Where the opening glyph is meant, type `“` or `‘`. Djot import is unchanged: it keeps the glyph Djot gives.
