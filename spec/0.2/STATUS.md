@@ -2075,7 +2075,7 @@ Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5.
 
 | Cases | Ticket | carve-js | carve-php | carve-rs |
 |---|---|---|---|---|
-| CC-9653, CC-9654 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
+| CC-9653, CC-9654, CC-9658 | [#9003](https://github.com/markup-carve/carve/issues/9003) | differs | differs | differs |
 | CC-9655 | [#8989](https://github.com/markup-carve/carve/issues/8989) | differs | differs | differs |
 | CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
 | CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |

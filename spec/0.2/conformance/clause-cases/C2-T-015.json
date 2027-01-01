@@ -470,7 +470,7 @@
    "clauses": [
     "C2-T-015"
    ],
-   "why": "C2-T-015: Once the includes of all inputs are resolved, and before a product or a report is written, a report path that leads to a file that an include read is refused with the category `usage` too, the files compared in the same way.",
+   "why": "C2-T-015: A report path that leads to a file that an include of an input read is refused with the category `usage` too, the files compared in the same way. That is tested once the includes of the input are resolved: the run stops at that input before its product (C2-T-017), and it writes no report.",
    "summary": "an include report over an included file is refused and the file stays",
    "kind": "cli",
    "files": {
@@ -508,8 +508,8 @@
    "clauses": [
     "C2-T-015"
    ],
-   "why": "C2-T-015: Once the includes of all inputs are resolved, and before a product or a report is written, a report path that leads to a file that an include read is refused with the category `usage` too, the files compared in the same way.",
-   "summary": "a loss report over a file that a nested include of the second input reads is refused before the first product",
+   "why": "C2-T-015: A report path that leads to a file that an include of an input read is refused with the category `usage` too, the files compared in the same way. That is tested once the includes of the input are resolved: the run stops at that input before its product (C2-T-017), and it writes no report.",
+   "summary": "a loss report over a file that a nested include of the second input reads stops the run behind the product of the first",
    "kind": "cli",
    "files": {
     "main.crv": {
@@ -535,7 +535,7 @@
    "options": {},
    "expected": {
     "status": 2,
-    "stdout": "",
+    "stdout": "<p>c</p>\n",
     "stderrCategory": "usage",
     "filesAfter": {
      "main.crv": {
@@ -549,6 +549,45 @@
      },
      "first.crv": {
       "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9658",
+   "clauses": [
+    "C2-T-015"
+   ],
+   "why": "C2-T-015: A report path that leads to a file that an include of an input read is refused with the category `usage` too, the files compared in the same way. That is tested once the includes of the input are resolved: the run stops at that input before its product (C2-T-017), and it writes no report.",
+   "summary": "a report over an included file is refused also where a later input is missing",
+   "kind": "cli",
+   "files": {
+    "main.crv": {
+     "text": "a\n\n{{ child.crv }}\n"
+    },
+    "child.crv": {
+     "text": "b\n"
+    }
+   },
+   "args": [
+    "render",
+    "--report-losses",
+    "child.crv",
+    "main.crv",
+    "missing.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "main.crv": {
+      "text": "a\n\n{{ child.crv }}\n"
+     },
+     "child.crv": {
+      "text": "b\n"
      }
     }
    },
