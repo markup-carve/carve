@@ -1,0 +1,115 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9827",
+   "clauses": [
+    "C2-H-152"
+   ],
+   "why": "C2-H-152: A column with a width carries `style=\"width: P%;\"`, where P is the width times 100 written as a decimal number without trailing zeros, so `0.305` gives `30.5%` and `0.25` gives `25%`.",
+   "summary": "whole-percent widths carry no binary floating-point rest (carve-rs#6495)",
+   "input": "{widths=\"7,28,29,57\"}\n| a | b | c | d |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <colgroup>\n    <col style=\"width: 7%;\">\n    <col style=\"width: 28%;\">\n    <col style=\"width: 29%;\">\n    <col style=\"width: 57%;\">\n  </colgroup>\n  <tbody>\n    <tr><td>a</td><td>b</td><td>c</td><td>d</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           },
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "type": "text",
+                "value": "d"
+               }
+              ],
+              "type": "cell_paragraph"
+             }
+            ],
+            "header": false,
+            "type": "table_cell"
+           }
+          ],
+          "type": "table_row"
+         }
+        ],
+        "type": "table_body"
+       }
+      ],
+      "columns": [
+       {
+        "type": "table_column",
+        "width": 0.07
+       },
+       {
+        "type": "table_column",
+        "width": 0.28
+       },
+       {
+        "type": "table_column",
+        "width": 0.29
+       },
+       {
+        "type": "table_column",
+        "width": 0.57
+       }
+      ],
+      "type": "table"
+     }
+    ]
+   },
+   "from": []
+  }
+ ]
+}
