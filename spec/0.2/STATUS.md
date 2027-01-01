@@ -1552,7 +1552,7 @@ CC-9210 to CC-9214 pin the ruling on [#8807](https://github.com/markup-carve/car
 
 ## Engine gaps for the limit of a supplied colspan
 
-CC-9486 to CC-9492 and CC-9494 pin the ruling on [#8944](https://github.com/markup-carve/carve/issues/8944): the writer writes at most 1,000 columns for a `colspan` that no mark cell gives and reports the lost count (C2-W-145). carve-js `856d955d` has no limit and differs in CC-9487 to CC-9489 and CC-9491, CC-9492 and CC-9494. CC-9493 pins a count of 100,000,000. It is staged in `conformance/writer-limits.json`, since an engine without the limit does not finish it. The ticket lists the engines that still differ.
+CC-9486 to CC-9492 and CC-9494 pin the ruling on [#8944](https://github.com/markup-carve/carve/issues/8944): the writer writes at most 1,000 columns for a `colspan` that no mark cell gives and reports the lost count (C2-W-145). carve-js `856d955d` has no limit and differs in CC-9487 to CC-9489 and CC-9491, CC-9492 and CC-9494. CC-9493 pins a count of 100,000,000. It was staged until the readiness baseline of all three engines had the limit, since an engine without it does not finish the case. The ticket lists the engines that still differ.
 
 ## Engine gaps for a div around a lazy line and a bracket before a caret
 
