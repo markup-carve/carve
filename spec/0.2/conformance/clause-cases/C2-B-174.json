@@ -144,6 +144,654 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9671",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-172"
+   ],
+   "why": "C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left, a `^` below a cell of one column and a `^` below a wider cell with the run of `<` cells that C2-B-172 asks for are part of that cell and add no cell to their row C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell.",
+   "summary": "a header cell of two columns spans two head rows (carve#8906)",
+   "input": "|= H |= < |= Q |\n|= ^ |= < |= R |\n| a | b | c |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" colspan=\"2\" scope=\"col\">H</th><th scope=\"col\">Q</th></tr>\n    <tr><th scope=\"col\">R</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td><td>b</td><td>c</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "H"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "Q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "R"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9672",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-172"
+   ],
+   "why": "C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left, a `^` below a cell of one column and a `^` below a wider cell with the run of `<` cells that C2-B-172 asks for are part of that cell and add no cell to their row C2-B-172: Below a cell that spans several columns, a `^` in the first column of that cell joins it when the run of `<` cells directly behind the `^` covers exactly the other columns of the cell. Each `<` of that run joins the same cell.",
+   "summary": "span marks without a header mark that join a wider header cell keep their row in the head (carve#8906)",
+   "input": "|= H | < |= Q |\n| ^ | < |= R |\n| a | b | c |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th rowspan=\"2\" colspan=\"2\" scope=\"col\">H</th><th scope=\"col\">Q</th></tr>\n    <tr><th scope=\"col\">R</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>a</td><td>b</td><td>c</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "H"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "Q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "R"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "a"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "b"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9674",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-172"
+   ],
+   "why": "C2-B-174: The head, each body and the foot are the groups of a table, and no span crosses from one into another. C2-B-174: For the head test (C2-B-178) a `<` with a cell to its left, a `^` below a cell of one column and a `^` below a wider cell with the run of `<` cells that C2-B-172 asks for are part of that cell and add no cell to their row",
+   "summary": "the span marks of the first body row join no wider header cell (carve#8906)",
+   "input": "|= H | < |= Q |\n| ^ | < | 1 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <thead>\n    <tr><th colspan=\"2\" scope=\"col\">H</th><th scope=\"col\">Q</th></tr>\n  </thead>\n  <tbody>\n    <tr><td colspan=\"2\">^</td><td>1</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_head",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "H"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": true,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "Q"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9675",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-173"
+   ],
+   "why": "C2-B-174: The head, each body and the foot are the groups of a table, and no span crosses from one into another. C2-B-173: A span mark that joins nothing is an ordinary cell that holds the mark as text, and `table-span-marker-blocked` reports it.",
+   "summary": "a row span mark below a wider header cell in the first body row is reported (carve#8906)",
+   "kind": "lint",
+   "input": "|= H | < |= Q |\n| ^ | < | 1 |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-blocked",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning",
+      "messageWhen": "the `^` stands in the first row of its group"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9676",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-187"
+   ],
+   "why": "C2-B-174: The head, each body and the foot are the groups of a table, and no span crosses from one into another.",
+   "summary": "the span marks of the first foot row join no wider cell of the body (carve#8906)",
+   "input": "{footer-rows=1}\n| North | < | 1 |\n| ^ | < | 2 |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td colspan=\"2\">North</td><td>1</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td colspan=\"2\">^</td><td>2</td></tr>\n  </tfoot>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "table_foot",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "^"
+               }
+              ]
+             }
+            ],
+            "colspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9678",
+   "clauses": [
+    "C2-B-174",
+    "C2-B-172"
+   ],
+   "why": "C2-B-174: The prefix of a mark that joins is kept for nothing else, and `table-span-marker-attribute` reports a brace block in it",
+   "summary": "a brace block on each mark that extends a wider cell down is reported (carve#8906)",
+   "kind": "lint",
+   "input": "| North | < | 1 |\n|{.a} ^ |{.b} < | 2 |\n",
+   "options": {},
+   "expected": {
+    "diagnostics": [
+     {
+      "code": "table-span-marker-attribute",
+      "line": 2,
+      "column": 2,
+      "channel": "lint",
+      "severity": "warning"
+     },
+     {
+      "code": "table-span-marker-attribute",
+      "line": 2,
+      "column": 11,
+      "channel": "lint",
+      "severity": "warning"
+     }
+    ],
+    "diagnosticsComplete": true
+   },
+   "from": []
   }
  ]
 }

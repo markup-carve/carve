@@ -284,6 +284,119 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9677",
+   "clauses": [
+    "C2-B-184",
+    "C2-B-172"
+   ],
+   "why": "C2-B-184: A cell that covers several grid positions holds its fragments position by position: the positions it covers in row-major order, its own first, and the fragments of one position in the order of their rows, as in 0.1.",
+   "summary": "continuation fragments below both rows of a cell that spans rows and columns join it position by position (carve#8906)",
+   "input": "| North | < | 1 |\n+ a | b | c |\n| ^ | < | 2 |\n+ d | e | f |\n",
+   "options": {},
+   "expected": {
+    "html": "<table>\n  <tbody>\n    <tr><td rowspan=\"2\" colspan=\"2\">North a b d e</td><td>1 c</td></tr>\n    <tr><td>2 f</td></tr>\n  </tbody>\n</table>",
+    "children": [
+     {
+      "type": "table",
+      "columns": [
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       },
+       {
+        "type": "table_column"
+       }
+      ],
+      "children": [
+       {
+        "type": "table_body",
+        "children": [
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "North a b d e"
+               }
+              ]
+             }
+            ],
+            "colspan": 2,
+            "rowspan": 2
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "1 c"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "table_row",
+          "children": [
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "rowspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "span": "colspan",
+            "children": []
+           },
+           {
+            "type": "table_cell",
+            "header": false,
+            "children": [
+             {
+              "type": "cell_paragraph",
+              "children": [
+               {
+                "type": "text",
+                "value": "2 f"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "from": []
   }
  ]
 }

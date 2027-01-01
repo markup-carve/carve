@@ -127,6 +127,20 @@ test('a supplied rowspan agrees with the rowspan marks below its cell', () => {
   for (const rowspan of [1, 2]) assert.deepEqual(problems(rowspan), ['/children/0/children/0/children/0/children/1 C2-A-093'])
 })
 
+test('a rowspan mark below a wider cell counts only with the exact run of colspan marks behind it', () => {
+  const readerProblems = readerChecks(join(root, 'spec/0.2'))
+  const cell = (fields = {}) => ({ type: 'table_cell', children: [{ type: 'cell_paragraph', children: [{ type: 'text', value: 'x' }] }], ...fields })
+  const up = { type: 'table_cell', span: 'rowspan', children: [] }
+  const left = { type: 'table_cell', span: 'colspan', children: [] }
+  const problems = (...rows) => readerProblems({ type: 'document', astVersion: '3.0', children: [{ type: 'table', columns: [], children: [{ type: 'table_body', children: rows.map(children => ({ type: 'table_row', children })) }] }] }).map(({ path, clause }) => `${path.split('/').slice(6).join('/')} ${clause}`)
+  const wide = rowspan => cell({ colspan: 2, rowspan })
+  assert.deepEqual(problems([wide(2), left, cell()], [up, left, cell()]), [])
+  assert.deepEqual(problems([wide(3), left, cell()], [up, left, cell()], [up, left, cell()]), [])
+  assert.deepEqual(problems([wide(3), left, cell()], [up, left, cell()], [cell(), cell(), cell()]), ['0/children/0 C2-A-093'])
+  assert.deepEqual(problems([wide(1), left, cell()], [up, left, cell()]), ['0/children/0 C2-A-093'])
+  assert.deepEqual(problems([wide(1), left, cell()], [up, left, left]), [])
+})
+
 test('a table with imported counts is not judged by index', () => {
   const readerProblems = readerChecks(join(root, 'spec/0.2'))
   const cell = fields => ({ type: 'table_cell', children: [{ type: 'cell_paragraph', children: [{ type: 'text', value: 'x' }] }], ...fields })

@@ -1,0 +1,24 @@
+{
+ "$schema": "../schema.json",
+ "kind": "clause-cases",
+ "cases": [
+  {
+   "id": "CC-9679",
+   "clauses": [
+    "C2-W-063",
+    "C2-B-172"
+   ],
+   "why": "C2-W-063: A span mark is written with the same padding: `| ^ |`, `| < |`.",
+   "summary": "the formatter keeps the marks of a cell that spans rows and columns (carve#8906)",
+   "kind": "format",
+   "input": "|North|<|1|\n|^|<|2|\n",
+   "options": {},
+   "expected": {
+    "carve": "| North | < | 1 |\n| ^ | < | 2 |\n",
+    "diagnostics": [],
+    "diagnosticsComplete": true
+   },
+   "from": []
+  }
+ ]
+}
