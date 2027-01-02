@@ -62,7 +62,7 @@
    "clauses": [
     "C2-H-174"
    ],
-   "why": "C2-H-174: A definition that an include brings into the item is no block of it (C2-A-049) and gives no text.",
+   "why": "C2-H-174: A definition that an include brings into the item (C2-A-052, C2-A-220) gives this name no text.",
    "summary": "a task item that includes only a note has the default name",
    "kind": "cli",
    "files": {

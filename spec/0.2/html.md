@@ -2784,7 +2784,7 @@ The five attribute ranks of PART 10 section 1 are replaced by the fixed order of
 
 ## Further clauses
 
-**C2-H-174** When a task item's direct paragraph and heading children give no plain text or only whitespace for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. Image alt text and link text contribute as C2-H-143 states; comments contribute nothing. A definition that an include brings into the item is no block of it (C2-A-049) and gives no text. If that text is empty or consists only of whitespace, the name is the `labels.task` string, whose English default is `Task`. An empty or whitespace-only `labels.task` value uses that default, so every emitted task checkbox has a nonempty `aria-label`. The generated name is escaped as an HTML attribute value.
+**C2-H-174** When a task item's direct paragraph and heading children give no plain text or only whitespace for C2-H-032, the checkbox name is the plain text of the inline content in its other descendant blocks, in document order, trimmed at each block's edges and joined with one space. Image alt text and link text contribute as C2-H-143 states; comments contribute nothing. A definition that an include brings into the item (C2-A-052, C2-A-220) gives this name no text. If that text is empty or consists only of whitespace, the name is the `labels.task` string, whose English default is `Task`. An empty or whitespace-only `labels.task` value uses that default, so every emitted task checkbox has a nonempty `aria-label`. The generated name is escaped as an HTML attribute value.
 
 The item holds only a line comment, so its checkbox uses the default task name (C2-H-174).
 
