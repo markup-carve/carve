@@ -62,6 +62,35 @@
     ]
    },
    "from": []
+  },
+  {
+   "id": "CC-9831",
+   "clauses": [
+    "C2-H-040",
+    "C2-N-075"
+   ],
+   "why": "C2-H-040: A description with one visible block writes a paragraph without a caption bare; a captioned one is its figure (C2-H-062).",
+   "summary": "a description that holds one included paragraph writes it bare",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": ":: T\n: {{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "x\n"
+    }
+   },
+   "args": [
+    "render",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<dl>\n  <dt>T</dt>\n  <dd>x</dd>\n</dl>\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }

@@ -2160,3 +2160,12 @@ CC-9817 and CC-9818 pin that a div of an included file does not count for the co
 | CC-9818 | [#9041](https://github.com/markup-carve/carve/issues/9041) | pass | differs | differs |
 | CC-9819 to CC-9821, CC-9823 to CC-9825 | [#9042](https://github.com/markup-carve/carve/issues/9042) | differs | differs | differs |
 | CC-9822 | [#9041](https://github.com/markup-carve/carve/issues/9041) | pass | pass | pass |
+
+CC-9828 to CC-9830 pin that an item, a description and a note keep an empty comment where `flatten` moved all they held, CC-9831 that a description writes an included paragraph bare, and CC-9832 and CC-9833 that the name of a task item leaves out an included note. They were measured on carve-js `1f15a2ca`, carve-php `e8dcdfda` and carve-rs `5dd304d5`; `flatten` of carve-rs was not measured.
+
+| Cases | carve-js | carve-php | carve-rs |
+|---|---|---|---|
+| CC-9828 to CC-9830 | differs | differs | not measured |
+| CC-9831 | pass | differs | pass |
+| CC-9832 | differs | differs | pass |
+| CC-9833 | differs | differs | differs |
