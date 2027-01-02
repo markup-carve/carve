@@ -2090,6 +2090,15 @@ Measured on carve-js 0.2.4, carve-php `main` and carve-rs 0.2.5, CC-9700 on the 
 | CC-9656 | [#8989](https://github.com/markup-carve/carve/issues/8989) | pass | pass | pass |
 | CC-9657 | [carve-rs#6426](https://github.com/markup-carve/carve-rs/issues/6426) | pass | pass | pass |
 
+## Engine gaps for an output over an included file
+
+[#9051](https://github.com/markup-carve/carve/issues/9051): `render` and `flatten` refuse an `--output` path that leads to a file that an include read, unless that file is also an input (C2-T-053). Before, the included file was overwritten with status 0. Measured on carve-js `ab9856f9`, carve-php `45a2aa8f` and carve-rs `a9224f0f`. The cases cannot hold links, so the engines test links themselves.
+
+| Cases | carve-js | carve-php | carve-rs |
+|---|---|---|---|
+| CC-9834 to CC-9838 | differs | differs | differs |
+| CC-9839 to CC-9842 | pass | pass | pass |
+
 ## Engine gaps for a change inside an included file in `renderDiff`
 
 DR-076 to DR-089 pin the ruling on [#9023](https://github.com/markup-carve/carve/issues/9023): `renderDiff` compares the blocks of an expanded include in its place (C2-H-219, C2-H-220). Measured on the engine `main` heads carve-js `6bd4ddef`, carve-php `cba4311a` and carve-rs `a27c66c6`. The cases that differ carry the engine in `expectedFail`.

@@ -392,6 +392,382 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9834",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "an output over an included file is refused and the file stays",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "--output",
+    "c.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9835",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "flatten refuses an output over a file it takes in",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "-o",
+    "c.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9836",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: That is tested once the includes of an input are resolved (C2-T-015). The run stops at that input and writes neither a report nor any product, also not those of the inputs before it.",
+   "summary": "the product of an input before it does not replace the included file",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "c.crv",
+    "a.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n"
+     },
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9837",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: That is tested once the includes of an input are resolved (C2-T-015). The run stops at that input and writes neither a report nor any product, also not those of the inputs before it.",
+   "summary": "a run refused for its output writes no report",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "c.crv",
+    "--report-losses",
+    "r.json",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9838",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "an output over a file that a nested include reads is refused, however its path is spelled",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ sub/mid.crv }}\n"
+    },
+    "sub/mid.crv": {
+     "text": "{{ leaf.crv }}\n"
+    },
+    "sub/leaf.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "sub/../sub/leaf.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "usage",
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ sub/mid.crv }}\n"
+     },
+     "sub/mid.crv": {
+      "text": "{{ leaf.crv }}\n"
+     },
+     "sub/leaf.crv": {
+      "text": "c\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9839",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "an output over an included file that is a later input is written",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "c.crv",
+    "b.crv",
+    "c.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null,
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "<p>b</p>\n<p>c</p>\n<p>c</p>\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9840",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-015"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "an output over an included file that is an earlier input is written",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "c.crv",
+    "c.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null,
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "<p>c</p>\n<p>b</p>\n<p>c</p>\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9841",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-018"
+   ],
+   "why": "C2-T-053: An output path that leads to a file that an include of an input read is refused with the category `usage`, the files compared as an input is, unless that file is also an input of the run.",
+   "summary": "fmt reads no include, so its output may name the file of one",
+   "kind": "cli",
+   "files": {
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "fmt",
+    "-o",
+    "c.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "",
+    "stderrCategory": null,
+    "filesAfter": {
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     }
+    }
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9842",
+   "clauses": [
+    "C2-T-053",
+    "C2-T-017"
+   ],
+   "why": "C2-T-053: `--output` (`-o`) on `render`, `fmt`, `import` and `flatten` takes a path and writes the product of the run to that file instead of standard output, the products of the files before a failure of status 2 included (C2-T-017).",
+   "summary": "a run that stops before the input with the include writes the product so far",
+   "kind": "cli",
+   "files": {
+    "a.crv": {
+     "text": "a\n"
+    },
+    "b.crv": {
+     "text": "b\n\n{{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "c\n"
+    }
+   },
+   "args": [
+    "render",
+    "-o",
+    "c.crv",
+    "a.crv",
+    "missing.crv",
+    "b.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 2,
+    "stdout": "",
+    "stderrCategory": "input-unreadable",
+    "filesAfter": {
+     "a.crv": {
+      "text": "a\n"
+     },
+     "b.crv": {
+      "text": "b\n\n{{ c.crv }}\n"
+     },
+     "c.crv": {
+      "text": "<p>a</p>\n"
+     }
+    }
+   },
+   "from": []
   }
  ]
 }
