@@ -54,6 +54,36 @@
   "html": "<ul class=\"task-list\">\n  <li class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" disabled aria-label=\"Task\"> </li>\n</ul>"
  },
  "from": []
-}
+},
+  {
+   "id": "CC-9832",
+   "clauses": [
+    "C2-H-032",
+    "C2-H-174",
+    "C2-N-075"
+   ],
+   "why": "C2-H-174: A definition that an include brings into the item (C2-A-052, C2-A-220) gives this name no text.",
+   "summary": "the name of a task item reads the included text without its note",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "- [x] {{ c.crv }}\n- b\n"
+    },
+    "c.crv": {
+     "text": "do it[^q]\n\n[^q]: n\n"
+    }
+   },
+   "args": [
+    "render",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "<ul class=\"task-list\">\n  <li data-task-state=\"x\" class=\"task\" style=\"list-style: none\"><input type=\"checkbox\" checked disabled aria-label=\"do it\"> do it<a id=\"fnref1\" href=\"#fn1\" role=\"doc-noteref\"><sup>1</sup></a></li>\n  <li>b</li>\n</ul>\n<section role=\"doc-endnotes\" aria-label=\"Footnotes\">\n  <hr>\n  <ol>\n    <li id=\"fn1\">\n      <p>n<a href=\"#fnref1\" role=\"doc-backlink\" aria-label=\"Back to reference\">↩</a></p>\n    </li>\n  </ol>\n</section>\n",
+    "stderrCategory": null
+   },
+   "from": []
+  }
  ]
 }

@@ -235,6 +235,93 @@
     "stderrCategory": null
    },
    "from": []
+  },
+  {
+   "id": "CC-9828",
+   "clauses": [
+    "C2-T-047",
+    "C2-M-116"
+   ],
+   "why": "C2-T-047: An item, a description or a footnote definition that holds no block after that holds the empty comment that an import gives it (C2-M-063, C2-M-116).",
+   "summary": "flatten writes an item whose include held only a definition",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "- {{ c.crv }}\n- b\n"
+    },
+    "c.crv": {
+     "text": "[k]: /u\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "- %%\n- b\n\n[k]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9829",
+   "clauses": [
+    "C2-T-047",
+    "C2-M-116"
+   ],
+   "why": "C2-T-047: An item, a description or a footnote definition that holds no block after that holds the empty comment that an import gives it (C2-M-063, C2-M-116).",
+   "summary": "flatten writes a description whose include held only a definition",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": ":: T\n: {{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "*[H]: hyper\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": ":: T\n: %%\n\n*[H]: hyper\n",
+    "stderrCategory": null
+   },
+   "from": []
+  },
+  {
+   "id": "CC-9830",
+   "clauses": [
+    "C2-T-047",
+    "C2-M-063"
+   ],
+   "why": "C2-T-047: An item, a description or a footnote definition that holds no block after that holds the empty comment that an import gives it (C2-M-063, C2-M-116).",
+   "summary": "flatten writes a note whose include held only a definition",
+   "kind": "cli",
+   "files": {
+    "m.crv": {
+     "text": "x[^1]\n\n[^1]: {{ c.crv }}\n"
+    },
+    "c.crv": {
+     "text": "[k]: /u\n"
+    }
+   },
+   "args": [
+    "flatten",
+    "m.crv"
+   ],
+   "options": {},
+   "expected": {
+    "status": 0,
+    "stdout": "x[^1]\n\n[^1]: {%%}\n\n[k]: /u\n",
+    "stderrCategory": null
+   },
+   "from": []
   }
  ]
 }
