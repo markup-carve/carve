@@ -27,8 +27,8 @@
     "split": 9
   },
   "allowed": {
-    "js": 108,
-    "php": 109,
+    "js": 118,
+    "php": 118,
     "rs": 109
   },
   "pending": {
