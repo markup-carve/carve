@@ -2169,3 +2169,12 @@ CC-9828 to CC-9830 pin that an item, a description and a note keep an empty comm
 | CC-9831 | pass | differs | pass |
 | CC-9832 | differs | differs | pass |
 | CC-9833 | differs | differs | differs |
+
+## Engine results for whole-percent column widths and `includes` on a format call
+
+CC-9826 pins that a format call refuses the parse option `includes` (C2-T-005, C2-N-005, C2-H-137). CC-9827 pins that a width of 7, 28, 29 or 57 percent is written without a binary floating-point rest (C2-H-152). Measured on the engine `main` heads carve-js `1f15a2ca`, carve-php `e8dcdfda` and carve-rs `289add59`.
+
+| Cases | Ticket | carve-js | carve-php | carve-rs |
+|---|---|---|---|---|
+| CC-9826 | [carve-rs#6524](https://github.com/markup-carve/carve-rs/issues/6524) | pass | pass | pass |
+| CC-9827 | [carve-rs#6495](https://github.com/markup-carve/carve-rs/issues/6495), [carve-php#8057](https://github.com/markup-carve/carve-php/issues/8057) | pass | pass | pass |

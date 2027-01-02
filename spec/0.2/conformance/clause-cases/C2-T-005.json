@@ -234,6 +234,32 @@
     }
    },
    "from": []
+  },
+  {
+   "id": "CC-9826",
+   "clauses": [
+    "C2-T-005",
+    "C2-N-005",
+    "C2-H-137"
+   ],
+   "why": "C2-T-005: Each reads the options of `data/options.json` whose `read_by` names a stage the call runs and refuses the others (C2-H-137).",
+   "summary": "a format call refuses the parse option includes",
+   "kind": "format",
+   "input": "{{ a.crv }}\n",
+   "options": {
+    "includes": {
+     "file": "main.crv"
+    }
+   },
+   "expected": {
+    "refusal": {
+     "error": "CarveOptionError",
+     "path": "/includes",
+     "reason": "unread-option",
+     "option": "includes"
+    }
+   },
+   "from": []
   }
  ]
 }
